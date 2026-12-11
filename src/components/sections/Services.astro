@@ -1,108 +1,206 @@
 ---
 import ServiceIcon from '../ornament/ServiceIcon.astro';
 import LotusDivider from '../ornament/LotusDivider.astro';
-import KawungPattern from '../ornament/KawungPattern.astro';
-import { services, otherServices, servicesIntro, formatPrice } from '../../data/massageData';
+import LotusWatermark from '../ornament/LotusWatermark.astro';
+import { services, otherServices, servicesIntro, branches, waLink, formatPrice } from '../../data/massageData';
 import type { ServiceGroup } from '../../data/massageData';
 
 const featured = services.find((s) => s.featured);
 const inGroup = (g: ServiceGroup) => services.filter((s) => s.group === g && !s.featured);
-const leftPage: ServiceGroup[] = ['pijat', 'terapi'];
-const rightPage: ServiceGroup[] = ['perawatan'];
+const leftGroups: ServiceGroup[] = ['pijat', 'terapi'];
+const rightGroups: ServiceGroup[] = ['perawatan'];
 ---
 
-<section id="layanan" class="on-dark relative overflow-hidden bg-wood text-ivory">
-	<KawungPattern id="kawung-layanan" class="text-sand opacity-[0.06]" />
-
-	<div class="relative mx-auto max-w-6xl px-5 pt-10 sm:px-8">
-		<LotusDivider class="mx-auto max-w-md text-amber" />
+<section id="layanan" class="relative border-t border-wood/15 bg-ivory">
+	<div class="mx-auto max-w-6xl px-5 pt-10 sm:px-8">
+		<LotusDivider class="mx-auto max-w-sm text-amber" />
 	</div>
 
-	<div class="relative mx-auto max-w-6xl px-5 pb-20 pt-14 sm:px-8 lg:pb-28 lg:pt-20">
-		<header class="grid gap-4 lg:grid-cols-[1fr_1fr] lg:items-end" data-reveal>
-			<h2 class="text-4xl sm:text-5xl lg:text-6xl">{servicesIntro.title}</h2>
-			<p class="max-w-md text-sand lg:justify-self-end">{servicesIntro.text}</p>
+	<div class="mx-auto max-w-6xl px-5 pb-20 pt-12 sm:px-8 lg:pb-28 lg:pt-16">
+		<header class="grid gap-4 lg:grid-cols-[1.1fr_0.9fr] lg:items-end" data-reveal>
+			<div>
+				<p class="font-serif text-lg italic text-bronze">{servicesIntro.indexLabel}</p>
+				<h2 class="mt-2 text-4xl text-forest sm:text-5xl">{servicesIntro.title}</h2>
+			</div>
+			<p class="text-wood lg:justify-self-end">{servicesIntro.text}</p>
 		</header>
 
 		{
 			featured && (
-				<article class="mt-12 grid items-center gap-6 border-y border-sand/30 py-9 md:grid-cols-[auto_1fr_auto] md:gap-10" data-reveal>
-					<div class="grid h-20 w-20 place-items-center rounded-full border border-amber text-ivory md:h-28 md:w-28">
-						<ServiceIcon name={featured.icon} class="h-10 w-10 md:h-14 md:w-14" />
+				<article
+					class="on-dark relative mt-12 overflow-hidden rounded-[4px] bg-forest p-7 text-paper sm:p-10"
+					data-reveal
+				>
+					<LotusWatermark class="-right-16 -top-16 h-80 w-80 text-paper opacity-[0.06]" />
+
+					<div class="relative grid gap-8 lg:grid-cols-[1fr_auto] lg:items-center">
+						<div class="flex flex-col gap-5 sm:flex-row sm:items-start sm:gap-6">
+							<div class="grid h-16 w-16 shrink-0 place-items-center rounded-full border border-amber-light/70 text-amber-light">
+								<ServiceIcon name={featured.icon} class="h-9 w-9" />
+							</div>
+							<div>
+								<p class="font-serif text-base italic text-amber-light">Layanan Utama Pilihan Tamu</p>
+								<h3 class="mt-1 text-3xl text-paper sm:text-4xl">{featured.name}</h3>
+								<p class="mt-3 max-w-2xl text-sand">{featured.summary}</p>
+							</div>
+						</div>
+
+						<div class="border-t border-sand/20 pt-6 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0 lg:text-right">
+							<p class="text-xs font-medium text-sand">Tarif per sesi</p>
+							<p class="num mt-1 font-serif text-4xl font-semibold text-paper sm:text-5xl">
+								{formatPrice(featured.price)}
+							</p>
+							<div class="mt-5 flex flex-col gap-2.5 sm:flex-row lg:justify-end">
+								{branches.map((b, idx) => (
+									<a
+										href={waLink(b, featured.name)}
+										target="_blank"
+										rel="noopener"
+										class:list={['btn px-4 text-sm', idx === 0 ? 'btn-light' : 'btn-ghost-dark']}
+									>
+										Pesan · {b.label}
+									</a>
+								))}
+							</div>
+						</div>
 					</div>
-					<div>
-						<h3 class="text-3xl sm:text-4xl">{featured.name}</h3>
-						<p class="mt-2 max-w-xl text-sand">{featured.summary}</p>
-					</div>
-					<p class="font-serif text-5xl leading-none sm:text-6xl md:text-right">{formatPrice(featured.price)}</p>
 				</article>
 			)
 		}
 
-		<!-- Dua halaman buku menu -->
-		<div class="mt-12 grid gap-0 rounded-sm border-[6px] border-double border-sand/60 bg-paper text-ink lg:grid-cols-2" data-reveal>
-			<div class="space-y-10 p-7 sm:p-10 lg:border-r lg:border-wood/25">
-				{
-					leftPage.map((g) => (
-						<div>
-							<h3 class="font-serif text-3xl text-olive">{servicesIntro.groups[g]}</h3>
-							<div class="mt-2 h-px w-12 bg-amber" />
-							<ul class="mt-5 space-y-6">
-								{inGroup(g).map((s) => (
-									<li class="flex gap-4">
-										<ServiceIcon name={s.icon} class="mt-1 h-8 w-8 shrink-0 text-olive" />
-										<div class="min-w-0 flex-1">
-											<p class="flex items-baseline gap-3">
-												<span class="text-lg font-semibold text-olive">{s.name}</span>
-												<span class="mb-1 min-w-4 flex-1 border-b border-dotted border-wood/60" aria-hidden="true" />
-												<span class="font-serif text-xl text-olive">{formatPrice(s.price)}</span>
-											</p>
-											<p class="mt-1 text-[0.95rem] text-wood">{s.summary}</p>
-										</div>
-									</li>
-								))}
-							</ul>
-						</div>
-					))
-				}
-			</div>
+		<!-- Lembar buku menu dua halaman dengan garis tipis dan tombol pesan langsung per terapi. -->
+		<div class="atelier-frame mt-8 bg-paper p-6 sm:p-10 lg:mt-10 lg:p-12" data-reveal>
+			<span class="pointer-events-none absolute left-2.5 top-2.5 h-5 w-5 border-l border-t border-amber" aria-hidden="true"></span>
+			<span class="pointer-events-none absolute right-2.5 top-2.5 h-5 w-5 border-r border-t border-amber" aria-hidden="true"></span>
+			<span class="pointer-events-none absolute bottom-2.5 left-2.5 h-5 w-5 border-b border-l border-amber" aria-hidden="true"></span>
+			<span class="pointer-events-none absolute bottom-2.5 right-2.5 h-5 w-5 border-b border-r border-amber" aria-hidden="true"></span>
 
-			<div class="space-y-10 border-t border-wood/25 p-7 sm:p-10 lg:border-t-0">
-				{
-					rightPage.map((g) => (
-						<div>
-							<h3 class="font-serif text-3xl text-olive">{servicesIntro.groups[g]}</h3>
-							<div class="mt-2 h-px w-12 bg-amber" />
-							<ul class="mt-5 space-y-6">
-								{inGroup(g).map((s) => (
-									<li class="flex gap-4">
-										<ServiceIcon name={s.icon} class="mt-1 h-8 w-8 shrink-0 text-olive" />
-										<div class="min-w-0 flex-1">
-											<p class="flex items-baseline gap-3">
-												<span class="text-lg font-semibold text-olive">{s.name}</span>
-												<span class="mb-1 min-w-4 flex-1 border-b border-dotted border-wood/60" aria-hidden="true" />
-												<span class="font-serif text-xl text-olive">{formatPrice(s.price)}</span>
-											</p>
-											<p class="mt-1 text-[0.95rem] text-wood">{s.summary}</p>
-										</div>
-									</li>
-								))}
-							</ul>
-						</div>
-					))
-				}
+			<div class="grid gap-12 lg:grid-cols-2 lg:gap-14">
+				<div class="space-y-12">
+					{
+						leftGroups.map((g) => (
+							<div>
+								<div class="border-b border-wood/20 pb-3">
+									<h3 class="text-3xl text-forest">{servicesIntro.groups[g].title}</h3>
+									<p class="mt-1 text-sm text-wood">{servicesIntro.groups[g].subtitle}</p>
+								</div>
 
-				<div>
-					<h3 class="font-serif text-3xl text-olive">{servicesIntro.otherTitle}</h3>
-					<div class="mt-2 h-px w-12 bg-amber" />
-					<p class="mt-4 text-[0.95rem] text-wood">{servicesIntro.otherText}</p>
-					<ul class="mt-4 flex flex-wrap gap-2">
-						{otherServices.map((o) => <li class="rounded border border-wood/40 px-3 py-1.5 text-sm text-olive">{o}</li>)}
-					</ul>
+								<ul class="mt-6 divide-y divide-wood/15">
+									{inGroup(g).map((s) => (
+										<li class="py-6 first:pt-0 last:pb-0">
+											<div class="flex items-start gap-4">
+												<ServiceIcon name={s.icon} class="mt-1 h-8 w-8 shrink-0 text-forest" />
+												<div class="min-w-0 flex-1">
+													<div class="flex items-baseline gap-3">
+														<h4 class="font-serif text-2xl font-semibold text-forest">{s.name}</h4>
+														<span class="mb-1.5 min-w-3 flex-1 border-b border-wood/25" aria-hidden="true" />
+														<span class="num font-serif text-2xl font-semibold text-forest">
+															{formatPrice(s.price)}
+														</span>
+													</div>
+													{s.duration && <p class="mt-0.5 text-xs text-bronze">Durasi: {s.duration}</p>}
+													<p class="mt-2 text-[0.94rem] leading-relaxed text-wood">{s.summary}</p>
+													<div class="mt-3 flex flex-wrap items-center gap-2">
+														{branches.map((b) => (
+															<a
+																href={waLink(b, s.name)}
+																target="_blank"
+																rel="noopener"
+																class="inline-flex min-h-11 items-center rounded-[3px] border border-wood/30 bg-ivory px-3 text-xs font-semibold text-forest transition-colors hover:border-forest hover:bg-linen"
+															>
+																Pesan di {b.label}
+															</a>
+														))}
+													</div>
+												</div>
+											</div>
+										</li>
+									))}
+								</ul>
+							</div>
+						))
+					}
+				</div>
+
+				<div class="space-y-12 border-t border-wood/20 pt-10 lg:border-l lg:border-t-0 lg:pl-14 lg:pt-0">
+					{
+						rightGroups.map((g) => (
+							<div>
+								<div class="border-b border-wood/20 pb-3">
+									<h3 class="text-3xl text-forest">{servicesIntro.groups[g].title}</h3>
+									<p class="mt-1 text-sm text-wood">{servicesIntro.groups[g].subtitle}</p>
+								</div>
+
+								<ul class="mt-6 divide-y divide-wood/15">
+									{inGroup(g).map((s) => (
+										<li class="py-6 first:pt-0 last:pb-0">
+											<div class="flex items-start gap-4">
+												<ServiceIcon name={s.icon} class="mt-1 h-8 w-8 shrink-0 text-forest" />
+												<div class="min-w-0 flex-1">
+													<div class="flex items-baseline gap-3">
+														<h4 class="font-serif text-2xl font-semibold text-forest">{s.name}</h4>
+														<span class="mb-1.5 min-w-3 flex-1 border-b border-wood/25" aria-hidden="true" />
+														<span class="num font-serif text-2xl font-semibold text-forest">
+															{formatPrice(s.price)}
+														</span>
+													</div>
+													{s.duration && <p class="mt-0.5 text-xs text-bronze">Durasi: {s.duration}</p>}
+													<p class="mt-2 text-[0.94rem] leading-relaxed text-wood">{s.summary}</p>
+													<div class="mt-3 flex flex-wrap items-center gap-2">
+														{branches.map((b) => (
+															<a
+																href={waLink(b, s.name)}
+																target="_blank"
+																rel="noopener"
+																class="inline-flex min-h-11 items-center rounded-[3px] border border-wood/30 bg-ivory px-3 text-xs font-semibold text-forest transition-colors hover:border-forest hover:bg-linen"
+															>
+																Pesan di {b.label}
+															</a>
+														))}
+													</div>
+												</div>
+											</div>
+										</li>
+									))}
+								</ul>
+							</div>
+						))
+					}
+
+					<div class="border-t border-wood/20 pt-8">
+						<h3 class="text-2xl text-forest sm:text-3xl">{servicesIntro.otherTitle}</h3>
+						<p class="mt-2 text-sm leading-relaxed text-wood">{servicesIntro.otherText}</p>
+
+						<ul class="mt-4 grid grid-cols-1 gap-x-6 gap-y-2 border-y border-wood/15 py-4 text-[0.94rem] font-medium text-forest sm:grid-cols-2">
+							{
+								otherServices.map((item) => (
+									<li class="flex items-center gap-2.5">
+										<span class="h-1.5 w-1.5 shrink-0 rounded-full bg-amber" aria-hidden="true" />
+										<span>{item}</span>
+									</li>
+								))
+							}
+						</ul>
+
+						<div class="mt-4 flex flex-wrap gap-2.5">
+							{
+								branches.map((b) => (
+									<a
+										href={waLink(b, 'terapi tambahan')}
+										target="_blank"
+										rel="noopener"
+										class="inline-flex min-h-11 items-center rounded-[3px] border border-wood/35 px-3.5 text-xs font-semibold text-forest transition-colors hover:bg-linen"
+									>
+										Tanya ketersediaan · {b.label}
+									</a>
+								))
+							}
+						</div>
+					</div>
 				</div>
 			</div>
 		</div>
 
-		<p class="mt-8 max-w-2xl text-sm text-sand" data-reveal>{servicesIntro.note}</p>
+		<p class="mt-7 max-w-3xl text-sm leading-relaxed text-wood" data-reveal>{servicesIntro.note}</p>
 	</div>
 </section>

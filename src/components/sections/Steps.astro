@@ -1,23 +1,34 @@
 ---
 import LotusMark from '../ornament/LotusMark.astro';
+import LotusWatermark from '../ornament/LotusWatermark.astro';
 import { steps, stepsIntro } from '../../data/massageData';
 ---
 
-<section id="cara-pesan" class="on-dark relative overflow-hidden bg-olive text-ivory">
-	<div class="mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-24">
-		<h2 class="max-w-xl text-4xl sm:text-5xl" data-reveal>{stepsIntro.title}</h2>
+<section id="cara-pesan" class="on-dark relative overflow-hidden bg-forest text-paper">
+	<LotusWatermark class="-right-24 -top-20 h-96 w-96 text-paper opacity-[0.05]" />
 
-		<ol class="mt-14 grid gap-10 md:grid-cols-3 md:gap-0">
+	<div class="relative mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-24">
+		<div class="flex flex-col justify-between gap-6 border-b border-sand/20 pb-10 md:flex-row md:items-end" data-reveal>
+			<div>
+				<p class="font-serif text-lg italic text-amber-light">{stepsIntro.indexLabel}</p>
+				<h2 class="mt-2 max-w-xl text-4xl text-paper sm:text-5xl">{stepsIntro.title}</h2>
+			</div>
+			<a href={stepsIntro.ctaHref} class="btn btn-light self-start md:self-auto">
+				{stepsIntro.ctaLabel}
+			</a>
+		</div>
+
+		<ol class="mt-12 grid gap-10 md:grid-cols-3 md:gap-8">
 			{
 				steps.map((s, i) => (
-					<li class="relative md:px-8 md:first:pl-0 md:last:pr-0" data-reveal data-reveal-delay={String(i * 0.15)}>
-						<div class="flex items-center gap-4">
-							<LotusMark class="h-10 w-10 shrink-0 text-amber" water={false} />
-							<span class="font-serif text-5xl leading-none text-sand">{i + 1}</span>
-							{i < steps.length - 1 && <span class="hidden h-px flex-1 bg-sand/40 md:block" aria-hidden="true" />}
+					<li class="relative" data-reveal data-reveal-delay={String(i * 0.12)}>
+						<div class="flex items-center gap-3.5">
+							<span class="num font-serif text-4xl font-semibold text-amber-light sm:text-5xl">{s.numeral}</span>
+							<LotusMark class="h-7 w-7 shrink-0 text-sand/70" water={false} />
+							<span class="h-px flex-1 bg-sand/25" aria-hidden="true" />
 						</div>
-						<h3 class="mt-5 text-2xl">{s.title}</h3>
-						<p class="mt-2 max-w-xs text-sand">{s.text}</p>
+						<h3 class="mt-5 text-2xl text-paper sm:text-[1.65rem]">{s.title}</h3>
+						<p class="mt-2.5 text-[0.95rem] leading-relaxed text-sand">{s.text}</p>
 					</li>
 				))
 			}

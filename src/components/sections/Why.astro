@@ -4,22 +4,29 @@ import LotusDivider from '../ornament/LotusDivider.astro';
 import { reasons, whyIntro } from '../../data/massageData';
 ---
 
-<section id="keunggulan" class="relative">
-	<div class="mx-auto max-w-6xl px-5 sm:px-8">
-		<LotusDivider class="mx-auto max-w-md text-amber" />
+<section id="keunggulan" class="relative border-t border-wood/15 bg-ivory">
+	<div class="mx-auto max-w-6xl px-5 pt-10 sm:px-8">
+		<LotusDivider class="mx-auto max-w-sm text-amber" />
 	</div>
 
-	<div class="mx-auto grid max-w-6xl gap-12 px-5 py-20 sm:px-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20 lg:py-28">
-		<h2 class="text-4xl text-olive sm:text-5xl lg:sticky lg:top-28 lg:self-start" data-reveal>{whyIntro.title}</h2>
+	<div class="mx-auto grid max-w-6xl gap-12 px-5 pb-20 pt-12 sm:px-8 lg:grid-cols-[0.82fr_1.18fr] lg:gap-16 lg:pb-28 lg:pt-16">
+		<div class="lg:sticky lg:top-28 lg:self-start" data-reveal>
+			<p class="font-serif text-lg italic text-bronze">{whyIntro.indexLabel}</p>
+			<h2 class="mt-2 text-4xl text-forest sm:text-5xl">{whyIntro.title}</h2>
+			<p class="mt-4 text-wood">{whyIntro.text}</p>
+		</div>
 
-		<ol class="border-t border-wood/30">
+		<ol class="grid gap-px border border-wood/20 bg-wood/20 sm:grid-cols-2">
 			{
-				reasons.map((r) => (
-					<li class="grid grid-cols-[auto_1fr] gap-x-6 border-b border-wood/30 py-8" data-reveal>
-						<ServiceIcon name={r.icon} class="h-10 w-10 text-olive" />
-						<div>
-							<h3 class="text-2xl text-olive sm:text-3xl">{r.title}</h3>
-							<p class="mt-2 max-w-lg text-wood">{r.text}</p>
+				reasons.map((r, i) => (
+					<li class="flex flex-col justify-between bg-paper p-7 sm:p-8" data-reveal data-reveal-delay={String((i % 2) * 0.1)}>
+						<div class="flex items-center justify-between">
+							<span class="num font-serif text-2xl italic text-bronze">{r.numeral}</span>
+							<ServiceIcon name={r.icon} class="h-9 w-9 text-forest" />
+						</div>
+						<div class="mt-8">
+							<h3 class="text-2xl text-forest sm:text-[1.65rem]">{r.title}</h3>
+							<p class="mt-2.5 text-[0.95rem] leading-relaxed text-wood">{r.text}</p>
 						</div>
 					</li>
 				))

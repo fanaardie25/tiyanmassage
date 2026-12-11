@@ -1,19 +1,24 @@
 ---
 import Brand from '../ornament/Brand.astro';
-import { branches, footer, site } from '../../data/massageData';
+import { branches, waLink, footer, site } from '../../data/massageData';
+
 const year = new Date().getFullYear();
 ---
 
-<footer class="on-dark bg-olive text-ivory">
-	<div class="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:px-8 md:grid-cols-[1.2fr_1fr_1fr]">
+<footer class="on-dark border-t border-sand/15 bg-espresso text-paper">
+	<div class="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:px-8 md:grid-cols-2 lg:grid-cols-[1.25fr_1fr_1fr]">
 		<div>
 			<Brand dark />
-			<p class="mt-5 max-w-xs text-sand">{footer.tagline}</p>
+			<p class="mt-5 max-w-sm text-sm leading-relaxed text-sand">{footer.tagline}</p>
+
 			<ul class="mt-6 flex flex-wrap gap-x-6 gap-y-1 text-sm">
 				{
 					site.nav.map((n) => (
 						<li>
-							<a href={n.href} class="inline-flex min-h-11 items-center text-sand underline-offset-4 hover:text-ivory hover:underline">
+							<a
+								href={n.href}
+								class="inline-flex min-h-11 items-center text-sand underline-offset-4 transition-colors hover:text-amber-light hover:underline"
+							>
 								{n.label}
 							</a>
 						</li>
@@ -24,24 +29,29 @@ const year = new Date().getFullYear();
 
 		{
 			branches.map((b) => (
-				<div>
-					<h2 class="font-serif text-2xl">{b.label}</h2>
-					<p class="mt-2 text-sm text-sand">
-						<span class:list={[b.area.startsWith('[') && 'ph']}>{b.area}</span>, WA {b.phoneDisplay}
+				<div class="border-t border-sand/15 pt-6 md:border-t-0 md:pt-0">
+					<p class="num text-xs font-semibold tracking-wider text-amber-light">
+						CABANG {b.code}
 					</p>
-					<p class="mt-3 text-sm text-sand">
-						Buka:{' '}
-						{b.hours.map((h) => (
-							<span>
-								<span class="ph">{h.days}</span>, <span class="ph">{h.time}</span>
-							</span>
-						))}
-					</p>
+					<h2 class="mt-1 font-serif text-2xl text-paper">{b.area}</h2>
+					<p class="mt-2 text-sm text-sand">{b.hoursNote}</p>
+					<a
+						href={waLink(b)}
+						target="_blank"
+						rel="noopener"
+						class="num mt-3 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-amber-light underline-offset-4 hover:text-paper hover:underline"
+					>
+						<span>WhatsApp {b.phoneDisplay}</span>
+					</a>
 				</div>
 			))
 		}
 	</div>
-	<div class="border-t border-sand/25">
-		<p class="mx-auto max-w-6xl px-5 py-5 text-sm text-sand sm:px-8">&copy; {year} {site.name} {site.city}. Hak cipta dilindungi.</p>
+
+	<div class="border-t border-sand/15">
+		<div class="mx-auto flex max-w-6xl flex-col justify-between gap-2 px-5 py-5 text-xs text-sand sm:flex-row sm:px-8">
+			<p class="num">&copy; {year} {site.name} {site.city}. Hak cipta dilindungi.</p>
+			<p>Terapi pijat tradisional & kebugaran tubuh · Semarang.</p>
+		</div>
 	</div>
 </footer>

@@ -5,45 +5,88 @@ import LotusWatermark from '../ornament/LotusWatermark.astro';
 import { about } from '../../data/massageData';
 ---
 
-<section id="tentang" class="relative overflow-hidden bg-paper">
-	<div class="mx-auto max-w-6xl px-5 sm:px-8">
-		<LotusDivider class="mx-auto max-w-md text-amber" />
+<section id="tentang" class="relative overflow-hidden border-t border-wood/15 bg-paper">
+	<div class="mx-auto max-w-6xl px-5 pt-10 sm:px-8">
+		<LotusDivider class="mx-auto max-w-sm text-amber" />
 	</div>
-	<LotusWatermark class="-bottom-20 -left-24 h-[28rem] w-[28rem] text-wood opacity-[0.05]" />
 
-	<div class="relative mx-auto grid max-w-6xl gap-14 px-5 py-20 sm:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20 lg:py-28">
-		<figure class="relative mx-auto w-full max-w-md lg:mx-0" data-reveal>
-			<div class="relative aspect-[4/5] rounded-frame border border-wood/40 p-2.5">
-				{
-					about.photo.src ? (
-						<img src={about.photo.src} alt={about.photo.alt} width="800" height="1000" loading="lazy" class="h-full w-full rounded-[1.1rem] object-cover" />
-					) : (
-						<div class="grid h-full w-full place-items-center rounded-[1.1rem] bg-sand text-wood">
-							<div class="px-6 text-center">
-								<LotusMark class="mx-auto h-14 w-14 opacity-70" />
-								<p class="mt-4 text-sm font-medium"><span class="ph">[FOTO] {about.photo.caption}</span></p>
-							</div>
-						</div>
-					)
-				}
-				<LotusMark class="absolute -left-4 -top-4 h-10 w-10 bg-paper p-1 text-amber" water={false} />
-				<LotusMark class="absolute -bottom-4 -right-4 h-10 w-10 rotate-180 bg-paper p-1 text-amber" water={false} />
+	<LotusWatermark class="-bottom-24 -right-20 h-[28rem] w-[28rem] text-wood opacity-[0.045]" />
+
+	<div class="relative mx-auto grid max-w-6xl gap-12 px-5 pb-20 pt-12 sm:px-8 lg:grid-cols-[0.88fr_1.12fr] lg:items-start lg:gap-16 lg:pb-28 lg:pt-16">
+		<!-- Bingkai editorial ruang & minyak herbal dengan sudut teratai halus. -->
+		<aside class="atelier-frame bg-ivory p-6 sm:p-8" data-reveal>
+			<span class="pointer-events-none absolute left-2.5 top-2.5 h-5 w-5 border-l border-t border-amber" aria-hidden="true"></span>
+			<span class="pointer-events-none absolute bottom-2.5 right-2.5 h-5 w-5 border-b border-r border-amber" aria-hidden="true"></span>
+
+			<div class="flex items-center justify-between border-b border-wood/15 pb-5">
+				<div>
+					<p class="font-serif text-sm italic text-bronze">Ruang & Perlengkapan</p>
+					<p class="mt-0.5 font-serif text-2xl text-forest">Tiyan Massage Semarang</p>
+				</div>
+				<LotusMark class="h-11 w-11 text-forest" />
 			</div>
-		</figure>
 
-		<div class="self-center">
-			<h2 class="text-4xl text-olive sm:text-5xl" data-reveal>{about.title}</h2>
-			<div class="mt-7 space-y-5 text-wood" data-reveal data-reveal-delay="0.1">
+			<div class="mt-6 space-y-5">
+				<figure class="flex items-center gap-4 border-b border-wood/12 pb-5">
+					<img
+						src={about.roomVignette.src}
+						alt={about.roomVignette.alt}
+						width={about.roomVignette.width}
+						height={about.roomVignette.height}
+						loading="lazy"
+						class="h-20 w-20 shrink-0 rounded-full border border-amber/60 object-cover"
+					/>
+					<figcaption class="text-sm leading-relaxed text-wood">
+						<strong class="block font-serif text-lg font-semibold text-forest">Ranjang & Handuk Rapi</strong>
+						{about.roomVignette.caption}
+					</figcaption>
+				</figure>
+
+				<figure class="flex items-center gap-4">
+					<img
+						src={about.oilVignette.src}
+						alt={about.oilVignette.alt}
+						width={about.oilVignette.width}
+						height={about.oilVignette.height}
+						loading="lazy"
+						class="h-20 w-20 shrink-0 rounded-full border border-amber/60 object-cover"
+					/>
+					<figcaption class="text-sm leading-relaxed text-wood">
+						<strong class="block font-serif text-lg font-semibold text-forest">Baluran & Aromaterapi</strong>
+						{about.oilVignette.caption}
+					</figcaption>
+				</figure>
+			</div>
+
+			{
+				about.archivePlaceholder && (
+					<p class="mt-6 border-t border-wood/15 pt-4">
+						<span class="pending-note">{about.archivePlaceholder}</span>
+					</p>
+				)
+			}
+		</aside>
+
+		<div>
+			<p class="font-serif text-lg italic text-bronze" data-reveal>{about.indexLabel}</p>
+			<h2 class="mt-2 text-4xl text-forest sm:text-5xl" data-reveal data-reveal-delay="0.06">
+				{about.title}
+			</h2>
+
+			<p class="mt-6 font-serif text-2xl leading-snug text-espresso sm:text-[1.6rem]" data-reveal data-reveal-delay="0.12">
+				{about.lead}
+			</p>
+
+			<div class="mt-5 space-y-4 text-wood" data-reveal data-reveal-delay="0.18">
 				{about.paragraphs.map((p) => <p>{p}</p>)}
 			</div>
-			<dl class="mt-9 grid gap-x-10 gap-y-5 border-t border-wood/25 pt-7 sm:grid-cols-2" data-reveal data-reveal-delay="0.2">
+
+			<dl class="mt-9 grid gap-5 border-t border-wood/20 pt-7 sm:grid-cols-3" data-reveal data-reveal-delay="0.24">
 				{
-					about.facts.map((f) => (
+					about.pillars.map((pillar) => (
 						<div>
-							<dt class="text-sm text-wood">{f.label}</dt>
-							<dd class="mt-1 font-serif text-2xl text-olive">
-								<span class="ph">{f.value}</span>
-							</dd>
+							<dt class="font-serif text-xl font-semibold text-forest">{pillar.title}</dt>
+							<dd class="mt-1.5 text-sm leading-relaxed text-wood">{pillar.detail}</dd>
 						</div>
 					))
 				}

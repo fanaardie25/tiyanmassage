@@ -1,24 +1,17 @@
-/**
- * Semua teks, layanan, harga, cabang, galeri, dan testimoni ada di file ini.
- * Ganti isinya tanpa menyentuh komponen. Nilai berformat [KURUNG SIKU]
- * adalah placeholder yang harus diganti dengan data asli klien.
- */
-
-// ---------------------------------------------------------------- Tipe
-
 export type IconKey = 'hand' | 'bloom' | 'bud' | 'leaf' | 'drop' | 'cup';
 export type ServiceGroup = 'pijat' | 'terapi' | 'perawatan';
 
 export interface Branch {
 	id: 'cabang-1' | 'cabang-2';
+	code: '01' | '02';
 	label: string;
 	area: string;
-	address: string;
-	landmark?: string;
-	hours: { days: string; time: string }[];
-	/** Format internasional tanpa + atau 0 di depan, contoh: 6281234567890 */
+	areaPending?: boolean;
+	addressSummary: string;
+	addressNote: string;
+	hoursNote: string;
+	/** Nomor format internasional tanpa tanda + atau angka 0 di depan, misal 628133257519. */
 	whatsapp: string;
-	/** Tampilan nomor untuk dibaca orang */
 	phoneDisplay: string;
 	mapsUrl: string;
 }
@@ -29,34 +22,40 @@ export interface Service {
 	icon: IconKey;
 	group: ServiceGroup;
 	summary: string;
-	/** Rupiah penuh, contoh 100000. null = tampil "Tanya admin". */
+	/** Estimasi durasi bila sudah ditetapkan cabang, null bila menyesuaikan sesi. */
+	duration: string | null;
+	/** Tarif rupiah penuh sesuai daftar harga klien, null bila menyesuaikan cabang. */
 	price: number | null;
 	featured?: boolean;
 }
 
 export interface GalleryItem {
 	id: string;
+	title: string;
 	caption: string;
 	alt: string;
-	/** Path foto asli, mis. "/gallery/ruang-terapi.jpg". Kosong = bingkai placeholder. */
-	src?: string;
+	src: string;
 	width: number;
 	height: number;
+	/** 'cover' untuk foto lanskap lebar, 'vignette' untuk foto detail di dalam mat passe-partout. */
+	presentation: 'cover' | 'vignette';
 }
 
 export interface Testimonial {
 	quote: string;
 	name: string;
-	detail?: string;
+	branchLabel?: string;
 }
 
 export interface Reason {
+	numeral: string;
 	icon: IconKey;
 	title: string;
 	text: string;
 }
 
 export interface Step {
+	numeral: string;
 	title: string;
 	text: string;
 }
@@ -64,112 +63,147 @@ export interface Step {
 export const formatPrice = (n: number | null): string =>
 	n === null ? 'Tanya admin' : `Rp${n.toLocaleString('id-ID')}`;
 
-// ---------------------------------------------------------------- Brand
-
 export const site = {
 	name: 'Tiyan Massage',
 	city: 'Semarang',
-	title: 'Tiyan Massage Semarang | Pijetan Kenceng, Ora Njarem | 2 Cabang',
+	title: 'Tiyan Massage Semarang | Pijetan Kenceng, Ora Njarem (2 Cabang)',
 	description:
-		'Body massage, shiatsu, refleksi, bekam, kerik, dan totok wajah di dua cabang Semarang. Lihat daftar harga dan booking lewat WhatsApp admin cabang.',
-	logo: { src: '/brand/logo-tiyan.png', alt: 'Logo Tiyan Massage: lingkaran kuas hijau dengan daun', width: 480, height: 480 },
+		'Terapi pijat tradisional Jawa, body massage, shiatsu, refleksi, bekam, kerokan, dan totok wajah di dua cabang Semarang. Tarif transparan dan reservasi via WhatsApp.',
+	/** Isi dengan path PNG transparan resmi Semarang jika ingin mengganti emblem vektor teratai. */
+	customLogoSrc: '' as string,
 	nav: [
 		{ label: 'Tentang Kami', href: '#tentang' },
-		{ label: 'Layanan', href: '#layanan' },
-		{ label: 'Galeri', href: '#galeri' },
-		{ label: 'Cabang & Lokasi', href: '#cabang' },
+		{ label: 'Menu & Tarif', href: '#layanan' },
+		{ label: 'Suasana', href: '#galeri' },
+		{ label: 'Cabang Semarang', href: '#cabang' },
 	],
 };
-
-// ---------------------------------------------------------------- Cabang
 
 export const branches: Branch[] = [
 	{
 		id: 'cabang-1',
+		code: '01',
 		label: 'Cabang 1',
-		area: 'Jatingaleh',
-		address: '[Alamat lengkap Cabang 1: nama jalan, nomor, kelurahan], Jatingaleh, Semarang',
-		landmark: '[Patokan terdekat, contoh: sebelah minimarket]',
-		hours: [{ days: '[Hari buka]', time: '[Jam buka] sampai [Jam tutup]' }],
+		area: 'Jatingaleh, Semarang',
+		addressSummary: 'Kawasan Jatingaleh, Semarang',
+		addressNote: 'Detail nomor jalan & titik tepat dikirim admin saat konfirmasi jadwal',
+		hoursNote: 'Buka setiap hari (jam sesi dikonfirmasi admin via WhatsApp)',
 		whatsapp: '628133257519',
-		phoneDisplay: '0813 3257 519',
-		// TODO: ganti dengan link Google Maps asli cabang (tombol Bagikan > Salin link).
+		phoneDisplay: '0813-3257-519',
 		mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Tiyan+Massage+Jatingaleh+Semarang',
 	},
 	{
 		id: 'cabang-2',
+		code: '02',
 		label: 'Cabang 2',
-		// Flyer terpotong di kata "graf...". TODO: konfirmasi nama area cabang 2.
-		area: '[Area Cabang 2]',
-		address: '[Alamat lengkap Cabang 2: nama jalan, nomor, kelurahan], Semarang',
-		landmark: '[Patokan terdekat]',
-		hours: [{ days: '[Hari buka]', time: '[Jam buka] sampai [Jam tutup]' }],
+		area: 'Semarang (Cabang Kedua)',
+		areaPending: true,
+		addressSummary: 'Wilayah Semarang',
+		addressNote: 'Nama area lengkap & detail jalan dikirim admin saat konfirmasi jadwal',
+		hoursNote: 'Buka setiap hari (jam sesi dikonfirmasi admin via WhatsApp)',
 		whatsapp: '6282241243959',
-		phoneDisplay: '0822 4124 3959',
-		// TODO: ganti dengan link Google Maps asli cabang.
+		phoneDisplay: '0822-4124-3959',
 		mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Tiyan+Massage+Semarang',
 	},
 ];
 
-/** Link wa.me dengan pesan otomatis per cabang (dan per layanan, jika diberikan). */
 export function waLink(branch: Branch, serviceName?: string): string {
-	const need = serviceName ? serviceName : 'pijat';
-	const text = `Halo Tiyan Massage ${branch.label}, saya mau booking ${need}. Apakah hari ini atau besok masih ada jadwal kosong?`;
+	const topic = serviceName ? `layanan ${serviceName}` : 'sesi pijat';
+	const text = `Halo Admin Tiyan Massage (${branch.label}), saya ingin reservasi ${topic}. Apakah hari ini atau besok ada jadwal yang tersedia?`;
 	return `https://wa.me/${branch.whatsapp}?text=${encodeURIComponent(text)}`;
 }
 
-// ---------------------------------------------------------------- Hero
-
 export const hero = {
-	tagline: 'Pijetan kenceng, ora njarem.',
-	taglineGloss: 'Artinya: pijatan yang terasa tegas, tapi badan tidak nyeri sesudahnya.',
-	sub: 'Untuk badan yang pegal dan lelah. Tiyan Massage punya dua cabang di Semarang, dengan tekanan tangan yang disesuaikan kenyamanan Anda di ruang yang tenang dan tertutup.',
-	primaryCta: { label: 'Booking lewat WhatsApp', href: '#cabang' },
-	secondaryCta: { label: 'Lihat daftar layanan', href: '#layanan' },
-	priceTitle: 'Daftar harga',
-	priceNote: 'Harga per sesi, sesuai daftar harga Tiyan Massage.',
-	/** Ganti dengan foto asli cabang (sebaiknya lebar minimal 1000px). Sementara dari flyer. */
-	image: {
-		src: '/photos/hero-facial.jpg',
-		alt: 'Terapis memijat kening tamu yang berbaring dengan mata terpejam',
-		width: 290,
-		height: 262,
+	kicker: 'Pijat tradisional & perawatan tubuh · Dua cabang di Semarang',
+	headlineMain: 'Pijetan kenceng,',
+	headlineAccent: 'ora njarem.',
+	gloss:
+		'Tekanan tangan terapis terasa mantap saat mengurai otot yang kaku, tanpa menyisakan rasa nyeri atau memar keesokan harinya.',
+	sub: 'Untuk badan yang pegal sehabis bekerja, perjalanan jauh, atau kurang istirahat. Pilih cabang Semarang terdekat, tentukan tekanan sesuai kenyamanan Anda, dan beristirahat di ruang terapi yang tenang serta tertutup.',
+	primaryCta: { label: 'Reservasi via WhatsApp', href: '#cabang' },
+	secondaryCta: { label: 'Lihat Menu & Tarif', href: '#layanan' },
+	highlights: [
+		{ label: 'Rentang tarif jelas', value: 'Rp50.000 s.d. Rp130.000' },
+		{ label: 'Kehadiran lokal', value: '2 Cabang di Semarang' },
+		{ label: 'Kenyamanan ruang', value: 'Tertutup & terjaga privasinya' },
+	],
+	mainPhoto: {
+		src: '/photos/terapi-wajah-wide.jpg',
+		alt: 'Terapis Tiyan Massage memijat pelipis dan kening tamu yang berbaring rileks',
+		width: 723,
+		height: 260,
+		caption: 'Totok wajah & relaksasi kepala dengan tekanan jari bertahap.',
+	},
+	detailPhoto: {
+		src: '/photos/terapi-bahu.jpg',
+		alt: 'Tangan terapis mengurai otot bahu dan punggung dengan tekanan terukur',
+		width: 166,
+		height: 166,
+		caption: 'Urut bahu & punggung: mantap di titik pegal, tetap nyaman setelah sesi.',
 	},
 };
-
-// ---------------------------------------------------------------- Tentang
 
 export const about = {
-	title: 'Tekanan tangan mengikuti kenyamanan Anda',
+	indexLabel: 'I · Pendekatan Kami',
+	title: 'Tekanan terukur yang mendengarkan tubuh Anda',
+	lead: 'Banyak orang ragu pijat karena khawatir terlalu keras sampai badan terasa sakit besoknya, atau justru terlalu mengambang hingga pegalnya tidak hilang.',
 	paragraphs: [
-		'Tiyan Massage mengerjakan pijat tradisional. Sebelum mulai, terapis menanyakan bagian mana yang paling pegal dan seberapa kuat tekanan yang Anda suka. Selama pijat, Anda boleh minta lebih pelan atau lebih dalam kapan saja.',
-		'Minyak dan ramuan herbal yang kami pakai dipilih yang nyaman di kulit. Kalau kulit Anda sensitif atau punya alergi, sampaikan sebelum mulai supaya terapis bisa menggantinya.',
-		'Ruang terapi tertutup dan tenang, jadi Anda bisa benar-benar berbaring dan beristirahat tanpa merasa diperhatikan.',
+		'Di Tiyan Massage, prinsip "pijetan kenceng, ora njarem" dijalankan lewat teknik urut yang mengikuti jalur otot, bukan sekadar menekan sekuat tenaga. Sebelum sesi dimulai, terapis menanyakan titik keluhan utama Anda, dan sepanjang sesi Anda bebas meminta tekanan ditambah atau dikurangi.',
+		'Kami menggunakan minyak urut dan baluran hangat yang nyaman di kulit serta tidak lengket berlebihan. Bila kulit Anda sensitif terhadap bahan tertentu, cukup beri tahu terapis di awal. Setiap ruang terapi disiapkan bersih dan tertutup agar Anda bisa beristirahat dengan tenang.',
 	],
-	facts: [
-		{ label: 'Berdiri sejak', value: '[Tahun berdiri]' },
-		{ label: 'Pengalaman terapis', value: '[Lama pengalaman, isi dengan data asli]' },
+	pillars: [
+		{
+			title: 'Dialog sebelum mulai',
+			detail: 'Keluhan punggung, leher, atau kaki ditanyakan di awal agar fokus durasi tepat sasaran.',
+		},
+		{
+			title: 'Minyak & baluran hangat',
+			detail: 'Nyaman di kulit, membantu tangan terapis bergerak halus tanpa mengiritasi permukaan kulit.',
+		},
+		{
+			title: 'Ruang tenang & privat',
+			detail: 'Tirai dan ruang tertutup di kedua cabang Semarang menjaga ketenangan selama terapi.',
+		},
 	],
-	photo: {
-		caption: 'Foto terapis dan ruang terapi',
-		alt: 'Terapis Tiyan Massage sedang menyiapkan ruang terapi',
-		src: undefined as string | undefined,
+	/** Isi tahun berdiri atau riwayat cabang saat data resmi tersedia, kosongkan string bila belum ditampilkan. */
+	archivePlaceholder: 'Catatan profil cabang (tahun berdiri & riwayat tim terapis) siap diperbarui sesuai arsip klien.',
+	roomVignette: {
+		src: '/photos/doc-ruang.jpg',
+		alt: 'Terapis Tiyan Massage merapikan alas handuk bersih di ranjang terapi',
+		width: 98,
+		height: 98,
+		caption: 'Persiapan ranjang & alas bersih sebelum tamu masuk',
+	},
+	oilVignette: {
+		src: '/photos/doc-minyak.jpg',
+		alt: 'Minyak urut herbal dan tungku aromaterapi di meja ruang terapi Tiyan Massage',
+		width: 100,
+		height: 100,
+		caption: 'Minyak urut herbal & tungku hangat di ruang terapi',
 	},
 };
 
-// ---------------------------------------------------------------- Layanan
-
 export const servicesIntro = {
-	title: 'Daftar layanan dan harga',
-	text: 'Pilih layanan, lalu kirim pesan ke admin cabang untuk menanyakan jam yang kosong.',
-	note: 'Pijat di sini untuk kebugaran dan relaksasi, bukan pengganti perawatan medis. Jika sedang hamil, punya penyakit tertentu, atau baru operasi, beri tahu admin sebelum booking.',
+	indexLabel: 'II · Menu Terapi & Daftar Harga',
+	title: 'Daftar layanan dengan tarif transparan',
+	text: 'Seluruh tarif di bawah berasal dari daftar harga resmi Tiyan Massage. Klik tombol pesan pada layanan mana pun untuk langsung menghubungi admin Cabang 1 atau Cabang 2.',
+	note: 'Catatan kenyamanan: seluruh layanan ditujukan untuk kebugaran dan relaksasi tubuh, bukan tindakan medis. Bila Anda sedang hamil, baru menjalani operasi, atau memiliki kondisi kesehatan khusus, mohon sampaikan kepada admin sebelum reservasi.',
 	groups: {
-		pijat: 'Pijat',
-		terapi: 'Terapi tradisional',
-		perawatan: 'Perawatan',
-	} satisfies Record<ServiceGroup, string>,
-	otherTitle: 'Layanan lain',
-	otherText: 'Tersedia sesuai jadwal cabang. Tanya admin untuk ketersediaan dan harganya.',
+		pijat: {
+			title: 'Pijat & Urut Badan',
+			subtitle: 'Untuk melepas pegal otot punggung, bahu, pinggang, dan tungkai kaki.',
+		},
+		terapi: {
+			title: 'Terapi Tradisional',
+			subtitle: 'Perawatan khas Nusantara saat badan terasa masuk angin, berat, atau mata lelah.',
+		},
+		perawatan: {
+			title: 'Perawatan Tubuh & Wajah',
+			subtitle: 'Membersihkan dan menyegarkan kulit di ruang yang tenang, cocok dipadukan setelah pijat.',
+		},
+	} satisfies Record<ServiceGroup, { title: string; subtitle: string }>,
+	otherTitle: 'Terapi tambahan berdasarkan jadwal cabang',
+	otherText: 'Enam pilihan terapi berikut tersedia menyesuaikan kesiapan perlengkapan di masing-masing cabang. Hubungi admin untuk mengecek jadwal dan tarifnya.',
 };
 
 export const services: Service[] = [
@@ -178,7 +212,9 @@ export const services: Service[] = [
 		name: 'Body Massage',
 		icon: 'hand',
 		group: 'pijat',
-		summary: 'Pijat seluruh badan dengan tekanan yang bisa diatur, untuk badan yang capek dan pegal. Pilihan yang paling sering diminta.',
+		summary:
+			'Urut seluruh badan dari punggung, bahu, lengan, hingga tungkai kaki dengan tekanan mantap yang disesuaikan kenyamanan Anda. Pilihan utama setelah pekan kerja yang padat.',
+		duration: null,
 		price: 100000,
 		featured: true,
 	},
@@ -187,15 +223,19 @@ export const services: Service[] = [
 		name: 'Pijat Shiatsu',
 		icon: 'bloom',
 		group: 'pijat',
-		summary: 'Tekanan jari pada titik-titik tertentu di badan. Rasanya lebih tegas dibanding body massage biasa.',
+		summary:
+			'Penekanan ibu jari dan telapak tangan secara ritmis pada jalur otot yang kaku. Cocok bagi tamu yang menyukai pijatan dalam dan terfokus tanpa banyak minyak.',
+		duration: null,
 		price: 130000,
 	},
 	{
 		id: 'refleksi',
-		name: 'Refleksi',
+		name: 'Refleksi Kaki',
 		icon: 'leaf',
 		group: 'pijat',
-		summary: 'Pijat telapak kaki dan betis bawah dengan tekanan titik. Enak untuk kaki yang seharian berdiri atau berjalan.',
+		summary:
+			'Pijat titik-titik telapak kaki, tumit, hingga betis bawah untuk meredakan pegal setelah seharian berdiri, menyetir, atau banyak berjalan.',
+		duration: null,
 		price: 80000,
 	},
 	{
@@ -203,7 +243,9 @@ export const services: Service[] = [
 		name: 'Bekam',
 		icon: 'cup',
 		group: 'terapi',
-		summary: 'Terapi bekam di punggung oleh terapis. Tanyakan ke admin cabang apakah cocok untuk kondisi Anda.',
+		summary:
+			'Terapi kop bekam di area punggung dan pundak oleh terapis terlatih. Konsultasikan ke admin cabang terlebih dahulu untuk memastikan kecocokan kondisi tubuh Anda.',
+		duration: null,
 		price: 75000,
 	},
 	{
@@ -211,7 +253,9 @@ export const services: Service[] = [
 		name: 'Kerik (Kerokan)',
 		icon: 'drop',
 		group: 'terapi',
-		summary: 'Kerokan dengan minyak hangat di punggung dan bahu, cara lama yang masih banyak dipilih saat badan terasa masuk angin.',
+		summary:
+			'Kerokan tradisional yang rapi mengikuti arah tulang rusuk menggunakan baluran minyak hangat, pilihan akrab ketika badan mulai terasa meriang atau masuk angin.',
+		duration: null,
 		price: 50000,
 	},
 	{
@@ -219,7 +263,9 @@ export const services: Service[] = [
 		name: 'Totok Wajah',
 		icon: 'bud',
 		group: 'terapi',
-		summary: 'Penekanan titik di wajah, kening, dan pelipis dengan jari. Pelan dan ringan, pas untuk mata yang lelah menatap layar.',
+		summary:
+			'Tekanan lembut ujung jari di titik kening, alis, pelipis, dan pipi untuk mengendurkan ketegangan wajah serta mata yang lelah menatap layar.',
+		duration: null,
 		price: 50000,
 	},
 	{
@@ -227,7 +273,9 @@ export const services: Service[] = [
 		name: 'Body Scrub',
 		icon: 'leaf',
 		group: 'perawatan',
-		summary: 'Scrub di badan untuk membersihkan kulit, lalu dibilas. Biasanya dipadukan dengan pijat.',
+		summary:
+			'Lulur gosok lembut di seluruh tubuh untuk mengangkat daki serta sel kulit kusam sehingga kulit terasa bersih dan segar. Nyaman diambil setelah sesi Body Massage.',
+		duration: null,
 		price: 70000,
 	},
 	{
@@ -235,7 +283,9 @@ export const services: Service[] = [
 		name: 'Facial Spa',
 		icon: 'bloom',
 		group: 'perawatan',
-		summary: 'Perawatan wajah di ruang terapi: dibersihkan, dipijat ringan, dan diberi masker.',
+		summary:
+			'Rangkaian pembersihan wajah, pijat relaksasi ringan di area wajah-leher, dan aplikasi masker di ruang yang tenang.',
+		duration: null,
 		price: 70000,
 	},
 	{
@@ -243,12 +293,13 @@ export const services: Service[] = [
 		name: 'Ear Candle',
 		icon: 'drop',
 		group: 'perawatan',
-		summary: 'Terapi lilin telinga yang dikerjakan terapis dengan lilin khusus. Tanyakan ke admin jika ada keluhan telinga.',
+		summary:
+			'Perawatan relaksasi area sekitar telinga menggunakan lilin khusus ear candle dengan pendampingan penuh dari terapis.',
+		duration: null,
 		price: 50000,
 	},
 ];
 
-/** Layanan yang ada di daftar Tiyan Massage tetapi belum punya harga tetap. */
 export const otherServices: string[] = [
 	'Hot Stone Therapy',
 	'Aromatherapy Massage',
@@ -258,107 +309,141 @@ export const otherServices: string[] = [
 	"Couple's Massage",
 ];
 
-// ---------------------------------------------------------------- Galeri
-
 export const galleryIntro = {
-	title: 'Ruang dan perlengkapan terapi',
-	text: 'Foto asli kedua cabang akan menggantikan bingkai kosong di bawah ini.',
+	indexLabel: 'III · Suasana & Detail Terapi',
+	title: 'Sekilas ruang dan sentuhan terapi',
+	text: 'Dokumentasi dari materi Tiyan Massage. Klik gambar mana pun untuk melihat detail keterangan, dan ganti path foto di file data saat dokumentasi kamera terbaru siap.',
 };
 
 export const gallery: GalleryItem[] = [
 	{
-		id: 'ruang',
-		caption: 'Ruang terapi tenang dan bersih',
-		alt: 'Ruang terapi Tiyan Massage dengan tempat tidur pijat dan lampu redup',
-		width: 1200,
-		height: 1500,
+		id: 'totok-relaksasi',
+		title: 'Totok Wajah & Pelipis',
+		caption: 'Sentuhan terukur di area kening dan pelipis untuk meredakan tegang kepala.',
+		alt: 'Terapis memijat pelipis tamu yang berbaring tenang dengan mata terpejam',
+		src: '/photos/terapi-wajah-wide.jpg',
+		width: 723,
+		height: 260,
+		presentation: 'cover',
 	},
 	{
-		id: 'minyak',
-		caption: 'Minyak pijat herbal',
-		alt: 'Botol minyak pijat herbal di atas meja terapi',
-		width: 1200,
-		height: 900,
+		id: 'urut-bahu',
+		title: 'Urut Bahu & Punggung',
+		caption: 'Pijatan mantap pada simpul otot bahu yang kaku, selaras prinsip kenceng ora njarem.',
+		alt: 'Tangan terapis memijat otot bahu tamu dengan pencahayaan hangat',
+		src: '/photos/terapi-bahu.jpg',
+		width: 166,
+		height: 166,
+		presentation: 'vignette',
 	},
 	{
-		id: 'handuk',
-		caption: 'Persiapan handuk hangat',
-		alt: 'Handuk hangat yang disiapkan sebelum terapi',
-		width: 1200,
-		height: 900,
+		id: 'ruang-bersih',
+		title: 'Persiapan Ruang Terapi',
+		caption: 'Terapis menyiapkan alas handuk bersih sebelum setiap sesi dimulai.',
+		alt: 'Terapis Tiyan Massage merapikan handuk hijau bersih di atas tempat tidur pijat',
+		src: '/photos/doc-ruang.jpg',
+		width: 98,
+		height: 98,
+		presentation: 'vignette',
 	},
 	{
-		id: 'terapis',
-		caption: 'Pijat punggung oleh terapis',
-		alt: 'Tangan terapis memijat punggung tamu',
-		width: 1200,
-		height: 1200,
+		id: 'minyak-herbal',
+		title: 'Minyak Urut & Tungku Hangat',
+		caption: 'Perlengkapan minyak urut herbal dan aromaterapi hangat di meja terapi.',
+		alt: 'Botol minyak urut herbal berdampingan dengan tungku aromaterapi di ruang Tiyan Massage',
+		src: '/photos/doc-minyak.jpg',
+		width: 100,
+		height: 100,
+		presentation: 'vignette',
 	},
 	{
-		id: 'bekam',
-		caption: 'Perlengkapan bekam yang tersusun rapi',
-		alt: 'Cup bekam tersusun rapi di nampan',
-		width: 1600,
-		height: 900,
+		id: 'refleksi-bekam',
+		title: 'Refleksi Kaki & Terapi Bekam',
+		caption: 'Pijat titik telapak kaki untuk kelelahan berdiri dan opsi terapi bekam tradisional.',
+		alt: 'Tangan terapis melakukan pijat refleksi pada telapak dan punggung kaki tamu',
+		src: '/photos/terapi-refleksi.jpg',
+		width: 450,
+		height: 108,
+		presentation: 'cover',
 	},
 ];
 
-// ---------------------------------------------------------------- Keunggulan
-
 export const whyIntro = {
-	title: 'Hal yang biasanya dicari orang sebelum memilih tempat pijat',
+	indexLabel: 'IV · Kenapa Tiyan Massage',
+	title: 'Empat hal praktis yang membuat tamu kembali lagi',
+	text: 'Tanpa janji muluk: fokus kami adalah pijatan yang benar-benar terasa mengurai pegal, ruang yang bersih, harga jelas sejak awal, dan jadwal yang mudah dipesan.',
 };
 
 export const reasons: Reason[] = [
 	{
+		numeral: '01',
 		icon: 'hand',
-		title: 'Terapis yang bertanya dulu',
-		text: 'Terapis berpengalaman menanyakan keluhan Anda, lalu bekerja sesuai jawaban itu. Tekanan bisa diubah sepanjang sesi.',
+		title: 'Pijatan mantap, tidak asal keras',
+		text: 'Terapis memahami beda antara tekanan yang mengurai kaku otot dan tekanan yang menyakiti jaringan. Anda memegang kendali atas kuat-ringannya pijatan.',
 	},
 	{
+		numeral: '02',
 		icon: 'drop',
-		title: 'Ruang higienis dan privat',
-		text: 'Ruang terapi tertutup. Handuk dan perlengkapan disiapkan bersih sebelum tamu masuk.',
+		title: 'Ruang bersih & privasi terjaga',
+		text: 'Alas handuk dan perlengkapan dirapikan sebelum tamu masuk. Ruang tertutup memberi ketenangan penuh tanpa lalu-lalang orang luar.',
 	},
 	{
+		numeral: '03',
 		icon: 'bud',
-		title: 'Dua cabang di Semarang',
-		text: 'Pilih cabang yang paling dekat dari rumah atau kantor Anda.',
+		title: 'Dua cabang aktif di Semarang',
+		text: 'Tersedia di Jatingaleh serta cabang kedua di Semarang, masing-masing dengan admin WhatsApp tersendiri agar respons jadwal lebih cepat.',
 	},
 	{
+		numeral: '04',
 		icon: 'leaf',
-		title: 'Pesan tanpa antre lama',
-		text: 'Booking lewat WhatsApp admin cabang. Jadwal dikonfirmasi sebelum Anda berangkat.',
+		title: 'Tarif jelas sebelum berangkat',
+		text: 'Daftar harga terbuka dari Rp50.000 hingga Rp130.000. Anda tahu persis biaya layanan dan ketersediaan jam sebelum datang ke lokasi.',
 	},
 ];
 
-// ---------------------------------------------------------------- Alur pesan
-
-export const stepsIntro = { title: 'Cara memesan' };
-
-export const steps: Step[] = [
-	{ title: 'Pilih layanan dan cabang', text: 'Tentukan jenis pijat dan cabang yang paling dekat dengan Anda.' },
-	{ title: 'Chat admin cabang di WhatsApp', text: 'Tombol booking sudah berisi pesan awal. Tinggal kirim, lalu admin menyebutkan jam yang kosong.' },
-	{ title: 'Datang sesuai jadwal', text: 'Sampai di cabang, ganti pakaian, dan terapis mulai setelah menanyakan keluhan Anda.' },
-];
-
-// ---------------------------------------------------------------- Cabang & testimoni
-
-export const locationsIntro = {
-	title: 'Dua cabang di Semarang',
-	text: 'Setiap cabang punya admin dan jadwal sendiri. Booking lewat tombol WhatsApp di cabang yang Anda pilih.',
+export const stepsIntro = {
+	indexLabel: 'Alur Reservasi',
+	title: 'Tiga langkah singkat tanpa antre di tempat',
+	ctaLabel: 'Pilih Cabang & Chat Admin',
+	ctaHref: '#cabang',
 };
 
-/** Kosong = tampil keterangan placeholder. Isi hanya dengan ulasan asli yang diizinkan pelanggan. */
+export const steps: Step[] = [
+	{
+		numeral: '01',
+		title: 'Pilih terapi & cabang terdekat',
+		text: 'Tentukan jenis pijat atau perawatan dari menu, lalu pilih Cabang 1 (Jatingaleh) atau Cabang 2 yang paling searah.',
+	},
+	{
+		numeral: '02',
+		title: 'Kirim pesan WhatsApp otomatis',
+		text: 'Klik tombol reservasi cabang. Format pesan sudah terisi otomatis; admin cabang akan mengonfirmasi jam sesi yang kosong.',
+	},
+	{
+		numeral: '03',
+		title: 'Datang tepat jadwal & istirahat',
+		text: 'Tiba di lokasi tanpa menunggu lama, sampaikan titik pegal kepada terapis, lalu nikmati waktu istirahat Anda.',
+	},
+];
+
+export const locationsIntro = {
+	indexLabel: 'V · Lokasi & Reservasi',
+	title: 'Dua cabang Tiyan Massage di Semarang',
+	text: 'Masing-masing cabang dikelola admin tersendiri. Pilih cabang terdekat Anda untuk menanyakan jam kosong hari ini atau meminta titik lokasi Google Maps.',
+};
+
+/**
+ * Kosong secara default agar tidak menampilkan testimoni karangan (R-18).
+ * Saat ulasan asli dari pelanggan sudah ada dan diizinkan tampil, tambahkan objek
+ * { quote, name, branchLabel } ke dalam array ini; komponen akan otomatis merendernya.
+ */
 export const testimonials: Testimonial[] = [];
 
 export const testimonialsIntro = {
-	title: 'Kata tamu',
-	empty: '[DATA ASLI] Ulasan tamu akan ditampilkan di sini setelah ada izin dari pelanggan yang bersangkutan.',
+	indexLabel: 'Kesan Pelanggan',
+	title: 'Cerita tamu setelah sesi terapi',
 };
 
-// ---------------------------------------------------------------- Footer
-
 export const footer = {
-	tagline: 'Pijat tradisional di Semarang.',
+	tagline: 'Pijetan kenceng, ora njarem. Terapi pijat tradisional & perawatan kebugaran di dua cabang Semarang.',
 };

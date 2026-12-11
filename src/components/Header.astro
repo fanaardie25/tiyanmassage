@@ -3,16 +3,19 @@ import Brand from './ornament/Brand.astro';
 import { site, branches, waLink } from '../data/massageData';
 ---
 
-<header class="sticky top-0 z-50 border-b border-wood/15 bg-ivory text-olive">
-	<div class="mx-auto flex h-[4.25rem] max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
+<header class="sticky top-0 z-50 border-b border-wood/15 bg-ivory/95 backdrop-blur-sm">
+	<div class="mx-auto flex h-[4.5rem] max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
 		<Brand />
 
 		<nav aria-label="Navigasi utama" class="hidden lg:block">
-			<ul class="flex items-center gap-8 text-[0.95rem] font-medium">
+			<ul class="flex items-center gap-9 text-[0.925rem] font-medium text-wood">
 				{
 					site.nav.map((item) => (
 						<li>
-							<a href={item.href} class="py-2 text-wood transition-colors duration-300 hover:text-olive hover:underline hover:decoration-amber hover:decoration-2 hover:underline-offset-8">
+							<a
+								href={item.href}
+								class="relative py-2 transition-colors duration-300 hover:text-forest after:absolute after:bottom-0.5 after:left-0 after:h-[1.5px] after:w-0 after:bg-amber after:transition-all after:duration-300 hover:after:w-full"
+							>
 								{item.label}
 							</a>
 						</li>
@@ -21,61 +24,118 @@ import { site, branches, waLink } from '../data/massageData';
 			</ul>
 		</nav>
 
-		<div class="flex items-center gap-2">
-			<div class="relative hidden lg:block" id="book-menu-wrap">
-				<button type="button" class="btn btn-solid" id="book-menu-btn" aria-expanded="false" aria-controls="book-menu">
-					Booking WhatsApp
-					<svg viewBox="0 0 12 8" class="h-2 w-3 transition-transform duration-300" id="book-menu-caret" aria-hidden="true" fill="none">
-						<path d="M1 1.5 6 6.5 11 1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+		<div class="flex items-center gap-2.5">
+			<div class="relative hidden md:block" id="book-menu-wrap">
+				<button
+					type="button"
+					class="btn btn-solid px-5"
+					id="book-menu-btn"
+					aria-expanded="false"
+					aria-controls="book-menu"
+				>
+					<span>Reservasi WhatsApp</span>
+					<svg
+						viewBox="0 0 12 8"
+						class="h-2 w-3 transition-transform duration-300"
+						id="book-menu-caret"
+						aria-hidden="true"
+						fill="none"
+					>
+						<path
+							d="M1 1.5 6 6.5 11 1.5"
+							stroke="currentColor"
+							stroke-width="1.5"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+						></path>
 					</svg>
 				</button>
-				<ul id="book-menu" hidden class="absolute right-0 top-full mt-2 w-72 rounded-md border border-wood/20 bg-paper p-2 text-ink shadow-lg">
-					{
-						branches.map((b) => (
-							<li>
-								<a href={waLink(b)} target="_blank" rel="noopener" class="block rounded px-3 py-3 hover:bg-sand">
-									<span class="block font-semibold">{b.label}</span>
-									<span class="block text-sm text-wood">{b.area}</span>
-								</a>
-							</li>
-						))
-					}
-				</ul>
+
+				<div
+					id="book-menu"
+					hidden
+					class="absolute right-0 top-full mt-2.5 w-80 rounded-[4px] border border-wood/25 bg-paper p-3 text-ink shadow-xl"
+				>
+					<p class="px-2.5 pb-2 text-xs font-medium text-wood">Pilih admin cabang Semarang:</p>
+					<ul class="divide-y divide-wood/12">
+						{
+							branches.map((b) => (
+								<li>
+									<a
+										href={waLink(b)}
+										target="_blank"
+										rel="noopener"
+										class="flex items-center justify-between gap-3 rounded-[3px] px-2.5 py-3 transition-colors hover:bg-linen"
+									>
+										<span>
+											<span class="block text-sm font-semibold text-forest">
+												{b.label} · {b.area}
+											</span>
+											<span class="num mt-0.5 block text-xs text-wood">WA {b.phoneDisplay}</span>
+										</span>
+										<span class="text-xs font-semibold text-bronze">Chat</span>
+									</a>
+								</li>
+							))
+						}
+					</ul>
+				</div>
 			</div>
 
 			<button
 				type="button"
 				id="menu-btn"
-				class="grid h-11 w-11 place-items-center rounded-md border border-wood/30 lg:hidden"
+				class="inline-flex min-h-11 items-center gap-2 rounded-[3px] border border-wood/35 px-3.5 text-sm font-semibold text-forest transition-colors hover:bg-linen lg:hidden"
 				aria-expanded="false"
 				aria-controls="mobile-menu"
-				aria-label="Buka menu"
+				aria-label="Buka menu navigasi"
 			>
-				<svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" aria-hidden="true">
-					<path id="menu-open-icon" d="M4 8H20M4 16H20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
-					<path id="menu-close-icon" class="hidden" d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+				<span>Menu</span>
+				<svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" aria-hidden="true">
+					<path
+						id="menu-open-icon"
+						d="M4 8.5H20M4 15.5H20"
+						stroke="currentColor"
+						stroke-width="1.5"
+						stroke-linecap="round"
+					></path>
+					<path
+						id="menu-close-icon"
+						class="hidden"
+						d="M6 6L18 18M18 6L6 18"
+						stroke="currentColor"
+						stroke-width="1.5"
+						stroke-linecap="round"
+					></path>
 				</svg>
 			</button>
 		</div>
 	</div>
 
-	<div id="mobile-menu" hidden class="border-t border-wood/15 bg-ivory px-5 pb-6 pt-2 lg:hidden">
-		<ul class="divide-y divide-wood/10 text-lg">
-			{
-				site.nav.map((item) => (
-					<li>
-						<a href={item.href} class="block py-3 font-medium text-olive" data-close-menu>
-							{item.label}
-						</a>
-					</li>
-				))
-			}
-		</ul>
-		<div class="mt-4 grid gap-2 sm:grid-cols-2">
+	<div id="mobile-menu" hidden class="border-t border-wood/15 bg-paper px-5 pb-6 pt-3 lg:hidden">
+		<nav aria-label="Navigasi seluler">
+			<ul class="divide-y divide-wood/12">
+				{
+					site.nav.map((item) => (
+						<li>
+							<a
+								href={item.href}
+								class="flex min-h-12 items-center font-serif text-xl font-medium text-forest hover:text-bronze"
+								data-close-menu
+							>
+								{item.label}
+							</a>
+						</li>
+					))
+				}
+			</ul>
+		</nav>
+		<div class="mt-5 grid gap-2.5 sm:grid-cols-2">
 			{
 				branches.map((b) => (
-					<a href={waLink(b)} target="_blank" rel="noopener" class="btn btn-solid">
-						Booking WA {b.label}
+					<a href={waLink(b)} target="_blank" rel="noopener" class="btn btn-solid justify-between px-4">
+						<span>WA {b.label} ({b.id === 'cabang-1' ? 'Jatingaleh' : 'Semarang'})</span>
+						<span class="num text-xs font-normal text-sand">{b.phoneDisplay}</span>
 					</a>
 				))
 			}
@@ -88,26 +148,28 @@ import { site, branches, waLink } from '../data/massageData';
 	const panel = document.getElementById('mobile-menu') as HTMLElement;
 	const openIcon = document.getElementById('menu-open-icon')!;
 	const closeIcon = document.getElementById('menu-close-icon')!;
-	const bookBtn = document.getElementById('book-menu-btn') as HTMLButtonElement;
-	const bookMenu = document.getElementById('book-menu') as HTMLElement;
-	const caret = document.getElementById('book-menu-caret')!;
+	const bookBtn = document.getElementById('book-menu-btn') as HTMLButtonElement | null;
+	const bookMenu = document.getElementById('book-menu') as HTMLElement | null;
+	const caret = document.getElementById('book-menu-caret');
 
 	function setMenu(open: boolean) {
 		panel.hidden = !open;
 		btn.setAttribute('aria-expanded', String(open));
-		btn.setAttribute('aria-label', open ? 'Tutup menu' : 'Buka menu');
+		btn.setAttribute('aria-label', open ? 'Tutup menu navigasi' : 'Buka menu navigasi');
 		openIcon.classList.toggle('hidden', open);
 		closeIcon.classList.toggle('hidden', !open);
 	}
+
 	function setBook(open: boolean) {
+		if (!bookBtn || !bookMenu) return;
 		bookMenu.hidden = !open;
 		bookBtn.setAttribute('aria-expanded', String(open));
-		caret.style.transform = open ? 'rotate(180deg)' : '';
+		if (caret) caret.style.transform = open ? 'rotate(180deg)' : '';
 	}
 
 	btn.addEventListener('click', () => setMenu(btn.getAttribute('aria-expanded') !== 'true'));
 	panel.querySelectorAll('[data-close-menu]').forEach((a) => a.addEventListener('click', () => setMenu(false)));
-	bookBtn.addEventListener('click', () => setBook(bookBtn.getAttribute('aria-expanded') !== 'true'));
+	bookBtn?.addEventListener('click', () => setBook(bookBtn.getAttribute('aria-expanded') !== 'true'));
 
 	document.addEventListener('keydown', (e) => {
 		if (e.key !== 'Escape') return;
@@ -115,14 +177,18 @@ import { site, branches, waLink } from '../data/massageData';
 			setMenu(false);
 			btn.focus();
 		}
-		if (!bookMenu.hidden) {
+		if (bookMenu && !bookMenu.hidden) {
 			setBook(false);
-			bookBtn.focus();
+			bookBtn?.focus();
 		}
 	});
+
 	document.addEventListener('click', (e) => {
-		if (!bookMenu.hidden && !(e.target as Element).closest('#book-menu-wrap')) setBook(false);
+		if (bookMenu && !bookMenu.hidden && !(e.target as Element).closest('#book-menu-wrap')) {
+			setBook(false);
+		}
 	});
+
 	window.matchMedia('(min-width: 1024px)').addEventListener('change', (m) => {
 		if (m.matches) setMenu(false);
 	});

@@ -1,22 +1,20 @@
-# Tiyan Massage Semarang: arah desain
+# Tiyan Massage Semarang: Arah Desain (Branch `revisi-premium`)
 
-Dial: **ENERGY 1** (tenang), **RHYTHM 3** (tiap section berbeda komposisi), **MOTION 1-2** (hanya reveal pelan dan garis divider tergambar).
+Design Read: Reading this as a local traditional Javanese massage & therapy house landing page for Semarang residents seeking genuine body recovery and quick WhatsApp booking, in a Javanese heritage editorial apothecary & tactile sanctuary visual language, dial **ENERGY 2 / RHYTHM 3 / MOTION 2**.
+
+## Keputusan Desain & Alasan Satu Baris (R-31)
 
 | Keputusan | Alasan satu baris |
 |---|---|
-| Krem `#F7F4EE` / `#FAF8F5` | Hangat seperti kertas buku menu spa, tidak menyilaukan seperti putih murni. |
-| Olive `#2C3E35` + kayu `#5A4636` | Dua warna inti dari referensi brand (hijau daun, cokelat flyer lama). |
-| Amber `#C88A4B` | Aksen tunggal, hanya garis dan ornamen karena kontras teks di krem hanya ~3:1. |
-| Cormorant Garamond + Plus Jakarta Sans | Serif berkarakter untuk suasana spa tradisional, sans humanis yang terbaca di layar HP untuk isi dan tombol. |
-| Teratai line-art 1.4px | Satu motif identitas; stroke tetap tipis di semua ukuran (`vector-effect`). |
-| Hero tanpa foto, bingkai lengkung | Belum ada foto asli. Lengkung meniru jendela/pintu lengkung, bukan blob generik. |
-| Layanan: baris unggulan + daftar menu | Pijat Jawa layanan inti, sisanya dibaca seperti menu spa, bukan grid kartu identik. |
-| Galeri bingkai asimetris | Diminta eksplisit; ukuran bingkai berbeda mengikuti proporsi foto yang direncanakan. |
-| Keunggulan: judul sticky + daftar bergaris | Ritme berbeda dari section layanan. |
-| Cara pesan di latar olive | Tiga langkah memang proses aslinya; latar gelap memberi jeda visual sebelum cabang. |
-| Testimoni kosong berlabel `[DATA ASLI]` | R-18: tidak ada ulasan fiktif. |
-| Harga dan durasi "menyusul" | R-17: tidak ada angka tanpa sumber. Harga di flyer lama untuk Kalimantan, tidak dipakai. |
-| Tanpa em dash, tanpa emoji | R-02 dan permintaan klien. |
-| Radius: tombol 6px, bingkai 20-24px, lengkung penuh hanya di hero | Radius bervariasi sesuai fungsi (R-11). |
-| Shadow hanya di dropdown | Satu-satunya elemen yang benar-benar melayang di atas konten (R-12). |
-| Glass, glow: tidak dipakai | Tidak ada kebutuhan (R-10, R-13). |
+| Tiga lapis warna kertas (`#FCFBF8`, `#F7F4EE`, `#EBE3D3`) | Memberi kedalaman fisik seperti kertas menu cetak tanpa bergantung pada drop shadow. |
+| Tekstur serat kertas tipis (`opacity: 0.022`) | Menghilangkan kesan kanvas HTML datar agar latar terasa hangat seperti kertas spa. |
+| Hijau jati tua (`#24352D` / `#2C3E35`) & espresso (`#281F18`) | Mengangkat wibawa merek dari coklat flyer lama ke nuansa ruang terapi kayu Jawa yang tenang. |
+| Kuningan hangat (`#C88A4B` garis, `#8A5820` teks terang, `#D89A5B` teks gelap) | Satu aksen terukur yang lolos kontras WCAG AA di latar terang (5.47:1) maupun gelap (5.36:1). |
+| Cormorant Garamond + Plus Jakarta Sans dengan `lining-nums` | Judul serif memberi karakter editorial, sedangkan angka sejajar mencegah harga tampak miring. |
+| Emblem vektor teratai dalam lingkaran sapuan kuas | Menghormati ciri lingkaran daun merek asli sekaligus mengganti stiker PNG Kalimantan yang pecah. |
+| Diptych foto berbingkai passe-partout di Hero & Galeri | Menampilkan foto asli flyer klien pada ukuran optik tajam tanpa ditarik paksa hingga buram. |
+| Buku menu terapi tiga bab dengan tombol pesan per layanan | Memudahkan tamu langsung mengirim chat WhatsApp dengan nama terapi yang sudah terisi otomatis. |
+| Sudut tombol tajam terukur (`3px`), bingkai foto (`4px`–`12px`) | Membedakan tombol aksi dari bingkai ruang agar tidak terlihat seperti komponen template SaaS. |
+| Tag penanda data menyusul menggantikan garis putus-putus | Tetap jujur menandai alamat detail yang belum masuk tanpa merusak kerapian halaman seperti garis error. |
+| Blok testimoni hanya dirender bila array berisi ulasan asli | Mematuhi R-18 tanpa meninggalkan baris kosong yang membuat halaman tampak belum selesai. |
+| Animasi GSAP hanya fade-up halus dan tarikan garis divider | Menjaga ketenangan visual sesuai suasana pijat relaksasi dan mati otomatis pada `prefers-reduced-motion`. |
