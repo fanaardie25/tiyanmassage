@@ -1,0 +1,30 @@
+---
+/**
+ * Bunga teratai line-art, simetris. Stroke tetap 1.4px berapa pun ukurannya
+ * (vector-effect), supaya garis di watermark besar tetap setipis di logo kecil.
+ */
+interface Props {
+	class?: string;
+	/** Tambahkan ground line (air) di bawah bunga */
+	water?: boolean;
+}
+const { class: className = '', water = true } = Astro.props;
+---
+
+<svg
+	class={className}
+	viewBox="0 0 64 64"
+	fill="none"
+	aria-hidden="true"
+	focusable="false"
+	xmlns="http://www.w3.org/2000/svg"
+>
+	<g class="lotus-stroke">
+		<path d="M32 8C24 18 24 32 32 44C40 32 40 18 32 8Z"></path>
+		<path d="M32 44C20 40 14 28 14 18C24 22 29 32 32 44Z"></path>
+		<path d="M32 44C44 40 50 28 50 18C40 22 35 32 32 44Z"></path>
+		<path d="M32 44C18 46 8 39 4 30C14 28 24 34 32 44Z"></path>
+		<path d="M32 44C46 46 56 39 60 30C50 28 40 34 32 44Z"></path>
+		{water && <path d="M14 53C22 50.5 42 50.5 50 53"></path>}
+	</g>
+</svg>

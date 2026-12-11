@@ -1,0 +1,108 @@
+---
+import ServiceIcon from '../ornament/ServiceIcon.astro';
+import LotusDivider from '../ornament/LotusDivider.astro';
+import KawungPattern from '../ornament/KawungPattern.astro';
+import { services, otherServices, servicesIntro, formatPrice } from '../../data/massageData';
+import type { ServiceGroup } from '../../data/massageData';
+
+const featured = services.find((s) => s.featured);
+const inGroup = (g: ServiceGroup) => services.filter((s) => s.group === g && !s.featured);
+const leftPage: ServiceGroup[] = ['pijat', 'terapi'];
+const rightPage: ServiceGroup[] = ['perawatan'];
+---
+
+<section id="layanan" class="on-dark relative overflow-hidden bg-wood text-ivory">
+	<KawungPattern id="kawung-layanan" class="text-sand opacity-[0.06]" />
+
+	<div class="relative mx-auto max-w-6xl px-5 pt-10 sm:px-8">
+		<LotusDivider class="mx-auto max-w-md text-amber" />
+	</div>
+
+	<div class="relative mx-auto max-w-6xl px-5 pb-20 pt-14 sm:px-8 lg:pb-28 lg:pt-20">
+		<header class="grid gap-4 lg:grid-cols-[1fr_1fr] lg:items-end" data-reveal>
+			<h2 class="text-4xl sm:text-5xl lg:text-6xl">{servicesIntro.title}</h2>
+			<p class="max-w-md text-sand lg:justify-self-end">{servicesIntro.text}</p>
+		</header>
+
+		{
+			featured && (
+				<article class="mt-12 grid items-center gap-6 border-y border-sand/30 py-9 md:grid-cols-[auto_1fr_auto] md:gap-10" data-reveal>
+					<div class="grid h-20 w-20 place-items-center rounded-full border border-amber text-ivory md:h-28 md:w-28">
+						<ServiceIcon name={featured.icon} class="h-10 w-10 md:h-14 md:w-14" />
+					</div>
+					<div>
+						<h3 class="text-3xl sm:text-4xl">{featured.name}</h3>
+						<p class="mt-2 max-w-xl text-sand">{featured.summary}</p>
+					</div>
+					<p class="font-serif text-5xl leading-none sm:text-6xl md:text-right">{formatPrice(featured.price)}</p>
+				</article>
+			)
+		}
+
+		<!-- Dua halaman buku menu -->
+		<div class="mt-12 grid gap-0 rounded-sm border-[6px] border-double border-sand/60 bg-paper text-ink lg:grid-cols-2" data-reveal>
+			<div class="space-y-10 p-7 sm:p-10 lg:border-r lg:border-wood/25">
+				{
+					leftPage.map((g) => (
+						<div>
+							<h3 class="font-serif text-3xl text-olive">{servicesIntro.groups[g]}</h3>
+							<div class="mt-2 h-px w-12 bg-amber" />
+							<ul class="mt-5 space-y-6">
+								{inGroup(g).map((s) => (
+									<li class="flex gap-4">
+										<ServiceIcon name={s.icon} class="mt-1 h-8 w-8 shrink-0 text-olive" />
+										<div class="min-w-0 flex-1">
+											<p class="flex items-baseline gap-3">
+												<span class="text-lg font-semibold text-olive">{s.name}</span>
+												<span class="mb-1 min-w-4 flex-1 border-b border-dotted border-wood/60" aria-hidden="true" />
+												<span class="font-serif text-xl text-olive">{formatPrice(s.price)}</span>
+											</p>
+											<p class="mt-1 text-[0.95rem] text-wood">{s.summary}</p>
+										</div>
+									</li>
+								))}
+							</ul>
+						</div>
+					))
+				}
+			</div>
+
+			<div class="space-y-10 border-t border-wood/25 p-7 sm:p-10 lg:border-t-0">
+				{
+					rightPage.map((g) => (
+						<div>
+							<h3 class="font-serif text-3xl text-olive">{servicesIntro.groups[g]}</h3>
+							<div class="mt-2 h-px w-12 bg-amber" />
+							<ul class="mt-5 space-y-6">
+								{inGroup(g).map((s) => (
+									<li class="flex gap-4">
+										<ServiceIcon name={s.icon} class="mt-1 h-8 w-8 shrink-0 text-olive" />
+										<div class="min-w-0 flex-1">
+											<p class="flex items-baseline gap-3">
+												<span class="text-lg font-semibold text-olive">{s.name}</span>
+												<span class="mb-1 min-w-4 flex-1 border-b border-dotted border-wood/60" aria-hidden="true" />
+												<span class="font-serif text-xl text-olive">{formatPrice(s.price)}</span>
+											</p>
+											<p class="mt-1 text-[0.95rem] text-wood">{s.summary}</p>
+										</div>
+									</li>
+								))}
+							</ul>
+						</div>
+					))
+				}
+
+				<div>
+					<h3 class="font-serif text-3xl text-olive">{servicesIntro.otherTitle}</h3>
+					<div class="mt-2 h-px w-12 bg-amber" />
+					<p class="mt-4 text-[0.95rem] text-wood">{servicesIntro.otherText}</p>
+					<ul class="mt-4 flex flex-wrap gap-2">
+						{otherServices.map((o) => <li class="rounded border border-wood/40 px-3 py-1.5 text-sm text-olive">{o}</li>)}
+					</ul>
+				</div>
+			</div>
+		</div>
+
+		<p class="mt-8 max-w-2xl text-sm text-sand" data-reveal>{servicesIntro.note}</p>
+	</div>
+</section>

@@ -1,0 +1,53 @@
+---
+import LotusMark from '../ornament/LotusMark.astro';
+import LotusDivider from '../ornament/LotusDivider.astro';
+import LotusWatermark from '../ornament/LotusWatermark.astro';
+import { about } from '../../data/massageData';
+---
+
+<section id="tentang" class="relative overflow-hidden bg-paper">
+	<div class="mx-auto max-w-6xl px-5 sm:px-8">
+		<LotusDivider class="mx-auto max-w-md text-amber" />
+	</div>
+	<LotusWatermark class="-bottom-20 -left-24 h-[28rem] w-[28rem] text-wood opacity-[0.05]" />
+
+	<div class="relative mx-auto grid max-w-6xl gap-14 px-5 py-20 sm:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20 lg:py-28">
+		<figure class="relative mx-auto w-full max-w-md lg:mx-0" data-reveal>
+			<div class="relative aspect-[4/5] rounded-frame border border-wood/40 p-2.5">
+				{
+					about.photo.src ? (
+						<img src={about.photo.src} alt={about.photo.alt} width="800" height="1000" loading="lazy" class="h-full w-full rounded-[1.1rem] object-cover" />
+					) : (
+						<div class="grid h-full w-full place-items-center rounded-[1.1rem] bg-sand text-wood">
+							<div class="px-6 text-center">
+								<LotusMark class="mx-auto h-14 w-14 opacity-70" />
+								<p class="mt-4 text-sm font-medium"><span class="ph">[FOTO] {about.photo.caption}</span></p>
+							</div>
+						</div>
+					)
+				}
+				<LotusMark class="absolute -left-4 -top-4 h-10 w-10 bg-paper p-1 text-amber" water={false} />
+				<LotusMark class="absolute -bottom-4 -right-4 h-10 w-10 rotate-180 bg-paper p-1 text-amber" water={false} />
+			</div>
+		</figure>
+
+		<div class="self-center">
+			<h2 class="text-4xl text-olive sm:text-5xl" data-reveal>{about.title}</h2>
+			<div class="mt-7 space-y-5 text-wood" data-reveal data-reveal-delay="0.1">
+				{about.paragraphs.map((p) => <p>{p}</p>)}
+			</div>
+			<dl class="mt-9 grid gap-x-10 gap-y-5 border-t border-wood/25 pt-7 sm:grid-cols-2" data-reveal data-reveal-delay="0.2">
+				{
+					about.facts.map((f) => (
+						<div>
+							<dt class="text-sm text-wood">{f.label}</dt>
+							<dd class="mt-1 font-serif text-2xl text-olive">
+								<span class="ph">{f.value}</span>
+							</dd>
+						</div>
+					))
+				}
+			</dl>
+		</div>
+	</div>
+</section>

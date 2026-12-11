@@ -1,0 +1,12 @@
+---
+/** Siluet teratai besar dengan opacity rendah untuk sudut section. Dekoratif saja. */
+import LotusMark from './LotusMark.astro';
+interface Props {
+	class?: string;
+}
+const { class: className = '' } = Astro.props;
+---
+
+<div class:list={['pointer-events-none absolute select-none', className]} aria-hidden="true">
+	<LotusMark class="h-full w-full" water={false} />
+</div>

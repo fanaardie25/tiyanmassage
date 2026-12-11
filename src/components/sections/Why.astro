@@ -1,0 +1,29 @@
+---
+import ServiceIcon from '../ornament/ServiceIcon.astro';
+import LotusDivider from '../ornament/LotusDivider.astro';
+import { reasons, whyIntro } from '../../data/massageData';
+---
+
+<section id="keunggulan" class="relative">
+	<div class="mx-auto max-w-6xl px-5 sm:px-8">
+		<LotusDivider class="mx-auto max-w-md text-amber" />
+	</div>
+
+	<div class="mx-auto grid max-w-6xl gap-12 px-5 py-20 sm:px-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20 lg:py-28">
+		<h2 class="text-4xl text-olive sm:text-5xl lg:sticky lg:top-28 lg:self-start" data-reveal>{whyIntro.title}</h2>
+
+		<ol class="border-t border-wood/30">
+			{
+				reasons.map((r) => (
+					<li class="grid grid-cols-[auto_1fr] gap-x-6 border-b border-wood/30 py-8" data-reveal>
+						<ServiceIcon name={r.icon} class="h-10 w-10 text-olive" />
+						<div>
+							<h3 class="text-2xl text-olive sm:text-3xl">{r.title}</h3>
+							<p class="mt-2 max-w-lg text-wood">{r.text}</p>
+						</div>
+					</li>
+				))
+			}
+		</ol>
+	</div>
+</section>

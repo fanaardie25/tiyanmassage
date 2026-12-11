@@ -1,0 +1,32 @@
+---
+/**
+ * Pemisah section ala buku menu spa: dua garis tipis dengan kelopak teratai kecil di tengah.
+ * Garis digambar pelan lewat motion.ts (stroke-dashoffset), gerak dimatikan di reduced-motion.
+ */
+interface Props {
+	class?: string;
+}
+const { class: className = '' } = Astro.props;
+---
+
+<svg
+	class:list={['lotus-divider w-full', className]}
+	viewBox="0 0 400 24"
+	fill="none"
+	aria-hidden="true"
+	focusable="false"
+	preserveAspectRatio="xMidYMid meet"
+	xmlns="http://www.w3.org/2000/svg"
+>
+	<g class="lotus-stroke">
+		<path class="divider-line" pathLength="1" d="M2 12H172"></path>
+		<path class="divider-line" pathLength="1" d="M398 12H228"></path>
+		<g class="divider-flower">
+			<path d="M200 3C195 8 195 15 200 21C205 15 205 8 200 3Z"></path>
+			<path d="M200 21C192 19 187 14 186 9C192 11 197 15 200 21Z"></path>
+			<path d="M200 21C208 19 213 14 214 9C208 11 203 15 200 21Z"></path>
+			<path d="M200 21C191 22 184 19 181 15C187 14 194 16 200 21Z"></path>
+			<path d="M200 21C209 22 216 19 219 15C213 14 206 16 200 21Z"></path>
+		</g>
+	</g>
+</svg>

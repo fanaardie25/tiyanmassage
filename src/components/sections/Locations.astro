@@ -1,0 +1,86 @@
+---
+import LotusDivider from '../ornament/LotusDivider.astro';
+import { branches, waLink, locationsIntro, testimonials, testimonialsIntro } from '../../data/massageData';
+---
+
+<section id="cabang" class="relative bg-paper">
+	<div class="mx-auto max-w-6xl px-5 sm:px-8">
+		<LotusDivider class="mx-auto max-w-md text-amber" />
+	</div>
+
+	<div class="mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-28">
+		<header class="max-w-2xl" data-reveal>
+			<h2 class="text-4xl text-olive sm:text-5xl">{locationsIntro.title}</h2>
+			<p class="mt-4 text-wood">{locationsIntro.text}</p>
+		</header>
+
+		<div class="mt-12 grid gap-6 md:grid-cols-2 lg:gap-8">
+			{
+				branches.map((b, i) => (
+					<article class:list={['flex flex-col rounded-frame border border-wood/40 bg-ivory p-7 sm:p-9', i === 1 && 'md:mt-10']} data-reveal data-reveal-delay={String(i * 0.15)}>
+						<p class="text-sm font-semibold text-wood">{b.label}</p>
+						<h3 class="mt-1 text-3xl text-olive sm:text-4xl">
+							<span class:list={[b.area.startsWith('[') && 'ph']}>{b.area}</span>
+						</h3>
+
+						<dl class="mt-7 space-y-5 border-t border-wood/25 pt-6">
+							<div>
+								<dt class="text-sm font-semibold text-olive">Alamat</dt>
+								<dd class="mt-1 text-wood">
+									<span class="ph">{b.address}</span>
+									{b.landmark && <span class="mt-1 block text-sm"><span class="ph">{b.landmark}</span></span>}
+								</dd>
+							</div>
+							<div>
+								<dt class="text-sm font-semibold text-olive">WhatsApp admin</dt>
+								<dd class="mt-1 text-wood">{b.phoneDisplay}</dd>
+							</div>
+							<div>
+								<dt class="text-sm font-semibold text-olive">Jam operasional</dt>
+								<dd class="mt-1 text-wood">
+									{b.hours.map((h) => (
+										<span class="block">
+											<span class="ph">{h.days}</span>, <span class="ph">{h.time}</span>
+										</span>
+									))}
+								</dd>
+							</div>
+						</dl>
+
+						<div class="mt-8 flex flex-col gap-3 sm:flex-row lg:mt-auto lg:pt-8">
+							<a href={waLink(b)} target="_blank" rel="noopener" class="btn btn-solid flex-1">
+								Booking WA {b.label}
+							</a>
+							<a href={b.mapsUrl} target="_blank" rel="noopener" class="btn btn-line flex-1">
+								Buka Google Maps
+							</a>
+						</div>
+					</article>
+				))
+			}
+		</div>
+
+		<div class="mt-20 grid gap-8 border-t border-wood/30 pt-12 lg:grid-cols-[0.8fr_1.2fr]" data-reveal>
+			<h3 class="text-3xl text-olive sm:text-4xl">{testimonialsIntro.title}</h3>
+			{
+				testimonials.length === 0 ? (
+					<p class="max-w-xl text-wood">
+						<span class="ph">{testimonialsIntro.empty}</span>
+					</p>
+				) : (
+					<ul class="grid gap-8 sm:grid-cols-2">
+						{testimonials.map((t) => (
+							<li>
+								<blockquote class="font-serif text-2xl leading-snug text-olive">{t.quote}</blockquote>
+								<p class="mt-3 text-sm text-wood">
+									{t.name}
+									{t.detail && <span>, {t.detail}</span>}
+								</p>
+							</li>
+						))}
+					</ul>
+				)
+			}
+		</div>
+	</div>
+</section>

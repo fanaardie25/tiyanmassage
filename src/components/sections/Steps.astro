@@ -1,0 +1,26 @@
+---
+import LotusMark from '../ornament/LotusMark.astro';
+import { steps, stepsIntro } from '../../data/massageData';
+---
+
+<section id="cara-pesan" class="on-dark relative overflow-hidden bg-olive text-ivory">
+	<div class="mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-24">
+		<h2 class="max-w-xl text-4xl sm:text-5xl" data-reveal>{stepsIntro.title}</h2>
+
+		<ol class="mt-14 grid gap-10 md:grid-cols-3 md:gap-0">
+			{
+				steps.map((s, i) => (
+					<li class="relative md:px-8 md:first:pl-0 md:last:pr-0" data-reveal data-reveal-delay={String(i * 0.15)}>
+						<div class="flex items-center gap-4">
+							<LotusMark class="h-10 w-10 shrink-0 text-amber" water={false} />
+							<span class="font-serif text-5xl leading-none text-sand">{i + 1}</span>
+							{i < steps.length - 1 && <span class="hidden h-px flex-1 bg-sand/40 md:block" aria-hidden="true" />}
+						</div>
+						<h3 class="mt-5 text-2xl">{s.title}</h3>
+						<p class="mt-2 max-w-xs text-sand">{s.text}</p>
+					</li>
+				))
+			}
+		</ol>
+	</div>
+</section>

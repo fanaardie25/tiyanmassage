@@ -1,0 +1,42 @@
+---
+import '../styles/global.css';
+import { site } from '../data/massageData';
+
+interface Props {
+	title?: string;
+	description?: string;
+}
+const { title = site.title, description = site.description } = Astro.props;
+---
+
+<!doctype html>
+<html lang="id">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		<meta name="theme-color" content="#F7F4EE" />
+		<meta property="og:type" content="website" />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:locale" content="id_ID" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="generator" content={Astro.generator} />
+		<script is:inline>
+			document.documentElement.classList.add('js');
+		</script>
+	</head>
+	<body>
+		<a
+			href="#utama"
+			class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded focus:bg-olive focus:px-4 focus:py-2 focus:text-ivory"
+		>
+			Lewati ke konten
+		</a>
+		<slot />
+		<script>
+			import '../scripts/motion';
+		</script>
+	</body>
+</html>

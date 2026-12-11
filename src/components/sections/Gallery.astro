@@ -1,0 +1,113 @@
+---
+import LotusMark from '../ornament/LotusMark.astro';
+import LotusDivider from '../ornament/LotusDivider.astro';
+import { gallery, galleryIntro } from '../../data/massageData';
+
+// Susunan asimetris: satu bingkai tinggi, satu lebar, sisanya ukuran sedang.
+const layout = [
+	'col-span-2 row-span-2 lg:col-span-5',
+	'lg:col-span-4',
+	'lg:col-span-3',
+	'col-span-2 lg:col-span-3',
+	'col-span-2 lg:col-span-4',
+];
+---
+
+<section id="galeri" class="relative bg-paper">
+	<div class="mx-auto max-w-6xl px-5 sm:px-8">
+		<LotusDivider class="mx-auto max-w-md text-amber" />
+	</div>
+
+	<div class="mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-28">
+		<header class="grid gap-4 lg:grid-cols-[1fr_1fr] lg:items-end" data-reveal>
+			<h2 class="text-4xl text-olive sm:text-5xl">{galleryIntro.title}</h2>
+			<p class="text-wood lg:justify-self-end lg:text-right">{galleryIntro.text}</p>
+		</header>
+
+		<ul class="mt-12 grid auto-rows-[11rem] grid-cols-2 gap-4 sm:auto-rows-[14rem] lg:auto-rows-[15rem] lg:grid-cols-12 lg:gap-5">
+			{
+				gallery.map((item, i) => (
+					<li class:list={['min-h-0', layout[i]]} data-reveal data-reveal-delay={String((i % 3) * 0.1)}>
+						<figure class="flex h-full flex-col overflow-hidden rounded-[1.25rem] border border-wood/35 bg-ivory">
+							{item.src ? (
+								<button
+									type="button"
+									class="group relative min-h-0 flex-1 overflow-hidden text-left"
+									data-lightbox
+									data-full={item.src}
+									data-caption={item.caption}
+									data-alt={item.alt}
+									aria-label={`Perbesar foto: ${item.caption}`}
+								>
+									<img
+										src={item.src}
+										alt={item.alt}
+										width={item.width}
+										height={item.height}
+										loading="lazy"
+										class="h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.03]"
+									/>
+								</button>
+							) : (
+								<div class="grid min-h-0 flex-1 place-items-center bg-sand text-wood">
+									<div class="px-4 text-center">
+										<LotusMark class="mx-auto h-10 w-10 opacity-60" water={false} />
+										<p class="mt-2 text-xs font-medium">
+											<span class="ph">[FOTO]</span>
+										</p>
+									</div>
+								</div>
+							)}
+							<figcaption class="border-t border-wood/25 bg-paper px-4 py-2.5 text-sm text-olive">{item.caption}</figcaption>
+						</figure>
+					</li>
+				))
+			}
+		</ul>
+	</div>
+
+	<dialog id="lightbox" class="m-auto max-h-[92vh] w-[min(92vw,64rem)] border-0 bg-transparent p-0 text-ivory" aria-label="Foto diperbesar">
+		<form method="dialog" class="flex justify-end pb-2">
+			<button class="btn btn-light min-h-11" aria-label="Tutup foto">Tutup</button>
+		</form>
+		<img id="lightbox-img" src="" alt="" class="max-h-[78vh] w-full rounded-xl object-contain" />
+		<p id="lightbox-caption" class="mt-3 text-center text-sm"></p>
+	</dialog>
+</section>
+
+<style>
+	dialog::backdrop {
+		background: rgb(28 27 25 / 0.88);
+	}
+</style>
+
+<script>
+	import { gsap } from 'gsap';
+
+	const dialog = document.getElementById('lightbox') as HTMLDialogElement | null;
+	const img = document.getElementById('lightbox-img') as HTMLImageElement;
+	const cap = document.getElementById('lightbox-caption') as HTMLElement;
+	const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+	let lastTrigger: HTMLElement | null = null;
+
+	document.querySelectorAll<HTMLButtonElement>('[data-lightbox]').forEach((btn) => {
+		btn.addEventListener('click', () => {
+			if (!dialog) return;
+			lastTrigger = btn;
+			img.src = btn.dataset.full ?? '';
+			img.alt = btn.dataset.alt ?? '';
+			cap.textContent = btn.dataset.caption ?? '';
+			dialog.showModal();
+			if (!reduce.matches) gsap.fromTo(dialog, { opacity: 0 }, { opacity: 1, duration: 0.6, ease: 'power1.out' });
+		});
+	});
+
+	// Klik di area gelap (backdrop) menutup; Escape sudah ditangani <dialog>.
+	dialog?.addEventListener('click', (e) => {
+		if (e.target === dialog) dialog.close();
+	});
+	dialog?.addEventListener('close', () => {
+		img.src = '';
+		lastTrigger?.focus();
+	});
+</script>

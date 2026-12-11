@@ -1,0 +1,47 @@
+---
+import Brand from '../ornament/Brand.astro';
+import { branches, footer, site } from '../../data/massageData';
+const year = new Date().getFullYear();
+---
+
+<footer class="on-dark bg-olive text-ivory">
+	<div class="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:px-8 md:grid-cols-[1.2fr_1fr_1fr]">
+		<div>
+			<Brand dark />
+			<p class="mt-5 max-w-xs text-sand">{footer.tagline}</p>
+			<ul class="mt-6 flex flex-wrap gap-x-6 gap-y-1 text-sm">
+				{
+					site.nav.map((n) => (
+						<li>
+							<a href={n.href} class="inline-flex min-h-11 items-center text-sand underline-offset-4 hover:text-ivory hover:underline">
+								{n.label}
+							</a>
+						</li>
+					))
+				}
+			</ul>
+		</div>
+
+		{
+			branches.map((b) => (
+				<div>
+					<h2 class="font-serif text-2xl">{b.label}</h2>
+					<p class="mt-2 text-sm text-sand">
+						<span class:list={[b.area.startsWith('[') && 'ph']}>{b.area}</span>, WA {b.phoneDisplay}
+					</p>
+					<p class="mt-3 text-sm text-sand">
+						Buka:{' '}
+						{b.hours.map((h) => (
+							<span>
+								<span class="ph">{h.days}</span>, <span class="ph">{h.time}</span>
+							</span>
+						))}
+					</p>
+				</div>
+			))
+		}
+	</div>
+	<div class="border-t border-sand/25">
+		<p class="mx-auto max-w-6xl px-5 py-5 text-sm text-sand sm:px-8">&copy; {year} {site.name} {site.city}. Hak cipta dilindungi.</p>
+	</div>
+</footer>

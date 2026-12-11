@@ -1,0 +1,129 @@
+---
+import Brand from './ornament/Brand.astro';
+import { site, branches, waLink } from '../data/massageData';
+---
+
+<header class="sticky top-0 z-50 border-b border-wood/15 bg-ivory text-olive">
+	<div class="mx-auto flex h-[4.25rem] max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
+		<Brand />
+
+		<nav aria-label="Navigasi utama" class="hidden lg:block">
+			<ul class="flex items-center gap-8 text-[0.95rem] font-medium">
+				{
+					site.nav.map((item) => (
+						<li>
+							<a href={item.href} class="py-2 text-wood transition-colors duration-300 hover:text-olive hover:underline hover:decoration-amber hover:decoration-2 hover:underline-offset-8">
+								{item.label}
+							</a>
+						</li>
+					))
+				}
+			</ul>
+		</nav>
+
+		<div class="flex items-center gap-2">
+			<div class="relative hidden lg:block" id="book-menu-wrap">
+				<button type="button" class="btn btn-solid" id="book-menu-btn" aria-expanded="false" aria-controls="book-menu">
+					Booking WhatsApp
+					<svg viewBox="0 0 12 8" class="h-2 w-3 transition-transform duration-300" id="book-menu-caret" aria-hidden="true" fill="none">
+						<path d="M1 1.5 6 6.5 11 1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+					</svg>
+				</button>
+				<ul id="book-menu" hidden class="absolute right-0 top-full mt-2 w-72 rounded-md border border-wood/20 bg-paper p-2 text-ink shadow-lg">
+					{
+						branches.map((b) => (
+							<li>
+								<a href={waLink(b)} target="_blank" rel="noopener" class="block rounded px-3 py-3 hover:bg-sand">
+									<span class="block font-semibold">{b.label}</span>
+									<span class="block text-sm text-wood">{b.area}</span>
+								</a>
+							</li>
+						))
+					}
+				</ul>
+			</div>
+
+			<button
+				type="button"
+				id="menu-btn"
+				class="grid h-11 w-11 place-items-center rounded-md border border-wood/30 lg:hidden"
+				aria-expanded="false"
+				aria-controls="mobile-menu"
+				aria-label="Buka menu"
+			>
+				<svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" aria-hidden="true">
+					<path id="menu-open-icon" d="M4 8H20M4 16H20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+					<path id="menu-close-icon" class="hidden" d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+				</svg>
+			</button>
+		</div>
+	</div>
+
+	<div id="mobile-menu" hidden class="border-t border-wood/15 bg-ivory px-5 pb-6 pt-2 lg:hidden">
+		<ul class="divide-y divide-wood/10 text-lg">
+			{
+				site.nav.map((item) => (
+					<li>
+						<a href={item.href} class="block py-3 font-medium text-olive" data-close-menu>
+							{item.label}
+						</a>
+					</li>
+				))
+			}
+		</ul>
+		<div class="mt-4 grid gap-2 sm:grid-cols-2">
+			{
+				branches.map((b) => (
+					<a href={waLink(b)} target="_blank" rel="noopener" class="btn btn-solid">
+						Booking WA {b.label}
+					</a>
+				))
+			}
+		</div>
+	</div>
+</header>
+
+<script>
+	const btn = document.getElementById('menu-btn') as HTMLButtonElement;
+	const panel = document.getElementById('mobile-menu') as HTMLElement;
+	const openIcon = document.getElementById('menu-open-icon')!;
+	const closeIcon = document.getElementById('menu-close-icon')!;
+	const bookBtn = document.getElementById('book-menu-btn') as HTMLButtonElement;
+	const bookMenu = document.getElementById('book-menu') as HTMLElement;
+	const caret = document.getElementById('book-menu-caret')!;
+
+	function setMenu(open: boolean) {
+		panel.hidden = !open;
+		btn.setAttribute('aria-expanded', String(open));
+		btn.setAttribute('aria-label', open ? 'Tutup menu' : 'Buka menu');
+		openIcon.classList.toggle('hidden', open);
+		closeIcon.classList.toggle('hidden', !open);
+	}
+	function setBook(open: boolean) {
+		bookMenu.hidden = !open;
+		bookBtn.setAttribute('aria-expanded', String(open));
+		caret.style.transform = open ? 'rotate(180deg)' : '';
+	}
+
+	btn.addEventListener('click', () => setMenu(btn.getAttribute('aria-expanded') !== 'true'));
+	panel.querySelectorAll('[data-close-menu]').forEach((a) => a.addEventListener('click', () => setMenu(false)));
+	bookBtn.addEventListener('click', () => setBook(bookBtn.getAttribute('aria-expanded') !== 'true'));
+
+	document.addEventListener('keydown', (e) => {
+		if (e.key !== 'Escape') return;
+		if (!panel.hidden) {
+			setMenu(false);
+			btn.focus();
+		}
+		if (!bookMenu.hidden) {
+			setBook(false);
+			bookBtn.focus();
+		}
+	});
+	document.addEventListener('click', (e) => {
+		if (!bookMenu.hidden && !(e.target as Element).closest('#book-menu-wrap')) setBook(false);
+	});
+	window.matchMedia('(min-width: 1024px)').addEventListener('change', (m) => {
+		if (m.matches) setMenu(false);
+	});
+</script>

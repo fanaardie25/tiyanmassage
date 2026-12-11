@@ -1,0 +1,25 @@
+---
+/** Logo asli klien (lingkaran kuas hijau dengan daun) + nama cabang kota. */
+import { site } from '../../data/massageData';
+interface Props {
+	class?: string;
+	href?: string;
+	/** Di latar gelap logo diberi cakram krem agar latar putih logo tidak terlihat janggal */
+	dark?: boolean;
+}
+const { class: className = '', href = '#beranda', dark = false } = Astro.props;
+---
+
+<a href={href} class:list={['inline-flex items-center gap-3 leading-none', className]} aria-label="Tiyan Massage Semarang, ke atas halaman">
+	<img
+		src={site.logo.src}
+		alt=""
+		width={site.logo.width}
+		height={site.logo.height}
+		class:list={['h-12 w-12 shrink-0 object-contain', dark ? 'rounded-full bg-white' : 'mix-blend-multiply']}
+	/>
+	<span class="flex flex-col gap-1">
+		<span class="font-serif text-2xl font-semibold tracking-tight">Tiyan Massage</span>
+		<span class="text-[0.7rem] font-medium tracking-[0.18em]">SEMARANG</span>
+	</span>
+</a>

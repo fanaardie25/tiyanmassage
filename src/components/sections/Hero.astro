@@ -1,0 +1,45 @@
+---
+import LotusWatermark from '../ornament/LotusWatermark.astro';
+import { hero, site } from '../../data/massageData';
+---
+
+<section id="beranda" class="relative overflow-hidden">
+	<LotusWatermark class="-left-32 top-10 h-[34rem] w-[34rem] text-olive opacity-[0.05]" />
+
+	<div class="relative mx-auto grid max-w-6xl gap-14 px-5 pb-20 pt-12 sm:px-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-start lg:gap-16 lg:pb-28 lg:pt-20">
+		<div class="lg:pt-6">
+			<p class="mb-5 font-serif text-xl italic text-wood" data-reveal>Pijat tradisional di Semarang</p>
+			<h1 class="text-[3.1rem] leading-[0.98] text-olive sm:text-7xl lg:text-[5.5rem]" data-reveal data-reveal-delay="0.1">
+				Pijetan kenceng, <em class="font-medium italic text-wood">ora njarem.</em>
+			</h1>
+			<p class="mt-4 text-sm text-wood" data-reveal data-reveal-delay="0.2">{hero.taglineGloss}</p>
+			<p class="mt-6 max-w-lg text-lg text-wood" data-reveal data-reveal-delay="0.25">{hero.sub}</p>
+			<div class="mt-9 flex flex-col gap-3 sm:flex-row" data-reveal data-reveal-delay="0.3">
+				<a href={hero.primaryCta.href} class="btn btn-solid px-7">{hero.primaryCta.label}</a>
+				<a href={hero.secondaryCta.href} class="btn btn-line px-7">{hero.secondaryCta.label}</a>
+			</div>
+		</div>
+
+		<figure class="relative mx-auto w-full max-w-sm lg:max-w-none" data-reveal data-reveal-delay="0.2">
+			<div class="rounded-t-[999px] border border-wood/40 p-2.5">
+				<div class="rounded-t-[999px] border border-amber/80 p-2">
+					<img
+						src={hero.image.src}
+						alt={hero.image.alt}
+						width={hero.image.width}
+						height={hero.image.height}
+						fetchpriority="high"
+						class="aspect-[10/11] w-full rounded-t-[999px] object-cover object-[55%_30%]"
+					/>
+				</div>
+			</div>
+			<img
+				src={site.logo.src}
+				alt={site.logo.alt}
+				width={site.logo.width}
+				height={site.logo.height}
+				class="absolute -bottom-6 -left-2 h-24 w-24 rounded-full border-4 border-ivory bg-white sm:-left-6 sm:h-28 sm:w-28"
+			/>
+		</figure>
+	</div>
+</section>
