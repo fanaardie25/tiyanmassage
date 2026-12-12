@@ -13,7 +13,7 @@ import { faq, faqIntro, branches, waLink } from '../../data/massageData';
 			<p class="font-serif text-lg italic text-bronze">{faqIntro.indexLabel}</p>
 			<h2 class="mt-2 text-4xl text-forest sm:text-5xl">{faqIntro.title}</h2>
 			<p class="mt-4 text-wood">{faqIntro.text}</p>
-			<div class="mt-6 flex flex-col gap-2.5 sm:flex-row lg:flex-col xl:flex-row">
+			<div class="mt-6 flex flex-col gap-2.5 sm:flex-row lg:flex-col">
 				{
 					branches.map((b) => (
 						<a href={waLink(b)} target="_blank" rel="noopener" class="btn btn-line">
