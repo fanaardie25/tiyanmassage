@@ -1,26 +1,316 @@
 ---
 import LotusMark from '../ornament/LotusMark.astro';
-import { steps, stepsIntro } from '../../data/massageData';
+import KawungPattern from '../ornament/KawungPattern.astro';
+import {
+	branches,
+	formatPrice,
+	otherServices,
+	services,
+	servicesIntro,
+	steps,
+	stepsIntro,
+	waLink,
+	waMessage,
+} from '../../data/massageData';
+import type { ServiceGroup } from '../../data/massageData';
+
+const serviceGroups: ServiceGroup[] = ['pijat', 'terapi', 'perawatan'];
+const defaultBranch = branches[0];
+const defaultService = services[0].name;
+const defaultMessage = waMessage(defaultBranch, defaultService);
+const defaultWaUrl = waLink(defaultBranch, defaultService);
+const branchPayload = branches.map((b) => ({
+	id: b.id,
+	label: b.label,
+	area: b.area,
+	whatsapp: b.whatsapp,
+}));
 ---
 
 <section id="cara-pesan" class="on-dark relative overflow-hidden bg-olive text-ivory">
-	<div class="mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-24">
-		<h2 class="max-w-xl text-4xl sm:text-5xl" data-reveal>{stepsIntro.title}</h2>
+	<KawungPattern id="kawung-pesan" class="text-sand opacity-[0.04]" />
 
-		<ol class="mt-14 grid gap-10 md:grid-cols-3 md:gap-0">
-			{
-				steps.map((s, i) => (
-					<li class="relative md:px-8 md:first:pl-0 md:last:pr-0" data-reveal data-reveal-delay={String(i * 0.15)}>
-						<div class="flex items-center gap-4">
-							<LotusMark class="h-10 w-10 shrink-0 text-amber" water={false} />
-							<span class="font-serif text-5xl leading-none text-sand">{i + 1}</span>
-							{i < steps.length - 1 && <span class="hidden h-px flex-1 bg-sand/40 md:block" aria-hidden="true" />}
-						</div>
-						<h3 class="mt-5 text-2xl">{s.title}</h3>
-						<p class="mt-2 max-w-xs text-sand">{s.text}</p>
-					</li>
-				))
-			}
-		</ol>
+	<div class="relative mx-auto grid max-w-6xl gap-12 px-5 py-20 sm:px-8 lg:grid-cols-[1.02fr_0.98fr] lg:items-start lg:gap-16 lg:py-28">
+		<div>
+			<header data-reveal>
+				<h2 class="text-4xl sm:text-5xl">{stepsIntro.title}</h2>
+				<p class="mt-4 max-w-lg text-sand">{stepsIntro.lead}</p>
+			</header>
+
+			<ol class="mt-10 border-t border-sand/25">
+				{
+					steps.map((s, i) => (
+						<li
+							class="grid grid-cols-[2.75rem_1fr] gap-x-5 border-b border-sand/25 py-7"
+							data-reveal
+							data-reveal-delay={String(i * 0.12)}
+						>
+							<div class="pt-0.5">
+								<span class="block font-serif text-3xl italic leading-none text-sand">0{i + 1}</span>
+								<span class="mt-3 block h-px w-6 bg-amber" aria-hidden="true" />
+							</div>
+							<div>
+								<p class="text-sm font-medium text-sand">{s.stage}</p>
+								<h3 class="mt-1 text-2xl text-ivory sm:text-[1.75rem]">{s.title}</h3>
+								<p class="mt-2 max-w-md text-sand">{s.text}</p>
+							</div>
+						</li>
+					))
+				}
+			</ol>
+
+			<p class="mt-7 max-w-md text-sm text-sand" data-reveal>{stepsIntro.note}</p>
+		</div>
+
+		<div
+			id="booking-slip"
+			class="on-light rounded-frame border-[5px] border-double border-sand/65 bg-paper p-6 text-ink transition-shadow duration-500 sm:p-8 lg:p-9"
+			data-reveal
+			data-reveal-delay="0.1"
+		>
+			<div class="flex items-start gap-3.5">
+				<LotusMark class="mt-0.5 h-8 w-8 shrink-0 text-olive" water={false} />
+				<div>
+					<h3 class="text-3xl text-olive">{stepsIntro.slipTitle}</h3>
+					<div class="mt-2 h-px w-10 bg-amber" aria-hidden="true" />
+				</div>
+			</div>
+			<p class="mt-3 text-sm text-wood">{stepsIntro.slipLead}</p>
+
+			<form id="booking-composer" class="mt-6 space-y-5" data-branches={JSON.stringify(branchPayload)}>
+				<fieldset>
+					<legend class="text-sm font-semibold text-olive">Pilih cabang</legend>
+					<div class="mt-2.5 grid gap-3 sm:grid-cols-2">
+						{
+							branches.map((b, i) => (
+								<label class="branch-choice flex min-h-14 cursor-pointer items-start gap-3 rounded-md border border-wood/65 bg-ivory px-3.5 py-3 transition-colors duration-300 hover:border-olive hover:bg-sand/40">
+									<input
+										type="radio"
+										name="booking-branch"
+										value={b.id}
+										checked={i === 0}
+										class="sr-only"
+									/>
+									<span class="branch-dot mt-1 grid h-4 w-4 shrink-0 place-items-center rounded-full border border-wood/75 bg-paper" aria-hidden="true">
+										<span class="branch-dot-inner h-2 w-2 rounded-full bg-olive opacity-0 transition-opacity duration-200" />
+									</span>
+									<span class="min-w-0">
+										<span class="block text-sm font-semibold text-olive">{b.label}</span>
+										<span class="block text-xs text-wood">
+											<span class:list={[b.area.startsWith('[') && 'ph']}>{b.area}</span>
+										</span>
+										<span class="mt-0.5 block text-xs text-wood">WA {b.phoneDisplay}</span>
+									</span>
+								</label>
+							))
+						}
+					</div>
+				</fieldset>
+
+				<div>
+					<label for="booking-service" class="block text-sm font-semibold text-olive">Pilih layanan</label>
+					<div class="relative mt-2">
+						<select
+							id="booking-service"
+							name="service"
+							class="min-h-11 w-full appearance-none rounded-md border border-wood/65 bg-ivory py-2.5 pl-3.5 pr-10 text-[0.95rem] text-ink transition-colors duration-300 hover:border-olive"
+						>
+							{
+								serviceGroups.map((g) => (
+									<optgroup label={servicesIntro.groups[g]}>
+										{services
+											.filter((s) => s.group === g)
+											.map((s) => (
+												<option value={s.name} selected={s.name === defaultService}>
+													{s.name} ({formatPrice(s.price)})
+												</option>
+											))}
+									</optgroup>
+								))
+							}
+							<optgroup label="Layanan lain (tanya harga ke admin)">
+								{otherServices.map((name) => <option value={name}>{name}</option>)}
+							</optgroup>
+						</select>
+						<svg
+							viewBox="0 0 12 8"
+							class="pointer-events-none absolute right-3.5 top-1/2 h-2 w-3 -translate-y-1/2 text-olive"
+							fill="none"
+							aria-hidden="true"
+						>
+							<path
+								d="M1 1.5 6 6.5 11 1.5"
+								stroke="currentColor"
+								stroke-width="1.5"
+								stroke-linecap="round"
+								stroke-linejoin="round"
+							/>
+						</svg>
+					</div>
+				</div>
+
+				<div>
+					<label for="booking-time" class="block text-sm font-semibold text-olive">
+						Rencana waktu <span class="font-normal text-wood">(opsional)</span>
+					</label>
+					<input
+						id="booking-time"
+						name="time"
+						type="text"
+						maxlength="80"
+						autocomplete="off"
+						placeholder="Mis. Hari ini sore, besok 14.00"
+						class="mt-2 block min-h-11 w-full scroll-mb-24 rounded-md border border-wood/65 bg-ivory px-3.5 py-2.5 text-[0.95rem] text-ink placeholder:text-wood/80 transition-colors duration-300 hover:border-olive"
+					/>
+				</div>
+
+				<div class="rounded-md border border-wood/30 bg-ivory p-4">
+					<p class="text-xs font-semibold text-wood">Pratinjau pesan ke admin</p>
+					<p id="booking-preview" class="mt-1.5 text-sm leading-relaxed text-ink">{defaultMessage}</p>
+				</div>
+
+				<div>
+					<div class="flex flex-col gap-3 sm:flex-row">
+						<a
+							id="booking-wa-link"
+							href={defaultWaUrl}
+							target="_blank"
+							rel="noopener"
+							class="btn btn-solid flex-1"
+						>
+							Kirim ke WhatsApp {defaultBranch.label}
+						</a>
+						<button type="button" id="booking-copy-btn" class="btn btn-line sm:shrink-0">
+							Salin pesan
+						</button>
+					</div>
+					<p id="booking-status" class="mt-2 min-h-4 text-xs text-wood empty:hidden" role="status" aria-live="polite"></p>
+				</div>
+			</form>
+		</div>
 	</div>
 </section>
+
+<style>
+	#booking-service {
+		-webkit-appearance: none;
+		appearance: none;
+	}
+	#booking-service::picker-icon {
+		display: none;
+	}
+	.branch-choice:has(input:checked) {
+		border-color: var(--color-olive);
+		background-color: var(--color-sand);
+	}
+	.branch-choice:has(input:checked) .branch-dot {
+		border-color: var(--color-olive);
+	}
+	.branch-choice:has(input:checked) .branch-dot-inner {
+		opacity: 1;
+	}
+	.branch-choice:has(input:focus-visible) {
+		outline: 2px solid var(--color-olive);
+		outline-offset: 3px;
+	}
+</style>
+
+<script>
+	interface BranchPayload {
+		id: string;
+		label: string;
+		area: string;
+		whatsapp: string;
+	}
+
+	const form = document.getElementById('booking-composer') as HTMLFormElement | null;
+	const serviceEl = document.getElementById('booking-service') as HTMLSelectElement | null;
+	const timeEl = document.getElementById('booking-time') as HTMLInputElement | null;
+	const previewEl = document.getElementById('booking-preview') as HTMLElement | null;
+	const waLinkEl = document.getElementById('booking-wa-link') as HTMLAnchorElement | null;
+	const copyBtn = document.getElementById('booking-copy-btn') as HTMLButtonElement | null;
+	const statusEl = document.getElementById('booking-status') as HTMLElement | null;
+
+	if (form && serviceEl && timeEl && previewEl && waLinkEl && copyBtn && statusEl) {
+		const branchList: BranchPayload[] = JSON.parse(form.dataset.branches ?? '[]');
+		const slipEl = document.getElementById('booking-slip');
+		const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+		let statusTimer: number | undefined;
+		let highlightTimer: number | undefined;
+
+		function buildMessage(branch: BranchPayload, serviceName: string, preferredTime: string): string {
+			const branchText = branch.area.startsWith('[') ? branch.label : `${branch.label} (${branch.area})`;
+			const cleanTime = preferredTime.trim();
+			if (cleanTime) {
+				return `Halo Tiyan Massage ${branchText}, saya mau booking ${serviceName} untuk ${cleanTime}. Apakah jadwalnya masih tersedia?`;
+			}
+			return `Halo Tiyan Massage ${branchText}, saya mau booking ${serviceName}. Apakah hari ini atau besok masih ada jadwal kosong?`;
+		}
+
+		function currentBranch(): BranchPayload {
+			const checked = form!.querySelector<HTMLInputElement>('input[name="booking-branch"]:checked');
+			return branchList.find((b) => b.id === checked?.value) ?? branchList[0];
+		}
+
+		function sync() {
+			const branch = currentBranch();
+			const serviceName = serviceEl!.value || 'pijat';
+			const message = buildMessage(branch, serviceName, timeEl!.value);
+			previewEl!.textContent = message;
+			waLinkEl!.href = `https://wa.me/${branch.whatsapp}?text=${encodeURIComponent(message)}`;
+			waLinkEl!.textContent = `Kirim ke WhatsApp ${branch.label}`;
+		}
+
+		form.addEventListener('submit', (e) => {
+			e.preventDefault();
+			window.open(waLinkEl.href, '_blank', 'noopener');
+		});
+
+		form.querySelectorAll<HTMLInputElement>('input[name="booking-branch"]').forEach((radio) => {
+			radio.addEventListener('change', sync);
+		});
+		serviceEl.addEventListener('change', sync);
+		timeEl.addEventListener('input', sync);
+
+		copyBtn.addEventListener('click', async () => {
+			const text = previewEl.textContent ?? '';
+			window.clearTimeout(statusTimer);
+			try {
+				await navigator.clipboard.writeText(text);
+				statusEl.textContent = 'Pesan disalin. Anda bisa menempelkannya langsung di WhatsApp admin.';
+			} catch {
+				statusEl.textContent = 'Gagal menyalin otomatis. Gunakan tombol Kirim ke WhatsApp untuk langsung membuka chat.';
+			}
+			statusTimer = window.setTimeout(() => {
+				statusEl.textContent = '';
+			}, 5000);
+		});
+
+		document.addEventListener('click', (e) => {
+			const trigger = (e.target as Element | null)?.closest<HTMLElement>('[data-select-service]');
+			if (!trigger) return;
+			const chosen = trigger.dataset.selectService;
+			if (!chosen) return;
+			serviceEl.value = chosen;
+			sync();
+			window.clearTimeout(statusTimer);
+			statusEl.textContent = `Layanan ${chosen} dipilih. Pastikan cabang lalu kirim ke WhatsApp.`;
+			statusTimer = window.setTimeout(() => {
+				statusEl.textContent = '';
+			}, 6000);
+			document.getElementById('cara-pesan')?.scrollIntoView({
+				behavior: reduceMotion.matches ? 'auto' : 'smooth',
+				block: 'start',
+			});
+			if (slipEl && !reduceMotion.matches) {
+				window.clearTimeout(highlightTimer);
+				slipEl.classList.add('slip-highlight');
+				highlightTimer = window.setTimeout(() => {
+					slipEl.classList.remove('slip-highlight');
+				}, 1600);
+			}
+		});
+
+		sync();
+	}
+</script>

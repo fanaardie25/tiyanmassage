@@ -10,13 +10,25 @@ import { reasons, whyIntro } from '../../data/massageData';
 	</div>
 
 	<div class="mx-auto grid max-w-6xl gap-12 px-5 py-20 sm:px-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20 lg:py-28">
-		<h2 class="text-4xl text-olive sm:text-5xl lg:sticky lg:top-28 lg:self-start" data-reveal>{whyIntro.title}</h2>
+		<div class="lg:sticky lg:top-28 lg:self-start" data-reveal>
+			<h2 class="text-4xl text-olive sm:text-5xl">{whyIntro.title}</h2>
+			<div class="mt-5 h-px w-12 bg-amber" aria-hidden="true" />
+			<p class="mt-5 max-w-sm text-wood">
+				Dua cabang di Banyumanik dan Jatingaleh, dengan ruang tertutup serta tekanan pijat yang selalu mengikuti kenyamanan Anda.
+			</p>
+			<a href="#layanan" class="btn btn-line mt-6">Lihat daftar layanan</a>
+		</div>
 
 		<ol class="border-t border-wood/30">
 			{
-				reasons.map((r) => (
-					<li class="grid grid-cols-[auto_1fr] gap-x-6 border-b border-wood/30 py-8" data-reveal>
-						<ServiceIcon name={r.icon} class="h-10 w-10 text-olive" />
+				reasons.map((r, i) => (
+					<li class="grid grid-cols-[auto_1fr] gap-x-5 border-b border-wood/30 py-8 sm:gap-x-6" data-reveal>
+						<div class="flex flex-col items-center gap-2 pt-0.5">
+							<span class="grid h-12 w-12 place-items-center rounded-full border border-wood/25 bg-paper text-olive">
+								<ServiceIcon name={r.icon} class="h-7 w-7" />
+							</span>
+							<span class="font-serif text-sm italic text-wood" aria-hidden="true">0{i + 1}</span>
+						</div>
 						<div>
 							<h3 class="text-2xl text-olive sm:text-3xl">{r.title}</h3>
 							<p class="mt-2 max-w-lg text-wood">{r.text}</p>

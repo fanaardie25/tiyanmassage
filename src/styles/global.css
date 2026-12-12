@@ -50,7 +50,9 @@
 	button:not(:disabled),
 	summary,
 	select,
-	label[for] {
+	label[for],
+	input[type="radio"],
+	input[type="checkbox"] {
 		cursor: pointer;
 	}
 	button:disabled {
@@ -63,6 +65,9 @@
 	}
 	.on-dark :focus-visible {
 		outline-color: var(--color-sand);
+	}
+	.on-light :focus-visible {
+		outline-color: var(--color-olive);
 	}
 	::selection {
 		background: var(--color-amber);
@@ -124,6 +129,25 @@
 		border-color: var(--color-sand);
 		color: var(--color-sand);
 	}
+	.on-light .ph {
+		border-color: var(--color-wood);
+		color: var(--color-wood);
+	}
+
+	.faq-item summary {
+		list-style: none;
+	}
+	.faq-item summary::-webkit-details-marker {
+		display: none;
+	}
+	.faq-item .faq-plus-v {
+		transform-origin: center;
+		transition: transform 0.35s var(--ease-calm), opacity 0.25s var(--ease-calm);
+	}
+	.faq-item[open] .faq-plus-v {
+		transform: scaleY(0);
+		opacity: 0;
+	}
 
 	.lotus-stroke {
 		fill: none;
@@ -132,6 +156,41 @@
 		stroke-linecap: round;
 		stroke-linejoin: round;
 		vector-effect: non-scaling-stroke;
+	}
+
+	/* Tekstur halus bernuansa kertas hangat tanpa mengganggu keterbacaan teks */
+	.paper-matte {
+		background-image: radial-gradient(circle at 30% 20%, rgb(255 255 255 / 0.45), transparent 65%);
+	}
+
+	/* Lipatan tipis tengah buku menu dua halaman pada layar lebar */
+	@media (min-width: 1024px) {
+		.menu-book-right {
+			background-image: linear-gradient(90deg, rgb(90 70 54 / 0.055) 0%, transparent 5.5%);
+		}
+	}
+
+	.site-header {
+		transition:
+			background-color 0.35s var(--ease-calm),
+			border-color 0.35s var(--ease-calm);
+	}
+	.site-header[data-scrolled="true"] {
+		background-color: rgb(247 244 238 / 0.92);
+		backdrop-filter: blur(8px);
+		border-bottom-color: rgb(90 70 54 / 0.22);
+	}
+
+	.nav-link[aria-current="location"] {
+		color: var(--color-olive);
+		text-decoration-line: underline;
+		text-decoration-color: var(--color-amber);
+		text-decoration-thickness: 2px;
+		text-underline-offset: 8px;
+	}
+
+	.slip-highlight {
+		box-shadow: 0 0 0 3px var(--color-amber);
 	}
 }
 

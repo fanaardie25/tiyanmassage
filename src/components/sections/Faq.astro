@@ -1,0 +1,53 @@
+---
+import LotusDivider from '../ornament/LotusDivider.astro';
+import { faqIntro, faqs } from '../../data/massageData';
+---
+
+<section id="faq" class="relative bg-ivory">
+	<div class="mx-auto max-w-6xl px-5 sm:px-8">
+		<LotusDivider class="mx-auto max-w-md text-amber" />
+	</div>
+
+	<div class="mx-auto grid max-w-6xl gap-12 px-5 py-20 sm:px-8 lg:grid-cols-[0.78fr_1.22fr] lg:gap-16 lg:py-28">
+		<div class="lg:sticky lg:top-28 lg:self-start" data-reveal>
+			<h2 class="text-4xl text-olive sm:text-5xl">{faqIntro.title}</h2>
+			<p class="mt-4 max-w-md text-wood">{faqIntro.lead}</p>
+
+			<div class="mt-8 border-t border-wood/25 pt-6">
+				<h3 class="text-2xl text-olive">{faqIntro.helpTitle}</h3>
+				<p class="mt-2 max-w-sm text-sm text-wood">{faqIntro.helpText}</p>
+				<a href="#cara-pesan" class="btn btn-line mt-5">
+					{faqIntro.helpCta}
+				</a>
+			</div>
+		</div>
+
+		<div class="border-t border-wood/30" data-reveal data-reveal-delay="0.1">
+			{
+				faqs.map((item, i) => (
+					<details class="faq-item border-b border-wood/30" open={i === 0}>
+						<summary class="grid min-h-14 grid-cols-[2rem_1fr_auto] items-baseline gap-x-4 py-5 transition-colors duration-300 hover:bg-sand/40 sm:px-3">
+							<span class="font-serif text-xl italic leading-none text-wood" aria-hidden="true">
+								0{i + 1}
+							</span>
+							<span class="font-serif text-2xl leading-snug text-olive sm:text-[1.65rem]">
+								{item.question}
+							</span>
+							<span class="mt-1 grid h-7 w-7 shrink-0 place-items-center text-olive" aria-hidden="true">
+								<svg viewBox="0 0 20 20" class="h-5 w-5" fill="none">
+									<g class="lotus-stroke">
+										<path d="M4 10H16" />
+										<path class="faq-plus-v" d="M10 4V16" />
+									</g>
+								</svg>
+							</span>
+						</summary>
+						<div class="pb-6 pl-0 pr-2 text-wood sm:pl-[3.75rem] sm:pr-10">
+							<p class="max-w-2xl">{item.answer}</p>
+						</div>
+					</details>
+				))
+			}
+		</div>
+	</div>
+</section>

@@ -3,16 +3,20 @@ import Brand from './ornament/Brand.astro';
 import { site, branches, waLink } from '../data/massageData';
 ---
 
-<header class="sticky top-0 z-50 border-b border-wood/15 bg-ivory text-olive">
+<header id="site-header" class="site-header sticky top-0 z-50 border-b border-wood/15 bg-ivory text-olive">
 	<div class="mx-auto flex h-[4.25rem] max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
 		<Brand />
 
 		<nav aria-label="Navigasi utama" class="hidden lg:block">
-			<ul class="flex items-center gap-8 text-[0.95rem] font-medium">
+			<ul class="flex items-center gap-7 text-[0.95rem] font-medium">
 				{
 					site.nav.map((item) => (
 						<li>
-							<a href={item.href} class="py-2 text-wood transition-colors duration-300 hover:text-olive hover:underline hover:decoration-amber hover:decoration-2 hover:underline-offset-8">
+							<a
+								href={item.href}
+								data-nav-link
+								class="nav-link inline-flex min-h-11 items-center text-wood transition-colors duration-300 hover:text-olive hover:underline hover:decoration-amber hover:decoration-2 hover:underline-offset-8"
+							>
 								{item.label}
 							</a>
 						</li>
@@ -126,4 +130,43 @@ import { site, branches, waLink } from '../data/massageData';
 	window.matchMedia('(min-width: 1024px)').addEventListener('change', (m) => {
 		if (m.matches) setMenu(false);
 	});
+
+	const headerEl = document.getElementById('site-header');
+	if (headerEl) {
+		const updateScrolled = () => {
+			headerEl.dataset.scrolled = window.scrollY > 12 ? 'true' : 'false';
+		};
+		updateScrolled();
+		window.addEventListener('scroll', updateScrolled, { passive: true });
+	}
+
+	const navLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-nav-link]'));
+	const sectionMap = navLinks
+		.map((link) => {
+			const id = link.getAttribute('href')?.replace(/^#/, '') ?? '';
+			const section = id ? document.getElementById(id) : null;
+			return section ? { link, section } : null;
+		})
+		.filter((item): item is { link: HTMLAnchorElement; section: HTMLElement } => item !== null);
+
+	if (sectionMap.length > 0 && 'IntersectionObserver' in window) {
+		const observer = new IntersectionObserver(
+			(entries) => {
+				const visible = entries
+					.filter((entry) => entry.isIntersecting)
+					.sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+				if (visible.length === 0) return;
+				const activeId = visible[0].target.id;
+				sectionMap.forEach(({ link, section }) => {
+					if (section.id === activeId) {
+						link.setAttribute('aria-current', 'location');
+					} else {
+						link.removeAttribute('aria-current');
+					}
+				});
+			},
+			{ rootMargin: '-25% 0px -55% 0px', threshold: [0.1, 0.35, 0.6] },
+		);
+		sectionMap.forEach(({ section }) => observer.observe(section));
+	}
 </script>

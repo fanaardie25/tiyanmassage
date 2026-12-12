@@ -20,7 +20,10 @@ const layout = [
 
 	<div class="mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-28">
 		<header class="grid gap-4 lg:grid-cols-[1fr_1fr] lg:items-end" data-reveal>
-			<h2 class="text-4xl text-olive sm:text-5xl">{galleryIntro.title}</h2>
+			<div>
+				<h2 class="text-4xl text-olive sm:text-5xl">{galleryIntro.title}</h2>
+				<div class="mt-3 h-px w-12 bg-amber" aria-hidden="true" />
+			</div>
 			<p class="text-wood lg:justify-self-end lg:text-right">{galleryIntro.text}</p>
 		</header>
 
@@ -28,7 +31,7 @@ const layout = [
 			{
 				gallery.map((item, i) => (
 					<li class:list={['min-h-0', layout[i]]} data-reveal data-reveal-delay={String((i % 3) * 0.1)}>
-						<figure class="flex h-full flex-col overflow-hidden rounded-[1.25rem] border border-wood/35 bg-ivory">
+						<figure class="flex h-full flex-col overflow-hidden rounded-[1.25rem] border border-wood/30 bg-ivory">
 							{item.src ? (
 								<button
 									type="button"
@@ -49,16 +52,20 @@ const layout = [
 									/>
 								</button>
 							) : (
-								<div class="grid min-h-0 flex-1 place-items-center bg-sand text-wood">
-									<div class="px-4 text-center">
-										<LotusMark class="mx-auto h-10 w-10 opacity-60" water={false} />
+								<div class="paper-matte relative grid min-h-0 flex-1 place-items-center bg-sand text-wood">
+									<div class="pointer-events-none absolute inset-3 rounded-[0.8rem] border border-wood/20" aria-hidden="true" />
+									<div class="relative px-4 text-center">
+										<LotusMark class="mx-auto h-10 w-10 text-olive/60" water={false} />
 										<p class="mt-2 text-xs font-medium">
 											<span class="ph">[FOTO]</span>
 										</p>
 									</div>
 								</div>
 							)}
-							<figcaption class="border-t border-wood/25 bg-paper px-4 py-2.5 text-sm text-olive">{item.caption}</figcaption>
+							<figcaption class="flex items-baseline gap-2.5 border-t border-wood/20 bg-paper px-4 py-3 text-sm text-olive">
+								<span class="font-serif text-base italic text-wood" aria-hidden="true">0{i + 1}</span>
+								<span>{item.caption}</span>
+							</figcaption>
 						</figure>
 					</li>
 				))
@@ -102,7 +109,6 @@ const layout = [
 		});
 	});
 
-	// Klik di area gelap (backdrop) menutup; Escape sudah ditangani <dialog>.
 	dialog?.addEventListener('click', (e) => {
 		if (e.target === dialog) dialog.close();
 	});

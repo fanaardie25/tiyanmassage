@@ -57,8 +57,14 @@ export interface Reason {
 }
 
 export interface Step {
+	stage: string;
 	title: string;
 	text: string;
+}
+
+export interface FaqItem {
+	question: string;
+	answer: string;
 }
 
 export const formatPrice = (n: number | null): string =>
@@ -78,6 +84,7 @@ export const site = {
 		{ label: 'Layanan', href: '#layanan' },
 		{ label: 'Galeri', href: '#galeri' },
 		{ label: 'Cabang & Lokasi', href: '#cabang' },
+		{ label: 'Tanya Jawab', href: '#faq' },
 	],
 };
 
@@ -87,34 +94,41 @@ export const branches: Branch[] = [
 	{
 		id: 'cabang-1',
 		label: 'Cabang 1',
-		area: 'Jatingaleh',
-		address: '[Alamat lengkap Cabang 1: nama jalan, nomor, kelurahan], Jatingaleh, Semarang',
-		landmark: '[Patokan terdekat, contoh: sebelah minimarket]',
+		area: 'Grafika Barat',
+		address: 'Jl. Grafika Barat 3, Banyumanik, Kota Semarang, Jawa Tengah',
 		hours: [{ days: '[Hari buka]', time: '[Jam buka] sampai [Jam tutup]' }],
-		whatsapp: '628133257519',
-		phoneDisplay: '0813 3257 519',
+		whatsapp: '6282241243959',
+		phoneDisplay: '0822 4124 3959',
 		// TODO: ganti dengan link Google Maps asli cabang (tombol Bagikan > Salin link).
-		mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Tiyan+Massage+Jatingaleh+Semarang',
+		mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Jl+Grafika+Barat+3+Banyumanik+Semarang',
 	},
 	{
 		id: 'cabang-2',
 		label: 'Cabang 2',
-		// Flyer terpotong di kata "graf...". TODO: konfirmasi nama area cabang 2.
-		area: '[Area Cabang 2]',
-		address: '[Alamat lengkap Cabang 2: nama jalan, nomor, kelurahan], Semarang',
-		landmark: '[Patokan terdekat]',
+		area: 'Jatingaleh',
+		address: 'Jl. Jatingaleh 2 No. 298, Ngesrep Tengah 50621, Kec. Banyumanik, Kota Semarang, Jawa Tengah',
 		hours: [{ days: '[Hari buka]', time: '[Jam buka] sampai [Jam tutup]' }],
-		whatsapp: '6282241243959',
-		phoneDisplay: '0822 4124 3959',
-		// TODO: ganti dengan link Google Maps asli cabang.
-		mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Tiyan+Massage+Semarang',
+		whatsapp: '628133257519',
+		phoneDisplay: '0813 3257 519',
+		// TODO: ganti dengan link Google Maps asli cabang (tombol Bagikan > Salin link).
+		mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Jl+Jatingaleh+2+No+298+Ngesrep+Banyumanik+Semarang',
 	},
 ];
 
-/** Link wa.me dengan pesan otomatis per cabang (dan per layanan, jika diberikan). */
-export function waLink(branch: Branch, serviceName?: string): string {
+/** Pesan awal WhatsApp per cabang, opsional dengan nama layanan dan waktu yang diinginkan. */
+export function waMessage(branch: Branch, serviceName?: string, preferredTime?: string): string {
+	const branchText = branch.area.startsWith('[') ? branch.label : `${branch.label} (${branch.area})`;
 	const need = serviceName ? serviceName : 'pijat';
-	const text = `Halo Tiyan Massage ${branch.label}, saya mau booking ${need}. Apakah hari ini atau besok masih ada jadwal kosong?`;
+	const timeNote = preferredTime?.trim();
+	if (timeNote) {
+		return `Halo Tiyan Massage ${branchText}, saya mau booking ${need} untuk ${timeNote}. Apakah jadwalnya masih tersedia?`;
+	}
+	return `Halo Tiyan Massage ${branchText}, saya mau booking ${need}. Apakah hari ini atau besok masih ada jadwal kosong?`;
+}
+
+/** Link wa.me dengan pesan otomatis per cabang (dan per layanan, jika diberikan). */
+export function waLink(branch: Branch, serviceName?: string, preferredTime?: string): string {
+	const text = waMessage(branch, serviceName, preferredTime);
 	return `https://wa.me/${branch.whatsapp}?text=${encodeURIComponent(text)}`;
 }
 
@@ -124,7 +138,7 @@ export const hero = {
 	tagline: 'Pijetan kenceng, ora njarem.',
 	taglineGloss: 'Artinya: pijatan yang terasa tegas, tapi badan tidak nyeri sesudahnya.',
 	sub: 'Untuk badan yang pegal dan lelah. Tiyan Massage punya dua cabang di Semarang, dengan tekanan tangan yang disesuaikan kenyamanan Anda di ruang yang tenang dan tertutup.',
-	primaryCta: { label: 'Booking lewat WhatsApp', href: '#cabang' },
+	primaryCta: { label: 'Booking lewat WhatsApp', href: '#cara-pesan' },
 	secondaryCta: { label: 'Lihat daftar layanan', href: '#layanan' },
 	priceTitle: 'Daftar harga',
 	priceNote: 'Harga per sesi, sesuai daftar harga Tiyan Massage.',
@@ -140,20 +154,43 @@ export const hero = {
 // ---------------------------------------------------------------- Tentang
 
 export const about = {
+	eyebrow: 'Tentang Kami',
 	title: 'Tekanan tangan mengikuti kenyamanan Anda',
-	paragraphs: [
-		'Tiyan Massage mengerjakan pijat tradisional. Sebelum mulai, terapis menanyakan bagian mana yang paling pegal dan seberapa kuat tekanan yang Anda suka. Selama pijat, Anda boleh minta lebih pelan atau lebih dalam kapan saja.',
-		'Minyak dan ramuan herbal yang kami pakai dipilih yang nyaman di kulit. Kalau kulit Anda sensitif atau punya alergi, sampaikan sebelum mulai supaya terapis bisa menggantinya.',
-		'Ruang terapi tertutup dan tenang, jadi Anda bisa benar-benar berbaring dan beristirahat tanpa merasa diperhatikan.',
+	summary:
+		'Tiyan Massage mengerjakan pijat tradisional Jawa di dua cabang Semarang. Sebelum mulai, terapis menanyakan titik pegal dan tingkat tekanan yang Anda suka, lalu bekerja di ruang tertutup dengan minyak herbal yang nyaman di kulit.',
+	points: [
+		'Tekanan pijat terukur, bisa diatur saat sesi',
+		'Minyak dan ramuan herbal nyaman di kulit',
+		'Ruang terapi tertutup, bersih, dan privat',
 	],
+	primaryCta: { label: 'Lihat Layanan', href: '#layanan' },
+	secondaryCta: { label: 'Susun Pesan WA', href: '#cara-pesan' },
+	sealHref: '#cabang',
+	sealAriaLabel: 'Hubungi admin dan lihat lokasi 2 cabang Semarang',
+	highlightCard: {
+		value: '2',
+		label: 'Cabang Semarang',
+		sub: '9 Layanan Utama',
+	},
 	facts: [
 		{ label: 'Berdiri sejak', value: '[Tahun berdiri]' },
 		{ label: 'Pengalaman terapis', value: '[Lama pengalaman, isi dengan data asli]' },
 	],
-	photo: {
-		caption: 'Foto terapis dan ruang terapi',
-		alt: 'Terapis Tiyan Massage sedang menyiapkan ruang terapi',
-		src: undefined as string | undefined,
+	photos: {
+		primary: {
+			caption: 'Terapis dan ruang terapi utama',
+			alt: 'Terapis Tiyan Massage sedang menyiapkan ruang terapi',
+			src: undefined as string | undefined,
+			width: 800,
+			height: 1000,
+		},
+		secondary: {
+			caption: 'Minyak herbal dan suasana sesi pijat',
+			alt: 'Perlengkapan minyak herbal dan handuk hangat di ruang Tiyan Massage',
+			src: undefined as string | undefined,
+			width: 960,
+			height: 600,
+		},
 	},
 };
 
@@ -332,14 +369,71 @@ export const reasons: Reason[] = [
 	},
 ];
 
-// ---------------------------------------------------------------- Alur pesan
-
-export const stepsIntro = { title: 'Cara memesan' };
+export const stepsIntro = {
+	title: 'Cara memesan',
+	lead: 'Setiap cabang punya admin dan jadwal sendiri. Siapkan pesan di samping supaya jadwal Anda dikonfirmasi sebelum berangkat.',
+	note: 'Tidak perlu daftar akun. Setelah admin membalas jam yang kosong, Anda tinggal datang sesuai jadwal.',
+	slipTitle: 'Siapkan pesan WhatsApp',
+	slipLead: 'Pilih cabang dan layanan, pesan langsung siap dikirim ke admin cabang terkait.',
+};
 
 export const steps: Step[] = [
-	{ title: 'Pilih layanan dan cabang', text: 'Tentukan jenis pijat dan cabang yang paling dekat dengan Anda.' },
-	{ title: 'Chat admin cabang di WhatsApp', text: 'Tombol booking sudah berisi pesan awal. Tinggal kirim, lalu admin menyebutkan jam yang kosong.' },
-	{ title: 'Datang sesuai jadwal', text: 'Sampai di cabang, ganti pakaian, dan terapis mulai setelah menanyakan keluhan Anda.' },
+	{
+		stage: 'Sebelum berangkat',
+		title: 'Tentukan cabang dan layanan',
+		text: 'Pilih cabang Semarang yang paling dekat dari lokasi Anda beserta pijat atau terapi yang dibutuhkan.',
+	},
+	{
+		stage: 'Konfirmasi admin',
+		title: 'Kirim pesan ke WhatsApp cabang',
+		text: 'Kirim pesan yang sudah tersusun ke admin cabang. Admin akan mengabarkan jam yang kosong sebelum Anda keluar rumah.',
+	},
+	{
+		stage: 'Saat tiba di ruang terapi',
+		title: 'Sampaikan keluhan sebelum mulai',
+		text: 'Setelah ganti pakaian di ruang tertutup, terapis menanyakan bagian badan yang paling pegal dan tekanan yang Anda nyaman.',
+	},
+];
+
+export const faqIntro = {
+	title: 'Pertanyaan yang sering ditanyakan',
+	lead: 'Hal-hal praktis seputar tekanan pijat, minyak herbal, privasi ruangan, dan cara booking di dua cabang kami.',
+	helpTitle: 'Masih ada hal lain yang ingin dipastikan?',
+	helpText: 'Tanyakan langsung ke admin cabang sebelum berangkat, termasuk untuk kondisi khusus atau ketersediaan layanan lain.',
+	helpCta: 'Siapkan pesan WhatsApp',
+};
+
+export const faqs: FaqItem[] = [
+	{
+		question: 'Apakah pijatannya sakit atau bikin badan nyeri sesudahnya?',
+		answer:
+			'Tiyan Massage mengusung pijatan yang terasa tegas tanpa membuat badan nyeri setelahnya (ora njarem). Sebelum sesi dimulai, terapis menanyakan bagian mana yang paling pegal dan seberapa kuat tekanan yang Anda suka. Selama pijat berjalan, Anda bebas meminta lebih pelan atau lebih dalam kapan saja.',
+	},
+	{
+		question: 'Apa beda Body Massage dengan Pijat Shiatsu?',
+		answer:
+			'Body Massage (Rp100.000) memijat seluruh badan dengan tekanan yang disesuaikan untuk meredakan lelah dan pegal. Pijat Shiatsu (Rp130.000) memakai tekanan jari pada titik-titik tertentu di badan sehingga rasanya lebih tegas dibanding body massage biasa.',
+	},
+	{
+		question: 'Bagaimana jika kulit saya sensitif terhadap minyak pijat?',
+		answer:
+			'Kami memilih minyak dan ramuan herbal yang nyaman di kulit. Jika Anda punya kulit sensitif atau alergi terhadap bahan tertentu, sampaikan kepada terapis sebelum sesi dimulai agar minyaknya bisa diganti.',
+	},
+	{
+		question: 'Apakah aman untuk ibu hamil atau orang dengan kondisi kesehatan tertentu?',
+		answer:
+			'Layanan di Tiyan Massage ditujukan untuk kebugaran dan relaksasi, bukan pengganti perawatan medis. Jika Anda sedang hamil, memiliki penyakit tertentu, baru menjalani operasi, atau ingin mengambil layanan bekam dan ear candle, beri tahu admin cabang sebelum booking.',
+	},
+	{
+		question: 'Seperti apa ruang terapinya, apakah tertutup?',
+		answer:
+			'Ruang terapi kami tertutup dan tenang sehingga Anda bisa berbaring dan beristirahat tanpa merasa diperhatikan. Handuk dan perlengkapan disiapkan bersih sebelum setiap tamu masuk.',
+	},
+	{
+		question: 'Apakah harus booking dulu, dan bagaimana tarif layanan lain seperti Hot Stone?',
+		answer:
+			'Kami sarankan booking lewat WhatsApp admin cabang yang Anda tuju terlebih dahulu agar jadwal dipastikan sebelum Anda berangkat. Untuk layanan tambahan seperti Hot Stone Therapy, Aromatherapy Massage, Deep Tissue Massage, Swedish Massage, Herbal Compress Therapy, dan Couple\'s Massage, ketersediaan serta harganya mengikuti jadwal masing-masing cabang dan bisa ditanyakan langsung ke admin.',
+	},
 ];
 
 // ---------------------------------------------------------------- Cabang & testimoni
