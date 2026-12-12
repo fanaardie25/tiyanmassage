@@ -21,6 +21,8 @@ export interface Branch {
 	/** Tampilan nomor untuk dibaca orang */
 	phoneDisplay: string;
 	mapsUrl: string;
+	/** URL embed Google Maps (otomatis dari alamat; ganti dengan embed pin resmi bila tersedia). */
+	mapEmbedUrl: string;
 }
 
 export interface Service {
@@ -101,6 +103,8 @@ export const branches: Branch[] = [
 		phoneDisplay: '0822 4124 3959',
 		// TODO: ganti dengan link Google Maps asli cabang (tombol Bagikan > Salin link).
 		mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Jl+Grafika+Barat+3+Banyumanik+Semarang',
+		mapEmbedUrl:
+			'https://maps.google.com/maps?q=Jl.+Grafika+Barat+3,+Banyumanik,+Semarang&t=&z=16&ie=UTF8&iwloc=&output=embed',
 	},
 	{
 		id: 'cabang-2',
@@ -112,6 +116,8 @@ export const branches: Branch[] = [
 		phoneDisplay: '0813 3257 519',
 		// TODO: ganti dengan link Google Maps asli cabang (tombol Bagikan > Salin link).
 		mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Jl+Jatingaleh+2+No+298+Ngesrep+Banyumanik+Semarang',
+		mapEmbedUrl:
+			'https://maps.google.com/maps?q=Jl.+Jatingaleh+2+No.+298,+Ngesrep,+Banyumanik,+Semarang&t=&z=16&ie=UTF8&iwloc=&output=embed',
 	},
 ];
 
@@ -439,8 +445,9 @@ export const faqs: FaqItem[] = [
 // ---------------------------------------------------------------- Cabang & testimoni
 
 export const locationsIntro = {
-	title: 'Dua cabang di Semarang',
-	text: 'Setiap cabang punya admin dan jadwal sendiri. Booking lewat tombol WhatsApp di cabang yang Anda pilih.',
+	eyebrow: 'Lokasi & Reservasi',
+	title: 'Dua cabang aktif di Banyumanik, Semarang',
+	text: 'Pilih cabang terdekat untuk melihat peta lokasi, menyalin alamat, atau langsung menghubungi admin WhatsApp masing-masing cabang.',
 };
 
 /** Kosong = tampil keterangan placeholder. Isi hanya dengan ulasan asli yang diizinkan pelanggan. */
