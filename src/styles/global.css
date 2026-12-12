@@ -88,6 +88,10 @@
 		outline-color: var(--color-amber-light);
 	}
 
+	.on-dark .on-light :focus-visible {
+		outline-color: var(--color-forest);
+	}
+
 	::selection {
 		background: var(--color-amber);
 		color: var(--color-ink);

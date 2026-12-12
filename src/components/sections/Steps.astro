@@ -1,37 +1,120 @@
 ---
 import LotusMark from '../ornament/LotusMark.astro';
 import LotusWatermark from '../ornament/LotusWatermark.astro';
-import { steps, stepsIntro } from '../../data/massageData';
+import { steps, stepsIntro, composer, branches, services, otherServices, waLink, waText } from '../../data/massageData';
+
+const first = branches[0];
 ---
 
 <section id="cara-pesan" class="on-dark relative overflow-hidden bg-forest text-paper">
-	<LotusWatermark class="-right-24 -top-20 h-96 w-96 text-paper opacity-[0.05]" />
+	<LotusWatermark class="-bottom-28 -left-20 h-96 w-96 text-paper opacity-[0.05]" />
 
-	<div class="relative mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-24">
-		<div class="flex flex-col justify-between gap-6 border-b border-sand/20 pb-10 md:flex-row md:items-end" data-reveal>
-			<div>
+	<div class="relative mx-auto grid max-w-6xl gap-14 px-5 py-20 sm:px-8 lg:grid-cols-[0.95fr_1.05fr] lg:gap-20 lg:py-28">
+		<div>
+			<div data-reveal>
 				<p class="font-serif text-lg italic text-amber-light">{stepsIntro.indexLabel}</p>
-				<h2 class="mt-2 max-w-xl text-4xl text-paper sm:text-5xl">{stepsIntro.title}</h2>
+				<h2 class="mt-2 text-4xl text-paper sm:text-5xl">{stepsIntro.title}</h2>
+				<p class="mt-4 max-w-md text-sand">{stepsIntro.text}</p>
 			</div>
-			<a href={stepsIntro.ctaHref} class="btn btn-light self-start md:self-auto">
-				{stepsIntro.ctaLabel}
-			</a>
+
+			<ol class="mt-12 border-t border-sand/20">
+				{
+					steps.map((s, i) => (
+						<li class="grid grid-cols-[4.5rem_1fr] gap-x-5 border-b border-sand/20 py-7" data-reveal data-reveal-delay={String(i * 0.1)}>
+							<span class="font-serif text-3xl italic leading-none text-amber-light">{s.numeral}</span>
+							<div>
+								<h3 class="text-2xl text-paper">{s.title}</h3>
+								<p class="mt-2 text-[0.95rem] leading-relaxed text-sand">{s.text}</p>
+							</div>
+						</li>
+					))
+				}
+			</ol>
 		</div>
 
-		<ol class="mt-12 grid gap-10 md:grid-cols-3 md:gap-8">
-			{
-				steps.map((s, i) => (
-					<li class="relative" data-reveal data-reveal-delay={String(i * 0.12)}>
-						<div class="flex items-center gap-3.5">
-							<span class="num font-serif text-4xl font-semibold text-amber-light sm:text-5xl">{s.numeral}</span>
-							<LotusMark class="h-7 w-7 shrink-0 text-sand/70" water={false} />
-							<span class="h-px flex-1 bg-sand/25" aria-hidden="true" />
-						</div>
-						<h3 class="mt-5 text-2xl text-paper sm:text-[1.65rem]">{s.title}</h3>
-						<p class="mt-2.5 text-[0.95rem] leading-relaxed text-sand">{s.text}</p>
-					</li>
-				))
-			}
-		</ol>
+		<!-- Pesan benar-benar disusun di sini; tombol kirim membuka WhatsApp cabang terpilih. -->
+		<div class="on-light atelier-frame self-start bg-paper p-6 text-ink sm:p-9 lg:sticky lg:top-28" data-reveal data-reveal-delay="0.12">
+			<span class="pointer-events-none absolute left-2.5 top-2.5 h-4 w-4 border-l border-t border-amber" aria-hidden="true"></span>
+			<span class="pointer-events-none absolute bottom-2.5 right-2.5 h-4 w-4 border-b border-r border-amber" aria-hidden="true"></span>
+
+			<div class="flex items-center justify-between border-b border-wood/20 pb-4">
+				<p class="font-serif text-2xl text-forest">Susun pesan reservasi</p>
+				<LotusMark class="h-9 w-9 text-bronze" water={false} />
+			</div>
+
+			<fieldset class="mt-6">
+				<legend class="text-sm font-semibold text-forest">{composer.branchLegend}</legend>
+				<div class="mt-2.5 grid gap-3 sm:grid-cols-2">
+					{
+						branches.map((b, i) => (
+							<label class="block">
+								<input type="radio" name="composer-branch" value={b.id} checked={i === 0} class="peer sr-only" />
+								<span class="block min-h-[4.5rem] rounded-[3px] border border-wood/30 bg-ivory px-4 py-3 transition-colors peer-checked:border-forest peer-checked:bg-linen peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-forest hover:border-forest">
+									<span class="block font-serif text-xl font-semibold text-forest">{b.label}</span>
+									<span class="num mt-0.5 block text-xs text-wood">
+										{b.id === 'cabang-1' ? 'Jatingaleh' : 'Semarang'} · {b.phoneDisplay}
+									</span>
+								</span>
+							</label>
+						))
+					}
+				</div>
+			</fieldset>
+
+			<div class="mt-5">
+				<label for="composer-service" class="text-sm font-semibold text-forest">{composer.serviceLabel}</label>
+				<select
+					id="composer-service"
+					class="mt-2 min-h-12 w-full rounded-[3px] border border-wood/35 bg-ivory px-3.5 text-[0.95rem] text-ink hover:border-forest"
+				>
+					<option value="">{composer.serviceAny}</option>
+					<optgroup label="Daftar harga">
+						{services.map((s) => <option value={s.name}>{s.name}</option>)}
+					</optgroup>
+					<optgroup label="Tanya ketersediaan">
+						{otherServices.map((o) => <option value={o}>{o}</option>)}
+					</optgroup>
+				</select>
+			</div>
+
+			<div class="mt-6">
+				<p class="text-sm font-semibold text-forest">{composer.previewLabel}</p>
+				<div class="mt-2 rounded-[3px] border border-wood/25 bg-linen/70 p-4">
+					<p class="num text-xs text-wood" id="composer-to">Kepada admin {first.label} · {first.phoneDisplay}</p>
+					<p class="mt-2 font-serif text-[1.35rem] leading-snug text-espresso" id="composer-preview" aria-live="polite">
+						{waText(first)}
+					</p>
+				</div>
+			</div>
+
+			<a id="composer-send" href={waLink(first)} target="_blank" rel="noopener" class="btn btn-solid mt-6 w-full">
+				{composer.sendPrefix} <span id="composer-send-label">{first.label}</span>
+			</a>
+			<p class="mt-3 text-xs text-wood">{composer.note}</p>
+		</div>
 	</div>
 </section>
+
+<script>
+	import { branches, waLink, waText } from '../../data/massageData';
+
+	const radios = document.querySelectorAll<HTMLInputElement>('input[name="composer-branch"]');
+	const select = document.getElementById('composer-service') as HTMLSelectElement;
+	const preview = document.getElementById('composer-preview')!;
+	const to = document.getElementById('composer-to')!;
+	const send = document.getElementById('composer-send') as HTMLAnchorElement;
+	const sendLabel = document.getElementById('composer-send-label')!;
+
+	function update() {
+		const checked = Array.from(radios).find((r) => r.checked);
+		const branch = branches.find((b) => b.id === checked?.value) ?? branches[0];
+		const service = select.value || undefined;
+		preview.textContent = waText(branch, service);
+		to.textContent = `Kepada admin ${branch.label} · ${branch.phoneDisplay}`;
+		send.href = waLink(branch, service);
+		sendLabel.textContent = branch.label;
+	}
+
+	radios.forEach((r) => r.addEventListener('change', update));
+	select.addEventListener('change', update);
+</script>

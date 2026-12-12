@@ -1,0 +1,45 @@
+---
+import LotusDivider from '../ornament/LotusDivider.astro';
+import { faq, faqIntro, branches, waLink } from '../../data/massageData';
+---
+
+<section id="faq" class="relative bg-ivory">
+	<div class="mx-auto max-w-6xl px-5 pt-10 sm:px-8">
+		<LotusDivider class="mx-auto max-w-sm text-amber" />
+	</div>
+
+	<div class="mx-auto grid max-w-6xl gap-12 px-5 pb-20 pt-12 sm:px-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16 lg:pb-28 lg:pt-16">
+		<div class="lg:sticky lg:top-28 lg:self-start" data-reveal>
+			<p class="font-serif text-lg italic text-bronze">{faqIntro.indexLabel}</p>
+			<h2 class="mt-2 text-4xl text-forest sm:text-5xl">{faqIntro.title}</h2>
+			<p class="mt-4 text-wood">{faqIntro.text}</p>
+			<div class="mt-6 flex flex-col gap-2.5 sm:flex-row lg:flex-col xl:flex-row">
+				{
+					branches.map((b) => (
+						<a href={waLink(b)} target="_blank" rel="noopener" class="btn btn-line">
+							Tanya admin {b.label}
+						</a>
+					))
+				}
+			</div>
+		</div>
+
+		<div class="border-t border-wood/25" data-reveal data-reveal-delay="0.08">
+			{
+				faq.map((item, i) => (
+					<details class="group border-b border-wood/25">
+						<summary class="flex min-h-[4.25rem] list-none items-start gap-4 py-5 [&::-webkit-details-marker]:hidden">
+							<span class="num mt-1 font-serif text-lg italic text-bronze">{String(i + 1).padStart(2, '0')}</span>
+							<span class="flex-1 font-serif text-xl font-medium leading-snug text-forest sm:text-[1.4rem]">{item.q}</span>
+							<span
+								class="relative mt-2 h-4 w-4 shrink-0 before:absolute before:left-0 before:top-1/2 before:h-px before:w-full before:bg-forest after:absolute after:left-1/2 after:top-0 after:h-full after:w-px after:bg-forest after:transition-transform group-open:after:scale-y-0"
+								aria-hidden="true"
+							/>
+						</summary>
+						<p class="pb-6 pl-11 pr-8 text-[0.97rem] leading-relaxed text-wood">{item.a}</p>
+					</details>
+				))
+			}
+		</div>
+	</div>
+</section>

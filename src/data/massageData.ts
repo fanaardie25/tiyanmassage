@@ -107,10 +107,13 @@ export const branches: Branch[] = [
 	},
 ];
 
-export function waLink(branch: Branch, serviceName?: string): string {
+export function waText(branch: Branch, serviceName?: string): string {
 	const topic = serviceName ? `layanan ${serviceName}` : 'sesi pijat';
-	const text = `Halo Admin Tiyan Massage (${branch.label}), saya ingin reservasi ${topic}. Apakah hari ini atau besok ada jadwal yang tersedia?`;
-	return `https://wa.me/${branch.whatsapp}?text=${encodeURIComponent(text)}`;
+	return `Halo Admin Tiyan Massage (${branch.label}), saya ingin reservasi ${topic}. Apakah hari ini atau besok ada jadwal yang tersedia?`;
+}
+
+export function waLink(branch: Branch, serviceName?: string): string {
+	return `https://wa.me/${branch.whatsapp}?text=${encodeURIComponent(waText(branch, serviceName))}`;
 }
 
 export const hero = {
@@ -402,30 +405,75 @@ export const reasons: Reason[] = [
 ];
 
 export const stepsIntro = {
-	indexLabel: 'Alur Reservasi',
-	title: 'Tiga langkah singkat tanpa antre di tempat',
-	ctaLabel: 'Pilih Cabang & Chat Admin',
-	ctaHref: '#cabang',
+	indexLabel: 'Cara Reservasi',
+	title: 'Tulis pesannya di sini, kirim ke admin cabang',
+	text: 'Pilih cabang dan layanan, lihat pesan yang akan terkirim, lalu buka WhatsApp. Tidak perlu daftar atau membayar di muka untuk menanyakan jadwal.',
 };
 
 export const steps: Step[] = [
 	{
-		numeral: '01',
-		title: 'Pilih terapi & cabang terdekat',
-		text: 'Tentukan jenis pijat atau perawatan dari menu, lalu pilih Cabang 1 (Jatingaleh) atau Cabang 2 yang paling searah.',
+		numeral: 'Satu',
+		title: 'Pilih cabang dan layanan',
+		text: 'Cabang mana yang searah dengan Anda, dan terapi apa yang dicari. Belum tahu? Biarkan pilihan layanan "Belum tentu", admin akan membantu memilihkan.',
 	},
 	{
-		numeral: '02',
-		title: 'Kirim pesan WhatsApp otomatis',
-		text: 'Klik tombol reservasi cabang. Format pesan sudah terisi otomatis; admin cabang akan mengonfirmasi jam sesi yang kosong.',
+		numeral: 'Dua',
+		title: 'Kirim pesan yang sudah tertulis',
+		text: 'Pesan awal sudah disiapkan. Admin cabang membalas dengan jam yang masih kosong, lalu Anda memilih.',
 	},
 	{
-		numeral: '03',
-		title: 'Datang tepat jadwal & istirahat',
-		text: 'Tiba di lokasi tanpa menunggu lama, sampaikan titik pegal kepada terapis, lalu nikmati waktu istirahat Anda.',
+		numeral: 'Tiga',
+		title: 'Datang, lalu sebutkan pegalnya',
+		text: 'Sampai di cabang, sampaikan bagian yang pegal dan tekanan yang Anda suka sebelum terapis mulai.',
 	},
 ];
 
+export const composer = {
+	branchLegend: 'Cabang tujuan',
+	serviceLabel: 'Layanan yang dicari',
+	serviceAny: 'Belum tentu, tanya admin',
+	previewLabel: 'Pesan yang akan terkirim',
+	sendPrefix: 'Kirim ke WhatsApp',
+	note: 'WhatsApp terbuka di aplikasi Anda. Pesan bisa diubah dulu sebelum dikirim.',
+};
+
+export interface FaqItem {
+	q: string;
+	a: string;
+}
+
+export const faqIntro = {
+	indexLabel: 'Tanya Jawab',
+	title: 'Hal yang sering ditanyakan sebelum datang',
+	text: 'Belum ketemu jawabannya? Tulis langsung ke admin cabang lewat WhatsApp.',
+};
+
+export const faq: FaqItem[] = [
+	{
+		q: 'Pijatannya kenceng, tapi apakah badan tidak nyeri besoknya?',
+		a: 'Itu yang kami usahakan lewat teknik urut yang mengikuti jalur otot, bukan sekadar menekan keras. Tekanan bisa diubah kapan saja selama sesi. Kalau terasa terlalu kuat atau terlalu ringan, sebut saja ke terapis.',
+	},
+	{
+		q: 'Bagaimana cara booking, dan apa harus datang dulu untuk daftar?',
+		a: 'Tidak perlu daftar. Pilih cabang, kirim pesan WhatsApp ke admin cabang tersebut, lalu admin menyebutkan jam yang masih kosong. Tombol di bagian Cara Reservasi sudah menyiapkan pesan awalnya.',
+	},
+	{
+		q: 'Harga di daftar sudah pasti, atau bisa berubah?',
+		a: 'Harga di daftar adalah tarif per sesi dari daftar harga Tiyan Massage. Untuk terapi tambahan seperti Hot Stone atau Couple\'s Massage, tarif dan ketersediaannya ditanyakan ke admin cabang.',
+	},
+	{
+		q: 'Kulit saya sensitif atau mudah alergi, apakah aman?',
+		a: 'Beri tahu terapis sebelum mulai bila Anda punya alergi atau kulit sensitif. Minyak dan baluran yang dipakai bisa disesuaikan atau diganti.',
+	},
+	{
+		q: 'Saya sedang hamil, baru operasi, atau punya penyakit tertentu. Boleh dipijat?',
+		a: 'Sampaikan kondisi Anda ke admin sebelum booking. Layanan di sini untuk kebugaran dan relaksasi, bukan tindakan medis, dan beberapa terapi seperti bekam perlu dipastikan dulu kecocokannya.',
+	},
+	{
+		q: 'Jam buka dan alamat lengkapnya di mana?',
+		a: 'Cabang 1 ada di kawasan Jatingaleh, Semarang. Cabang 2 juga di Semarang. Jam buka dan titik lokasi lengkap dikonfirmasi admin cabang lewat WhatsApp, atau lihat tombol Google Maps di bagian Cabang.',
+	},
+];
 export const locationsIntro = {
 	indexLabel: 'V · Lokasi & Reservasi',
 	title: 'Dua cabang Tiyan Massage di Semarang',
