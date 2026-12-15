@@ -1,0 +1,49 @@
+# Konfigurasi produksi untuk Shared Hosting (Apache / LiteSpeed / cPanel / hPanel)
+Options -Indexes
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+	RewriteEngine On
+
+	# 1. Paksa HTTPS (biarkan validasi AutoSSL / Let's Encrypt tetap berjalan lancar)
+	RewriteCond %{REQUEST_URI} !^/\.well-known/ [NC]
+	RewriteCond %{HTTPS} !=on
+	RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
+	RewriteRule ^ https://tiyanmassage.com%{REQUEST_URI} [L,R=301]
+
+	# 2. Arahkan www ke domain utama (tiyanmassage.com)
+	RewriteCond %{HTTP_HOST} ^www\.tiyanmassage\.com$ [NC]
+	RewriteRule ^ https://tiyanmassage.com%{REQUEST_URI} [L,R=301]
+</IfModule>
+
+<IfModule mod_headers.c>
+	Header always set X-Content-Type-Options "nosniff"
+	Header always set X-Frame-Options "SAMEORIGIN"
+	Header always set Referrer-Policy "strict-origin-when-cross-origin"
+
+	<FilesMatch "\.(html|htm)$">
+		Header set Cache-Control "public, max-age=0, must-revalidate"
+	</FilesMatch>
+	<FilesMatch "\.(css|js|woff2|webp|jpg|jpeg|png|ico|svg|wav|mp3)$">
+		Header set Cache-Control "public, max-age=2592000"
+	</FilesMatch>
+</IfModule>
+
+<IfModule mod_expires.c>
+	ExpiresActive On
+	ExpiresByType text/html "access plus 0 seconds"
+	ExpiresByType text/css "access plus 1 year"
+	ExpiresByType application/javascript "access plus 1 year"
+	ExpiresByType font/woff2 "access plus 1 year"
+	ExpiresByType image/webp "access plus 1 month"
+	ExpiresByType image/jpeg "access plus 1 month"
+	ExpiresByType image/png "access plus 1 month"
+	ExpiresByType image/x-icon "access plus 1 month"
+	ExpiresByType image/svg+xml "access plus 1 month"
+	ExpiresByType audio/wav "access plus 1 month"
+	ExpiresByType audio/mpeg "access plus 1 month"
+</IfModule>
+
+<IfModule mod_deflate.c>
+	AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml application/xml application/javascript application/json application/manifest+json image/svg+xml
+</IfModule>
