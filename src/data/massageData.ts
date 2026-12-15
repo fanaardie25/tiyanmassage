@@ -371,7 +371,7 @@ export const whyIntro = {
 	lead: 'Dua cabang di Grafika Barat dan Jatingaleh, Semarang, dengan ruang pijat yang bersih, tertutup, dan pelayanan yang ramah.',
 	reviewsTitle: 'Kata tamu di Google Maps',
 	reviewsLead:
-		'Kutipan asli dari pengunjung kedua cabang. Klik tautan cabang untuk membaca seluruh ulasan langsung di Google Maps.',
+		'Ulasan asli dari pengunjung cabang Grafika Barat dan Jatingaleh. Arahkan kursor atau tekan Jeda untuk membaca lebih santai.',
 };
 
 export const googleReviewSummary = {
