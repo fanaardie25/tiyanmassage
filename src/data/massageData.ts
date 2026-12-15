@@ -102,9 +102,9 @@ export const site = {
 	name: 'Tiyan Massage',
 	city: 'Semarang',
 	url: 'https://tiyanmassage.com',
-	title: 'Tiyan Massage | Pijat Tradisional & Refleksi Semarang',
+	title: 'Tiyan Massage Semarang | Pijat Tradisional & Refleksi Banyumanik',
 	description:
-		'Layanan body massage, shiatsu, refleksi, bekam, kerik, dan perawatan wajah di dua cabang Banyumanik, Semarang. Cek daftar harga dan booking lewat WhatsApp admin cabang.',
+		'Layanan body massage, shiatsu, refleksi, bekam, kerik, dan perawatan wajah di dua cabang Semarang, yaitu Banyumanik dan Jatingaleh. Cek daftar harga dan booking lewat WhatsApp admin cabang.',
 	logo: { src: '/brand/logo-tiyan.png', alt: 'Logo Tiyan Massage: lingkaran kuas hijau dengan daun', width: 192, height: 192 },
 	ogImage: {
 		src: '/og-image.jpg',
@@ -219,7 +219,7 @@ export const about = {
 	eyebrow: 'Tentang Kami',
 	title: 'Tempat pijat yang nyaman untuk melepas lelah',
 	summary:
-		'Tiyan Massage melayani pijat badan, refleksi, dan perawatan tubuh di dua cabang kawasan Banyumanik, Semarang. Sebelum sesi dimulai, terapis akan menanyakan bagian badan yang terasa pegal agar pijatan lebih pas dan membantu badan terasa lebih segar.',
+		'Tiyan Massage melayani pijat badan, refleksi, dan perawatan tubuh di dua cabang Semarang, yaitu Banyumanik dan Jatingaleh. Sebelum sesi dimulai, terapis akan menanyakan bagian badan yang terasa pegal agar pijatan lebih pas dan membantu badan terasa lebih segar.',
 	points: [
 		'Terapis terlatih dan bersertifikat di bidang pijat',
 		'Memakai minyak urut herbal pilihan yang hangat di badan',

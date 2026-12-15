@@ -1,7 +1,7 @@
 {
 	"name": "Tiyan Massage Semarang",
 	"short_name": "Tiyan Massage",
-	"description": "Layanan pijat badan, shiatsu, refleksi, bekam, kerik, dan perawatan wajah di dua cabang Banyumanik, Semarang.",
+	"description": "Layanan pijat badan, shiatsu, refleksi, bekam, kerik, dan perawatan wajah di dua cabang Banyumanik.",
 	"start_url": "/",
 	"display": "standalone",
 	"background_color": "#F7F4EE",
