@@ -24,7 +24,8 @@ import { about } from '../../data/massageData';
 								width={about.photos.primary.width}
 								height={about.photos.primary.height}
 								loading="lazy"
-								class="h-full w-full object-cover"
+								decoding="async"
+								class="h-full w-full object-cover object-center"
 							/>
 						) : (
 							<div class="paper-matte relative grid h-full w-full place-items-center bg-sand text-wood">
@@ -91,7 +92,8 @@ import { about } from '../../data/massageData';
 								width={about.photos.secondary.width}
 								height={about.photos.secondary.height}
 								loading="lazy"
-								class="h-full w-full object-cover"
+								decoding="async"
+								class="h-full w-full object-cover object-[50%_58%]"
 							/>
 						) : (
 							<div class="paper-matte relative grid h-full w-full place-items-center rounded-[0.75rem] border border-wood/25 bg-ivory text-wood">

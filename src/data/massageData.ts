@@ -185,18 +185,18 @@ export const about = {
 	],
 	photos: {
 		primary: {
-			caption: 'Terapis dan ruang terapi utama',
-			alt: 'Terapis Tiyan Massage sedang menyiapkan ruang terapi',
-			src: undefined as string | undefined,
-			width: 800,
-			height: 1000,
+			caption: 'Area resepsionis dan buku menu layanan',
+			alt: 'Meja resepsionis Tiyan Massage dengan buku menu layanan, botol minyak herbal, dan dinding kayu hangat',
+			src: '/photos/resepsionis.jpg' as string | undefined,
+			width: 864,
+			height: 1152,
 		},
 		secondary: {
-			caption: 'Minyak herbal dan suasana sesi pijat',
-			alt: 'Perlengkapan minyak herbal dan handuk hangat di ruang Tiyan Massage',
-			src: undefined as string | undefined,
-			width: 960,
-			height: 600,
+			caption: 'Minyak urut herbal dan aromaterapi hangat',
+			alt: 'Botol Minyak Urut Dayak herbal khas Kalimantan bersama diffuser aromaterapi dan lampu meja hangat di Tiyan Massage',
+			src: '/photos/minyak-herbal.jpg' as string | undefined,
+			width: 1152,
+			height: 864,
 		},
 	},
 };
@@ -305,45 +305,42 @@ export const otherServices: string[] = [
 // ---------------------------------------------------------------- Galeri
 
 export const galleryIntro = {
-	title: 'Ruang dan perlengkapan terapi',
-	text: 'Foto asli kedua cabang akan menggantikan bingkai kosong di bawah ini.',
+	title: 'Ruang, sertifikasi, dan perlengkapan terapi',
+	text: 'Dokumentasi asli area resepsionis, ruang terapi tertutup, minyak herbal, dan sertifikasi pelatihan terapis. Klik foto untuk memperbesar.',
 };
 
 export const gallery: GalleryItem[] = [
 	{
+		id: 'resepsionis',
+		caption: 'Area resepsionis dan buku menu layanan',
+		alt: 'Meja resepsionis Tiyan Massage dengan buku menu layanan, botol minyak herbal, dan dinding kayu hangat',
+		src: '/photos/resepsionis.jpg',
+		width: 864,
+		height: 1152,
+	},
+	{
+		id: 'sertifikat',
+		caption: 'Sertifikasi pelatihan pijat dan penanganan cedera terapis',
+		alt: 'Tiga sertifikat resmi pelatihan body massage, pijat tradisional, dan penanganan cedera atas nama terapis Triyanti',
+		src: '/photos/sertifikat-terapis.jpg',
+		width: 1392,
+		height: 564,
+	},
+	{
 		id: 'ruang',
-		caption: 'Ruang terapi tenang dan bersih',
-		alt: 'Ruang terapi Tiyan Massage dengan tempat tidur pijat dan lampu redup',
-		width: 1200,
-		height: 1500,
+		caption: 'Ruang terapi tertutup dengan pencahayaan tenang',
+		alt: 'Ruang terapi tertutup Tiyan Massage dengan ranjang pijat kayu, tirai privasi cokelat, dan lampu dinding hangat',
+		src: '/photos/ruang-terapi.jpg',
+		width: 1152,
+		height: 864,
 	},
 	{
 		id: 'minyak',
-		caption: 'Minyak pijat herbal',
-		alt: 'Botol minyak pijat herbal di atas meja terapi',
-		width: 1200,
-		height: 900,
-	},
-	{
-		id: 'handuk',
-		caption: 'Persiapan handuk hangat',
-		alt: 'Handuk hangat yang disiapkan sebelum terapi',
-		width: 1200,
-		height: 900,
-	},
-	{
-		id: 'terapis',
-		caption: 'Pijat punggung oleh terapis',
-		alt: 'Tangan terapis memijat punggung tamu',
-		width: 1200,
-		height: 1200,
-	},
-	{
-		id: 'bekam',
-		caption: 'Perlengkapan bekam yang tersusun rapi',
-		alt: 'Cup bekam tersusun rapi di nampan',
-		width: 1600,
-		height: 900,
+		caption: 'Minyak Urut Dayak herbal dan aromaterapi',
+		alt: 'Botol Minyak Urut Dayak herbal khas Kalimantan bersama diffuser aromaterapi dan lampu meja hangat',
+		src: '/photos/minyak-herbal.jpg',
+		width: 1152,
+		height: 864,
 	},
 ];
 

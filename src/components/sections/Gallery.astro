@@ -3,14 +3,15 @@ import LotusMark from '../ornament/LotusMark.astro';
 import LotusDivider from '../ornament/LotusDivider.astro';
 import { gallery, galleryIntro } from '../../data/massageData';
 
-// Susunan asimetris: satu bingkai tinggi, satu lebar, sisanya ukuran sedang.
+// Susunan asimetris 4 foto asli: 1 potret tinggi kiri, 1 lanskap lebar kanan atas, 2 sedang kanan bawah.
 const layout = [
-	'col-span-2 row-span-2 lg:col-span-5',
-	'lg:col-span-4',
-	'lg:col-span-3',
-	'col-span-2 lg:col-span-3',
-	'col-span-2 lg:col-span-4',
+	'sm:col-span-2 sm:row-span-2 lg:col-span-5',
+	'sm:col-span-2 lg:col-span-7',
+	'sm:col-span-1 lg:col-span-4',
+	'sm:col-span-1 lg:col-span-3',
 ];
+const mobileAspect = ['aspect-[4/5]', 'aspect-[12/5]', 'aspect-[4/3]', 'aspect-[4/3]'];
+const photoFocus = ['object-[50%_72%]', 'object-center', 'object-center', 'object-[50%_58%]'];
 ---
 
 <section id="galeri" class="relative bg-paper">
@@ -27,7 +28,7 @@ const layout = [
 			<p class="text-wood lg:justify-self-end lg:text-right">{galleryIntro.text}</p>
 		</header>
 
-		<ul class="mt-12 grid auto-rows-[11rem] grid-cols-2 gap-4 sm:auto-rows-[14rem] lg:auto-rows-[15rem] lg:grid-cols-12 lg:gap-5">
+		<ul class="mt-12 grid grid-cols-1 gap-5 sm:auto-rows-[14rem] sm:grid-cols-2 lg:auto-rows-[16.5rem] lg:grid-cols-12">
 			{
 				gallery.map((item, i) => (
 					<li class:list={['min-h-0', layout[i]]} data-reveal data-reveal-delay={String((i % 3) * 0.1)}>
@@ -35,7 +36,7 @@ const layout = [
 							{item.src ? (
 								<button
 									type="button"
-									class="group relative min-h-0 flex-1 overflow-hidden text-left"
+									class:list={['group relative min-h-0 flex-1 overflow-hidden text-left sm:aspect-auto', mobileAspect[i]]}
 									data-lightbox
 									data-full={item.src}
 									data-caption={item.caption}
@@ -48,7 +49,8 @@ const layout = [
 										width={item.width}
 										height={item.height}
 										loading="lazy"
-										class="h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.03]"
+										decoding="async"
+										class:list={['h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.03]', photoFocus[i]]}
 									/>
 								</button>
 							) : (

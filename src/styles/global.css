@@ -219,12 +219,20 @@
 	.site-header[data-header-tone="hero-scrolled"] :focus-visible {
 		outline-color: var(--color-sand);
 	}
+	.brand-logo-adaptive {
+		mix-blend-mode: multiply;
+	}
 	.site-header[data-header-tone="hero"] .brand-logo,
 	.site-header[data-header-tone="hero-scrolled"] .brand-logo {
 		border-radius: 9999px;
 		background-color: var(--color-ivory);
 		padding: 2px;
 		mix-blend-mode: normal;
+	}
+	.site-header[data-header-tone="light"] .brand-logo {
+		background-color: transparent;
+		padding: 0;
+		mix-blend-mode: multiply;
 	}
 	.site-header[data-header-tone="hero"] .nav-link,
 	.site-header[data-header-tone="hero-scrolled"] .nav-link {
