@@ -13,11 +13,11 @@ Dial: **ENERGY 1** (tenang), **RHYTHM 3** (tiap section berbeda komposisi), **MO
 | Header adaptif (transparan di hero, frosted krem saat scroll) | Menyatu dengan hero gelap di awal layar lalu beralih mulus ke krem `#F7F4EE` begitu melewati hero; `backdrop-blur` tetap hanya pada satu elemen header (R-10). |
 | Layanan: baris unggulan + buku menu interaktif | Pijat seluruh badan unggulan + dua halaman menu spa dengan lipatan tengah halus; setiap layanan (termasuk layanan tambahan) bisa diklik untuk langsung mengisi form pesan WhatsApp. |
 | Galeri bingkai asimetris | 4 dokumentasi asli cabang (resepsionis & buku menu, 3 sertifikat pelatihan terapis, ruang terapi tertutup, minyak urut herbal) yang di-retouch ringan tanpa mengubah kondisi asli, disusun dalam plat arsip `01` sampai `04` dengan lightbox interaktif. |
-| Keunggulan: judul sticky + daftar bergaris | Ritme berbeda dari section layanan; ikon garis tipis dalam cincin kertas + penomoran serif halus. |
+| Keunggulan + Ulasan Google Maps | Judul sticky beserta panel ringkasan rating publik Google Maps asli (`5.0` dari `91` ulasan di 2 cabang) berdampingan daftar 4 keunggulan bergaris, diikuti blok ulasan editorial asimetris (1 kutipan sorotan olive gelap + daftar ulasan bergaris tipis dengan tab filter cabang dan tautan verifikasi langsung ke Google Maps), bukan grid 3 kartu testimoni generik. |
 | Cara pesan di latar olive | Alur vertikal bernomor serif + slip pemesanan WhatsApp interaktif berbingkai ganda di atas motif Kawung tipis 4% (pasangan panel gelap kedua bersama Layanan), bukan 3 kartu langkah generik. |
 | Cabang & Lokasi | Kartu bertingkat dua cabang asli Semarang (Grafika Barat & Jatingaleh) dengan tombol Salin alamat untuk kemudahan pesan ojek online. |
 | FAQ (Tanya Jawab) di latar krem | Komposisi asimetris sticky + daftar akordeon native `<details>` bergaris tipis; seluruh pertanyaan spesifik keluhan nyata tamu (rasa pijat, minyak herbal, kondisi medis, privasi ruang, booking cabang), tanpa pertanyaan template. |
-| Testimoni kosong berlabel `[DATA ASLI]` | R-18: tidak ada ulasan fiktif. |
+| Ulasan asli Google Maps | Terintegrasi langsung di section Keunggulan menggunakan data publik Google Maps asli (`5.0` dari `53` ulasan Grafika Barat + `38` ulasan Jatingaleh) disertai tautan cek langsung ke profil Google Maps cabang (R-17, R-18). |
 | Harga dan durasi "menyusul" | R-17: tidak ada angka tanpa sumber. Harga per sesi diambil dari daftar asli Tiyan Massage; layanan tanpa tarif tetap diarahkan ke admin cabang. |
 | Tanpa em dash, tanpa emoji | R-02 dan permintaan klien. |
 | Radius: tombol 6px, bingkai kolase/galeri 20-24px, hero full-bleed tanpa bingkai | Radius bervariasi sesuai fungsi (R-11). |

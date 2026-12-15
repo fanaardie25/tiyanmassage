@@ -1,41 +1,406 @@
 ---
 import ServiceIcon from '../ornament/ServiceIcon.astro';
 import LotusDivider from '../ornament/LotusDivider.astro';
-import { reasons, whyIntro } from '../../data/massageData';
+import LotusMark from '../ornament/LotusMark.astro';
+import LotusWatermark from '../ornament/LotusWatermark.astro';
+import { googleReviews, googleReviewSummary, reasons, whyIntro } from '../../data/massageData';
+import type { GoogleReview } from '../../data/massageData';
+
+const stars = [0, 1, 2, 3, 4];
+
+function initials(name: string): string {
+	const parts = name.trim().split(/\s+/);
+	if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+	return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+}
+
+const cabang1Reviews = googleReviews.filter((r) => r.branchId === 'cabang-1');
+const cabang2Reviews = googleReviews.filter((r) => r.branchId === 'cabang-2');
+
+interface ReviewPanelData {
+	id: 'all' | 'cabang-1' | 'cabang-2';
+	tabLabel: string;
+	countLabel: string;
+	featured: GoogleReview;
+	supporting: GoogleReview[];
+	branchUrl?: string;
+	branchCtaLabel?: string;
+}
+
+const reviewPanels: ReviewPanelData[] = [
+	{
+		id: 'all',
+		tabLabel: 'Semua cabang',
+		countLabel: `${googleReviewSummary.totalCount}`,
+		featured: cabang1Reviews[0],
+		supporting: [cabang2Reviews[0], cabang1Reviews[1], cabang2Reviews[1]],
+	},
+	{
+		id: 'cabang-1',
+		tabLabel: 'Grafika Barat',
+		countLabel: `${googleReviewSummary.branches[0].count}`,
+		featured: cabang1Reviews[0],
+		supporting: cabang1Reviews.slice(1),
+		branchUrl: googleReviewSummary.branches[0].url,
+		branchCtaLabel: `Lihat semua ${googleReviewSummary.branches[0].count} ulasan Grafika Barat di Google Maps`,
+	},
+	{
+		id: 'cabang-2',
+		tabLabel: 'Jatingaleh',
+		countLabel: `${googleReviewSummary.branches[1].count}`,
+		featured: cabang2Reviews[0],
+		supporting: cabang2Reviews.slice(1),
+		branchUrl: googleReviewSummary.branches[1].url,
+		branchCtaLabel: `Lihat semua ${googleReviewSummary.branches[1].count} ulasan Jatingaleh di Google Maps`,
+	},
+];
 ---
 
-<section id="keunggulan" class="relative">
+<section id="keunggulan" class="relative bg-ivory">
 	<div class="mx-auto max-w-6xl px-5 sm:px-8">
 		<LotusDivider class="mx-auto max-w-md text-amber" />
 	</div>
 
-	<div class="mx-auto grid max-w-6xl gap-12 px-5 py-20 sm:px-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20 lg:py-28">
-		<div class="lg:sticky lg:top-28 lg:self-start" data-reveal>
-			<h2 class="text-4xl text-olive sm:text-5xl">{whyIntro.title}</h2>
-			<div class="mt-5 h-px w-12 bg-amber" aria-hidden="true" />
-			<p class="mt-5 max-w-sm text-wood">
-				Dua cabang di Grafika Barat dan Jatingaleh, Semarang, dengan ruang pijat yang bersih, tertutup, dan pelayanan yang ramah.
-			</p>
-			<a href="#layanan" class="btn btn-line mt-6">Lihat daftar layanan</a>
+	<div class="mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-28">
+		<!-- Bagian 1: Ringkasan keunggulan + bukti rating Google Maps di sisi kiri, daftar bernomor di kanan -->
+		<div class="grid gap-12 lg:grid-cols-[0.84fr_1.16fr] lg:gap-16">
+			<div class="lg:sticky lg:top-24 lg:self-start" data-reveal>
+				<p class="inline-flex items-center gap-2 text-sm font-medium text-wood">
+					<LotusMark class="h-4 w-4 text-amber" water={false} />
+					<span>{whyIntro.eyebrow}</span>
+				</p>
+				<h2 class="mt-3 text-4xl text-olive sm:text-5xl">{whyIntro.title}</h2>
+				<div class="mt-5 h-px w-12 bg-amber" aria-hidden="true" />
+				<p class="mt-5 max-w-md text-wood">{whyIntro.lead}</p>
+
+				<!-- Panel ringkasan rating publik Google Maps kedua cabang -->
+				<aside
+					class="mt-7 rounded-[1.25rem] border border-wood/25 bg-paper p-5"
+					aria-label="Ringkasan rating Google Maps Tiyan Massage Semarang"
+				>
+					<div class="flex items-center justify-between gap-3">
+						<p class="inline-flex items-center gap-2 text-xs font-semibold text-olive">
+							<svg viewBox="0 0 20 20" class="h-4 w-4 shrink-0 text-olive" fill="none" aria-hidden="true">
+								<path
+									d="M10 17.5s5.5-4.4 5.5-8.9A5.5 5.5 0 0 0 4.5 8.6c0 4.5 5.5 8.9 5.5 8.9Z"
+									stroke="currentColor"
+									stroke-width="1.5"
+									stroke-linejoin="round"
+								/>
+								<circle cx="10" cy="8.6" r="1.9" stroke="currentColor" stroke-width="1.5" />
+							</svg>
+							<span>{googleReviewSummary.sourceLabel}</span>
+						</p>
+						<span class="text-xs font-medium text-wood">2 Cabang</span>
+					</div>
+
+					<div class="mt-4 flex flex-wrap items-end gap-x-4 gap-y-2">
+						<p class="font-sans text-4xl font-bold leading-none tracking-tight tabular-nums text-olive">
+							{googleReviewSummary.average}
+						</p>
+						<div>
+							<div class="flex items-center gap-0.5 text-wood" aria-label="Rating 5.0 dari 5 bintang">
+								{
+									stars.map(() => (
+										<svg viewBox="0 0 16 16" class="h-3.5 w-3.5 fill-current" aria-hidden="true">
+											<path d="M8 1.3 9.95 5.25l4.35.63-3.15 3.07.74 4.33L8 11.24l-3.89 2.04.74-4.33L1.7 5.88l4.35-.63L8 1.3Z" />
+										</svg>
+									))
+								}
+							</div>
+							<p class="mt-1 text-xs font-medium text-wood tabular-nums">
+								dari {googleReviewSummary.totalCount} ulasan asli
+							</p>
+						</div>
+					</div>
+
+					<ul class="mt-4 divide-y divide-wood/15 border-t border-wood/15 pt-1">
+						{
+							googleReviewSummary.branches.map((b) => (
+								<li>
+									<a
+										href={b.url}
+										target="_blank"
+										rel="noopener"
+										class="-mx-2 flex min-h-11 items-center justify-between gap-3 rounded-md px-2 py-2 text-sm transition-colors duration-300 hover:bg-sand/55"
+									>
+										<span class="font-semibold text-olive">
+											{b.label} · {b.area}
+										</span>
+										<span class="flex shrink-0 items-center gap-2.5 text-xs tabular-nums">
+											<span class="font-semibold text-wood">
+												{b.rating} ({b.count})
+											</span>
+											<span class="font-semibold text-olive underline decoration-amber underline-offset-4">
+												Maps
+											</span>
+										</span>
+									</a>
+								</li>
+							))
+						}
+					</ul>
+				</aside>
+
+				<a href="#layanan" class="btn btn-line mt-6">Lihat daftar layanan</a>
+			</div>
+
+			<ol class="border-t border-wood/30">
+				{
+					reasons.map((r, i) => (
+						<li class="grid grid-cols-[auto_1fr] gap-x-5 border-b border-wood/30 py-8 sm:gap-x-6" data-reveal>
+							<div class="flex flex-col items-center gap-2 pt-0.5">
+								<span class="grid h-12 w-12 place-items-center rounded-full border border-wood/25 bg-paper text-olive">
+									<ServiceIcon name={r.icon} class="h-7 w-7" />
+								</span>
+								<span class="font-serif text-sm italic text-wood" aria-hidden="true">0{i + 1}</span>
+							</div>
+							<div>
+								<h3 class="text-2xl text-olive sm:text-3xl">{r.title}</h3>
+								<p class="mt-2 max-w-lg text-wood">{r.text}</p>
+							</div>
+						</li>
+					))
+				}
+			</ol>
 		</div>
 
-		<ol class="border-t border-wood/30">
-			{
-				reasons.map((r, i) => (
-					<li class="grid grid-cols-[auto_1fr] gap-x-5 border-b border-wood/30 py-8 sm:gap-x-6" data-reveal>
-						<div class="flex flex-col items-center gap-2 pt-0.5">
-							<span class="grid h-12 w-12 place-items-center rounded-full border border-wood/25 bg-paper text-olive">
-								<ServiceIcon name={r.icon} class="h-7 w-7" />
-							</span>
-							<span class="font-serif text-sm italic text-wood" aria-hidden="true">0{i + 1}</span>
+		<!-- Bagian 2: Kutipan ulasan asli Google Maps terhubung langsung di bawah keunggulan -->
+		<div class="mt-16 border-t border-wood/25 pt-14 lg:mt-20 lg:pt-16" data-reveal>
+			<div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+				<div>
+					<h3 class="text-3xl text-olive sm:text-4xl">{whyIntro.reviewsTitle}</h3>
+					<p class="mt-2.5 max-w-xl text-wood">{whyIntro.reviewsLead}</p>
+				</div>
+
+				<div
+					role="tablist"
+					aria-label="Filter ulasan Google Maps per cabang"
+					class="flex flex-wrap gap-2"
+				>
+					{
+						reviewPanels.map((panel, i) => (
+							<button
+								type="button"
+								role="tab"
+								id={`review-tab-${panel.id}`}
+								aria-selected={i === 0 ? 'true' : 'false'}
+								aria-controls={`review-panel-${panel.id}`}
+								tabindex={i === 0 ? 0 : -1}
+								data-review-tab={panel.id}
+								class:list={[
+									'inline-flex min-h-11 items-center gap-2 rounded-md border px-4 text-sm font-semibold transition-colors duration-300',
+									i === 0
+										? 'border-olive bg-olive text-ivory'
+										: 'border-wood/35 bg-paper text-olive hover:border-olive hover:bg-sand/55',
+								]}
+							>
+								<span>{panel.tabLabel}</span>
+								<span class:list={['text-xs tabular-nums', i === 0 ? 'text-sand' : 'text-wood']}>
+									({panel.countLabel})
+								</span>
+							</button>
+						))
+					}
+				</div>
+			</div>
+
+			<p id="review-filter-status" class="sr-only" role="status" aria-live="polite"></p>
+
+			<div class="mt-8">
+				{
+					reviewPanels.map((panel, i) => (
+						<div
+							role="tabpanel"
+							id={`review-panel-${panel.id}`}
+							aria-labelledby={`review-tab-${panel.id}`}
+							data-review-panel={panel.id}
+							hidden={i !== 0}
+						>
+							<div class="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-start lg:gap-12">
+								<!-- Ulasan sorotan berlatar olive gelap agar ritme berbeda dari daftar kanan -->
+								<article class="on-dark relative overflow-hidden rounded-[1.25rem] bg-olive p-7 text-ivory sm:p-9">
+									<LotusWatermark class="-bottom-16 -right-14 h-56 w-56 text-sand opacity-[0.055]" />
+
+									<div class="relative">
+										<div class="flex items-center gap-2.5">
+											<div class="flex items-center gap-0.5 text-amber" aria-label={`Rating ${panel.featured.rating} dari 5 bintang`}>
+												{
+													stars.map(() => (
+														<svg viewBox="0 0 16 16" class="h-4 w-4 fill-current" aria-hidden="true">
+															<path d="M8 1.3 9.95 5.25l4.35.63-3.15 3.07.74 4.33L8 11.24l-3.89 2.04.74-4.33L1.7 5.88l4.35-.63L8 1.3Z" />
+														</svg>
+													))
+												}
+											</div>
+											<span class="text-xs font-semibold text-sand">5.0 · Google Maps</span>
+										</div>
+
+										<blockquote class="mt-5 font-serif text-[1.55rem] leading-[1.32] text-ivory sm:text-[1.8rem]">
+											“{panel.featured.quote}”
+										</blockquote>
+
+										<div class="mt-6 h-px w-10 bg-amber" aria-hidden="true" />
+
+										<div class="mt-4 flex items-center gap-3">
+											<span
+												class="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-sand/35 bg-ivory/10 font-serif text-sm font-semibold text-ivory"
+												aria-hidden="true"
+											>
+												{initials(panel.featured.author)}
+											</span>
+											<div>
+												<p class="font-semibold text-ivory">{panel.featured.author}</p>
+												<p class="text-xs text-sand">{panel.featured.branchLabel}</p>
+											</div>
+										</div>
+
+										<div class="mt-6 border-t border-sand/20 pt-4">
+											<a
+												href={panel.featured.sourceUrl}
+												target="_blank"
+												rel="noopener"
+												class="inline-flex min-h-11 items-center text-sm font-semibold text-ivory underline decoration-amber/80 underline-offset-4 transition-colors hover:text-sand"
+											>
+												Cek ulasan asli di Google Maps
+											</a>
+										</div>
+									</div>
+								</article>
+
+								<!-- Daftar ulasan pendamping bergaris tipis tanpa kartu seragam -->
+								<div>
+									<ul class="divide-y divide-wood/25 border-y border-wood/25">
+										{
+											panel.supporting.map((review) => (
+												<li class="py-6 first:pt-5 sm:py-7">
+													<div class="flex flex-wrap items-center justify-between gap-3">
+														<div class="flex items-center gap-3">
+															<span
+																class="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-wood/25 bg-paper font-serif text-sm font-semibold text-olive"
+																aria-hidden="true"
+															>
+																{initials(review.author)}
+															</span>
+															<div>
+																<p class="text-sm font-semibold text-olive">{review.author}</p>
+																<p class="text-xs text-wood">{review.branchLabel}</p>
+															</div>
+														</div>
+														<div class="flex items-center gap-1.5">
+															<div class="flex items-center gap-0.5 text-wood" aria-label={`Rating ${review.rating} dari 5 bintang`}>
+																{
+																	stars.map(() => (
+																		<svg viewBox="0 0 16 16" class="h-3.5 w-3.5 fill-current" aria-hidden="true">
+																			<path d="M8 1.3 9.95 5.25l4.35.63-3.15 3.07.74 4.33L8 11.24l-3.89 2.04.74-4.33L1.7 5.88l4.35-.63L8 1.3Z" />
+																		</svg>
+																	))
+																}
+															</div>
+															<span class="text-xs font-semibold tabular-nums text-wood">5.0</span>
+														</div>
+													</div>
+													<p class="mt-3 text-[0.98rem] leading-relaxed text-ink">
+														“{review.quote}”
+													</p>
+												</li>
+											))
+										}
+									</ul>
+
+									<div class="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
+										{
+											panel.branchUrl && panel.branchCtaLabel ? (
+												<a
+													href={panel.branchUrl}
+													target="_blank"
+													rel="noopener"
+													class="inline-flex min-h-11 items-center font-semibold text-olive underline decoration-amber underline-offset-4 transition-colors hover:text-wood"
+												>
+													{panel.branchCtaLabel}
+												</a>
+											) : (
+												googleReviewSummary.branches.map((b) => (
+													<a
+														href={b.url}
+														target="_blank"
+														rel="noopener"
+														class="inline-flex min-h-11 items-center font-semibold text-olive underline decoration-amber underline-offset-4 transition-colors hover:text-wood"
+													>
+														Lihat {b.count} ulasan {b.area} di Google Maps
+													</a>
+												))
+											)
+										}
+									</div>
+								</div>
+							</div>
 						</div>
-						<div>
-							<h3 class="text-2xl text-olive sm:text-3xl">{r.title}</h3>
-							<p class="mt-2 max-w-lg text-wood">{r.text}</p>
-						</div>
-					</li>
-				))
-			}
-		</ol>
+					))
+				}
+			</div>
+		</div>
 	</div>
 </section>
+
+<script>
+	const reviewTabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-review-tab]'));
+	const reviewPanels = Array.from(document.querySelectorAll<HTMLElement>('[data-review-panel]'));
+	const filterStatus = document.getElementById('review-filter-status');
+
+	function activateReviewTab(tabId: string, focusTab = false) {
+		reviewTabs.forEach((tab) => {
+			const active = tab.dataset.reviewTab === tabId;
+			tab.setAttribute('aria-selected', String(active));
+			tab.tabIndex = active ? 0 : -1;
+			tab.classList.toggle('border-olive', active);
+			tab.classList.toggle('bg-olive', active);
+			tab.classList.toggle('text-ivory', active);
+			tab.classList.toggle('border-wood/35', !active);
+			tab.classList.toggle('bg-paper', !active);
+			tab.classList.toggle('text-olive', !active);
+			tab.classList.toggle('hover:border-olive', !active);
+			tab.classList.toggle('hover:bg-sand/55', !active);
+
+			const countSpan = tab.querySelector('span:last-child');
+			if (countSpan) {
+				countSpan.classList.toggle('text-sand', active);
+				countSpan.classList.toggle('text-wood', !active);
+			}
+			if (active && focusTab) tab.focus();
+			if (active && filterStatus) {
+				filterStatus.textContent = `Menampilkan ulasan Google Maps untuk ${tab.textContent?.trim() ?? tabId}.`;
+			}
+		});
+
+		reviewPanels.forEach((panel) => {
+			panel.hidden = panel.dataset.reviewPanel !== tabId;
+		});
+	}
+
+	reviewTabs.forEach((tab, idx) => {
+		tab.addEventListener('click', () => {
+			const id = tab.dataset.reviewTab;
+			if (id) activateReviewTab(id);
+		});
+
+		tab.addEventListener('keydown', (e) => {
+			if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+				e.preventDefault();
+				const next = reviewTabs[(idx + 1) % reviewTabs.length];
+				if (next.dataset.reviewTab) activateReviewTab(next.dataset.reviewTab, true);
+			} else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+				e.preventDefault();
+				const prev = reviewTabs[(idx - 1 + reviewTabs.length) % reviewTabs.length];
+				if (prev.dataset.reviewTab) activateReviewTab(prev.dataset.reviewTab, true);
+			} else if (e.key === 'Home') {
+				e.preventDefault();
+				if (reviewTabs[0]?.dataset.reviewTab) activateReviewTab(reviewTabs[0].dataset.reviewTab, true);
+			} else if (e.key === 'End') {
+				e.preventDefault();
+				const last = reviewTabs[reviewTabs.length - 1];
+				if (last?.dataset.reviewTab) activateReviewTab(last.dataset.reviewTab, true);
+			}
+		});
+	});
+</script>

@@ -52,6 +52,25 @@ export interface Testimonial {
 	detail?: string;
 }
 
+export interface GoogleReview {
+	id: string;
+	branchId: Branch['id'];
+	branchLabel: string;
+	author: string;
+	rating: number;
+	quote: string;
+	sourceUrl: string;
+}
+
+export interface GoogleReviewBranchSummary {
+	branchId: Branch['id'];
+	label: string;
+	area: string;
+	rating: string;
+	count: number;
+	url: string;
+}
+
 export interface Reason {
 	icon: IconKey;
 	title: string;
@@ -101,8 +120,8 @@ export const branches: Branch[] = [
 		hours: [{ days: 'Setiap hari', time: '09:00 - 21:00 WIB' }],
 		whatsapp: '6282241243959',
 		phoneDisplay: '0822 4124 3959',
-		// TODO: ganti dengan link Google Maps asli cabang (tombol Bagikan > Salin link).
-		mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Jl+Grafika+Barat+3+Banyumanik+Semarang',
+		mapsUrl:
+			'https://www.google.com/maps/place/TIYAN+MASSAGE+BANYUMANIK/@-7.0799328,110.4176637,17z/data=!4m6!3m5!1s0x2e7089003d33a783:0xabbc12b61b929ab6!8m2!3d-7.0799328!4d110.4202386!16s%2Fg%2F11x1xk77qx?entry=ttu',
 		mapEmbedUrl:
 			'https://maps.google.com/maps?q=Jl.+Grafika+Barat+3,+Banyumanik,+Semarang&t=&z=16&ie=UTF8&iwloc=&output=embed',
 	},
@@ -114,8 +133,8 @@ export const branches: Branch[] = [
 		hours: [{ days: 'Setiap hari', time: '09:00 - 21:00 WIB' }],
 		whatsapp: '628133257519',
 		phoneDisplay: '0813 3257 519',
-		// TODO: ganti dengan link Google Maps asli cabang (tombol Bagikan > Salin link).
-		mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Jl+Jatingaleh+2+No+298+Ngesrep+Banyumanik+Semarang',
+		mapsUrl:
+			'https://www.google.com/maps/place/Tiyan+Massage+Jatingaleh/@-7.0318043,110.4192022,17z/data=!4m6!3m5!1s0x2e708bf5383b078d:0xf5d16b619ecd9809!8m2!3d-7.0318043!4d110.4192022!16s%2Fg%2F11zh16trd8?entry=ttu',
 		mapEmbedUrl:
 			'https://maps.google.com/maps?q=Jl.+Jatingaleh+2+No.+298,+Ngesrep,+Banyumanik,+Semarang&t=&z=16&ie=UTF8&iwloc=&output=embed',
 	},
@@ -347,8 +366,101 @@ export const gallery: GalleryItem[] = [
 // ---------------------------------------------------------------- Keunggulan
 
 export const whyIntro = {
+	eyebrow: 'Keunggulan & Ulasan',
 	title: 'Kenapa banyak tamu memilih Tiyan Massage',
+	lead: 'Dua cabang di Grafika Barat dan Jatingaleh, Semarang, dengan ruang pijat yang bersih, tertutup, dan pelayanan yang ramah.',
+	reviewsTitle: 'Kata tamu di Google Maps',
+	reviewsLead:
+		'Kutipan asli dari pengunjung kedua cabang. Klik tautan cabang untuk membaca seluruh ulasan langsung di Google Maps.',
 };
+
+export const googleReviewSummary = {
+	average: '5.0',
+	totalCount: 91,
+	sourceLabel: 'Ulasan publik Google Maps',
+	branches: [
+		{
+			branchId: 'cabang-1',
+			label: 'Cabang 1',
+			area: 'Grafika Barat',
+			rating: '5.0',
+			count: 53,
+			url: branches[0].mapsUrl,
+		},
+		{
+			branchId: 'cabang-2',
+			label: 'Cabang 2',
+			area: 'Jatingaleh',
+			rating: '5.0',
+			count: 38,
+			url: branches[1].mapsUrl,
+		},
+	] satisfies GoogleReviewBranchSummary[],
+};
+
+/** Ulasan publik asli dari profil Google Maps Tiyan Massage Grafika Barat & Jatingaleh. */
+export const googleReviews: GoogleReview[] = [
+	{
+		id: 'gmaps-ahmad',
+		branchId: 'cabang-1',
+		branchLabel: 'Cabang 1 · Grafika Barat',
+		author: 'Ahmad Yunanto',
+		rating: 5,
+		quote:
+			'Terapisnya mbx Tya pijetannya mantap sangat recomended. Capeknya langsung hilang, besok kesini lagi. Tempatnya bersih dan nyaman, parkirannya juga luas.',
+		sourceUrl: branches[0].mapsUrl,
+	},
+	{
+		id: 'gmaps-anggar',
+		branchId: 'cabang-2',
+		branchLabel: 'Cabang 2 · Jatingaleh',
+		author: 'Anggar Setiawan',
+		rating: 5,
+		quote:
+			'Pelayan nya ramah, pijatan nya enak, tempatnya mudah dijangkau pas disamping jalan tol. Sangat nyaman dan cocok skali buat yang lagi capek, aku rekomendasiin buat yg mau refresh badan.',
+		sourceUrl: branches[1].mapsUrl,
+	},
+	{
+		id: 'gmaps-babynana',
+		branchId: 'cabang-1',
+		branchLabel: 'Cabang 1 · Grafika Barat',
+		author: 'Baby Nana',
+		rating: 5,
+		quote:
+			'Pelayanan nya ramah, pijatan nya enak. Tiyan massage emg tempat yg pas buat refresh badan yang pgel2 dan capek.',
+		sourceUrl: branches[0].mapsUrl,
+	},
+	{
+		id: 'gmaps-citra',
+		branchId: 'cabang-2',
+		branchLabel: 'Cabang 2 · Jatingaleh',
+		author: 'Citra Putri Pertiwi',
+		rating: 5,
+		quote:
+			'Pijat disni terapisnya ramah, enak diajak ngobrol. Setelah pijat badan terasa enteng. Tempatnya juga nyaman bersih.',
+		sourceUrl: branches[1].mapsUrl,
+	},
+	{
+		id: 'gmaps-candra',
+		branchId: 'cabang-1',
+		branchLabel: 'Cabang 1 · Grafika Barat',
+		author: 'Candra Pungki',
+		rating: 5,
+		quote:
+			'Recomanded Shiatsu sama mba Rita badan jadi enak nginjaknya gk ngasal joss pokoke next balik lg.',
+		sourceUrl: branches[0].mapsUrl,
+	},
+	{
+		id: 'gmaps-novi',
+		branchId: 'cabang-2',
+		branchLabel: 'Cabang 2 · Jatingaleh',
+		author: 'Novi',
+		rating: 5,
+		quote:
+			'Baru pertama kali kesini, ngk kecewa tempatnya nyaman enak bersih terapisnya ramah dan pijatanya enak rekomend yg mau pijat2 capek.',
+		sourceUrl: branches[1].mapsUrl,
+	},
+];
 
 export const reasons: Reason[] = [
 	{
