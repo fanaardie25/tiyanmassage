@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import AmbientMusic from '../components/AmbientMusic.astro';
+import FloatingWhatsApp from '../components/FloatingWhatsApp.astro';
 import { branches, faqs, googleReviewSummary, services, site } from '../data/massageData';
 
 interface Props {
@@ -162,6 +163,7 @@ const structuredData = noindex
 		</a>
 		<slot />
 		{!noindex && <AmbientMusic />}
+		{!noindex && <FloatingWhatsApp />}
 		<script>
 			import '../scripts/motion';
 		</script>

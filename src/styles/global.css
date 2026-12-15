@@ -15,6 +15,8 @@
 	--color-wood: #5a4636;
 	--color-amber: #c88a4b;
 	--color-ink: #1c1b19;
+	--color-whatsapp: #1b6b40;
+	--color-whatsapp-hover: #145331;
 
 	--font-serif: "Cormorant Garamond Variable", "Cormorant Garamond", Georgia, serif;
 	--font-sans: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", system-ui, sans-serif;
@@ -414,11 +416,31 @@
 		bottom: max(1rem, env(safe-area-inset-bottom));
 		left: max(1rem, env(safe-area-inset-left));
 	}
+	.wa-float-dock {
+		bottom: max(1rem, env(safe-area-inset-bottom));
+		right: max(1rem, env(safe-area-inset-right));
+	}
 	@media (min-width: 640px) {
 		.ambient-music-dock {
 			bottom: max(1.5rem, env(safe-area-inset-bottom));
 			left: max(1.5rem, env(safe-area-inset-left));
 		}
+		.wa-float-dock {
+			bottom: max(1.5rem, env(safe-area-inset-bottom));
+			right: max(1.5rem, env(safe-area-inset-right));
+		}
+	}
+	.wa-float-btn:focus-visible,
+	.ambient-music-btn:focus-visible {
+		outline: 2px solid var(--color-ink);
+		outline-offset: 3px;
+		box-shadow: 0 0 0 3px var(--color-ivory);
+	}
+	.wa-float-btn[aria-expanded="true"] .wa-icon-chat {
+		display: none;
+	}
+	.wa-float-btn[aria-expanded="false"] .wa-icon-close {
+		display: none;
 	}
 	.ambient-music-btn[data-playing="true"] {
 		border-color: var(--color-amber);

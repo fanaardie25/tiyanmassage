@@ -1,0 +1,168 @@
+---
+import { branches, site, waLink } from '../data/massageData';
+
+const wa = site.floatingWhatsapp;
+---
+
+<div id="wa-float-dock" class="wa-float-dock fixed z-40 flex flex-col items-end">
+	<div
+		id="wa-float-panel"
+		hidden
+		role="region"
+		aria-labelledby="wa-float-title"
+		class="on-light mb-3 w-[min(21rem,calc(100vw-2rem))] overflow-hidden rounded-[1.125rem] border border-wood/30 bg-paper text-ink shadow-[0_18px_40px_-14px_rgba(28,27,25,0.34)]"
+	>
+		<div class="flex items-start justify-between gap-3 border-b border-wood/15 px-5 pb-4 pt-5">
+			<div>
+				<h2 id="wa-float-title" class="font-serif text-2xl leading-tight text-olive">
+					{wa.panelTitle}
+				</h2>
+				<div class="mt-2 h-px w-8 bg-amber" aria-hidden="true" />
+				<p class="mt-2.5 text-xs leading-relaxed text-wood">
+					{wa.panelLead}
+				</p>
+			</div>
+
+			<button
+				type="button"
+				id="wa-float-close"
+				aria-label={wa.closeLabel}
+				class="-mr-2 -mt-2 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md text-wood transition-colors duration-200 hover:bg-sand/70 hover:text-olive active:bg-sand"
+			>
+				<svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" aria-hidden="true">
+					<path
+						d="M6 6L18 18M18 6L6 18"
+						stroke="currentColor"
+						stroke-width="1.7"
+						stroke-linecap="round"
+					/>
+				</svg>
+			</button>
+		</div>
+
+		<ul class="space-y-2.5 p-4">
+			{
+				branches.map((branch) => (
+					<li>
+						<a
+							href={waLink(branch)}
+							target="_blank"
+							rel="noopener noreferrer"
+							data-wa-close
+							class="group flex min-h-14 items-center gap-3.5 rounded-lg border border-wood/25 bg-ivory px-3.5 py-3 transition-colors duration-200 hover:border-olive hover:bg-sand/55 active:bg-sand"
+						>
+							<span
+								class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-whatsapp text-ivory transition-colors duration-200 group-hover:bg-whatsapp-hover"
+								aria-hidden="true"
+							>
+								<svg viewBox="0 0 24 24" class="h-5 w-5" fill="currentColor">
+									<path d="M12 2.25c-5.38 0-9.75 4.37-9.75 9.75 0 1.72.45 3.39 1.3 4.86L2.25 21.75l5.02-1.31A9.7 9.7 0 0 0 12 21.75c5.38 0 9.75-4.37 9.75-9.75S17.38 2.25 12 2.25Zm0 17.78c-1.48 0-2.93-.4-4.19-1.15l-.3-.18-2.98.78.8-2.9-.2-.31a8.03 8.03 0 0 1-1.22-4.27c0-4.44 3.61-8.05 8.09-8.05 4.44 0 8.05 3.61 8.05 8.05 0 4.44-3.61 8.03-8.05 8.03Zm4.42-6.01c-.24-.12-1.43-.71-1.65-.79-.22-.08-.38-.12-.54.12-.16.24-.62.79-.77.95-.14.16-.28.18-.52.06-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.43-1.34-1.67-.14-.24-.01-.37.11-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.31-.74-1.79-.2-.47-.4-.41-.54-.41h-.46c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2 0 1.18.86 2.32.98 2.48.12.16 1.69 2.58 4.1 3.62.57.25 1.02.39 1.37.5.58.18 1.1.16 1.52.1.46-.07 1.43-.58 1.63-1.15.2-.56.2-1.05.14-1.15-.06-.1-.22-.16-.46-.28Z" />
+								</svg>
+							</span>
+
+							<span class="min-w-0 flex-1">
+								<span class="block text-sm font-semibold leading-snug text-olive">
+									{branch.label} &middot; {branch.area}
+								</span>
+								<span class="mt-0.5 block text-xs leading-snug text-wood lining-nums">
+									WA {branch.phoneDisplay}
+								</span>
+							</span>
+
+							<span class="shrink-0 text-xs font-semibold text-olive underline decoration-amber/85 underline-offset-4">
+								Chat
+							</span>
+							<span class="sr-only"> (buka WhatsApp di tab baru)</span>
+						</a>
+					</li>
+				))
+			}
+		</ul>
+
+		<div class="border-t border-wood/15 bg-ivory/75 px-4 py-1.5">
+			<a
+				href="#cara-pesan"
+				data-wa-close
+				class="inline-flex min-h-11 w-full items-center justify-center text-center text-xs font-semibold text-olive underline decoration-amber underline-offset-4 transition-colors duration-200 hover:text-wood active:text-ink"
+			>
+				{wa.composerCta}
+			</a>
+		</div>
+	</div>
+
+	<button
+		type="button"
+		id="wa-float-btn"
+		aria-expanded="false"
+		aria-controls="wa-float-panel"
+		aria-label={wa.openLabel}
+		title={wa.openLabel}
+		data-open-label={wa.openLabel}
+		data-close-label={wa.closeLabel}
+		class="wa-float-btn inline-flex h-12 items-center justify-center gap-2.5 rounded-full border border-sand/75 bg-whatsapp px-4 text-ivory shadow-[0_10px_28px_-10px_rgba(28,27,25,0.48)] ring-1 ring-ink/15 transition-colors duration-300 hover:bg-whatsapp-hover active:bg-ink"
+	>
+		<span class="relative inline-flex h-5 w-5 shrink-0 items-center justify-center" aria-hidden="true">
+			<svg class="wa-icon-chat h-5 w-5" viewBox="0 0 24 24" fill="currentColor">
+				<path d="M12 2.25c-5.38 0-9.75 4.37-9.75 9.75 0 1.72.45 3.39 1.3 4.86L2.25 21.75l5.02-1.31A9.7 9.7 0 0 0 12 21.75c5.38 0 9.75-4.37 9.75-9.75S17.38 2.25 12 2.25Zm0 17.78c-1.48 0-2.93-.4-4.19-1.15l-.3-.18-2.98.78.8-2.9-.2-.31a8.03 8.03 0 0 1-1.22-4.27c0-4.44 3.61-8.05 8.09-8.05 4.44 0 8.05 3.61 8.05 8.05 0 4.44-3.61 8.03-8.05 8.03Zm4.42-6.01c-.24-.12-1.43-.71-1.65-.79-.22-.08-.38-.12-.54.12-.16.24-.62.79-.77.95-.14.16-.28.18-.52.06-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.43-1.34-1.67-.14-.24-.01-.37.11-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.31-.74-1.79-.2-.47-.4-.41-.54-.41h-.46c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2 0 1.18.86 2.32.98 2.48.12.16 1.69 2.58 4.1 3.62.57.25 1.02.39 1.37.5.58.18 1.1.16 1.52.1.46-.07 1.43-.58 1.63-1.15.2-.56.2-1.05.14-1.15-.06-.1-.22-.16-.46-.28Z" />
+			</svg>
+			<svg class="wa-icon-close h-5 w-5" viewBox="0 0 24 24" fill="none">
+				<path
+					d="M6 6L18 18M18 6L6 18"
+					stroke="currentColor"
+					stroke-width="1.8"
+					stroke-linecap="round"
+				/>
+			</svg>
+		</span>
+
+		<span class="text-xs font-semibold tracking-[0.04em]">{wa.buttonText}</span>
+	</button>
+</div>
+
+<script>
+	const dock = document.getElementById('wa-float-dock');
+	const btn = document.getElementById('wa-float-btn') as HTMLButtonElement | null;
+	const panel = document.getElementById('wa-float-panel') as HTMLElement | null;
+	const closeBtn = document.getElementById('wa-float-close') as HTMLButtonElement | null;
+
+	if (dock && btn && panel) {
+		const openLabel = btn.dataset.openLabel ?? 'Buka pilihan cabang WhatsApp';
+		const closeLabel = btn.dataset.closeLabel ?? 'Tutup pilihan cabang WhatsApp';
+
+		const setOpen = (open: boolean, returnFocus = false) => {
+			panel.hidden = !open;
+			btn.setAttribute('aria-expanded', String(open));
+			btn.setAttribute('aria-label', open ? closeLabel : openLabel);
+			btn.title = open ? closeLabel : openLabel;
+			if (!open && returnFocus) {
+				btn.focus();
+			}
+		};
+
+		btn.addEventListener('click', () => {
+			setOpen(btn.getAttribute('aria-expanded') !== 'true');
+		});
+
+		closeBtn?.addEventListener('click', () => setOpen(false, true));
+
+		panel.querySelectorAll<HTMLElement>('[data-wa-close]').forEach((el) => {
+			el.addEventListener('click', () => setOpen(false));
+		});
+
+		document.addEventListener('keydown', (e) => {
+			if (e.key === 'Escape' && !panel.hidden) {
+				setOpen(false, true);
+			}
+		});
+
+		document.addEventListener('click', (e) => {
+			if (!panel.hidden && !(e.target as Element | null)?.closest('#wa-float-dock')) {
+				setOpen(false);
+			}
+		});
+
+		document.getElementById('menu-btn')?.addEventListener('click', () => {
+			if (!panel.hidden) setOpen(false);
+		});
+	}
+</script>

@@ -122,6 +122,14 @@ export const site = {
 		playingText: 'Jeda',
 		errorText: 'Audio belum dapat diputar di perangkat ini.',
 	},
+	floatingWhatsapp: {
+		buttonText: 'WhatsApp',
+		openLabel: 'Buka pilihan cabang WhatsApp Tiyan Massage',
+		closeLabel: 'Tutup pilihan cabang WhatsApp',
+		panelTitle: 'Chat WhatsApp Admin',
+		panelLead: 'Pilih cabang terdekat untuk cek jadwal atau booking hari ini (09:00 - 21:00 WIB).',
+		composerCta: 'Susun pesan dengan pilihan layanan',
+	},
 	nav: [
 		{ label: 'Tentang Kami', href: '#tentang' },
 		{ label: 'Layanan', href: '#layanan' },

@@ -21,6 +21,7 @@ Dial: **ENERGY 1** (tenang), **RHYTHM 3** (tiap section berbeda komposisi), **MO
 | Harga dan durasi "menyusul" | R-17: tidak ada angka tanpa sumber. Harga per sesi diambil dari daftar asli Tiyan Massage; layanan tanpa tarif tetap diarahkan ke admin cabang. |
 | Tanpa em dash, tanpa emoji | R-02 dan permintaan klien. |
 | Radius: tombol 6px, bingkai kolase/galeri 20-24px, hero full-bleed tanpa bingkai | Radius bervariasi sesuai fungsi (R-11). |
-| Shadow hanya di elemen melayang | Hanya pada dropdown header dan tombol musik pojok kiri bawah yang benar-benar melayang di atas konten (R-12). |
+| Shadow hanya di elemen melayang | Hanya pada dropdown header, tombol musik pojok kiri bawah, dan tombol serta panel WhatsApp pojok kanan bawah yang benar-benar melayang di atas konten (R-12). |
 | Kontrol musik relaksasi pojok kiri bawah | Tombol bulat olive berbingkai sand (`>= 48x48px`) atas permintaan pengguna; `preload="none"` tanpa autoplay (R-40/WCAG 1.4.2), audio ambient tenang sementara di `public/audio/musik-relaksasi.wav` yang mudah diganti file final klien lewat `massageData.ts`. |
+| Tombol melayang WhatsApp pojok kanan bawah | Hijau daun WhatsApp `#1B6B40` berteks ivory (`5.93:1`, WCAG AA) dengan bingkai sand (`8.66:1` di atas olive gelap) agar langsung dikenali tanpa mencolok neon; membuka panel pilih dua cabang (Grafika Barat & Jatingaleh) serta tautan ke form `#cara-pesan`, sejajar tinggi (`48px`) dengan tombol musik di kiri bawah, tanpa animasi pulse/glow berulang (R-13, R-19, R-25, R-29). |
 | Glass hanya di header saat scroll | Satu elemen saja (`backdrop-blur`), patuh batas dosis R-10; glow tidak dipakai (R-13). |
