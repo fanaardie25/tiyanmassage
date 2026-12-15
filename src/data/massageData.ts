@@ -102,7 +102,7 @@ export const site = {
 	name: 'Tiyan Massage',
 	city: 'Semarang',
 	url: 'https://tiyanmassage.com',
-	title: 'Tiyan Massage Semarang | Pijetan Kenceng, Ora Njarem | 2 Cabang',
+	title: 'Tiyan Massage Semarang | Pijetan Kenceng, Ora Njarem',
 	description:
 		'Layanan body massage, shiatsu, refleksi, bekam, kerik, dan perawatan wajah di dua cabang Banyumanik, Semarang. Cek daftar harga dan booking lewat WhatsApp admin cabang.',
 	logo: { src: '/brand/logo-tiyan.png', alt: 'Logo Tiyan Massage: lingkaran kuas hijau dengan daun', width: 192, height: 192 },
