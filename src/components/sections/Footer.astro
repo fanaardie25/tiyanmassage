@@ -40,7 +40,8 @@ const footerNav = [
 						Buka:{' '}
 						{b.hours.map((h) => (
 							<span>
-								<span class="ph">{h.days}</span>, <span class="ph">{h.time}</span>
+								<span class:list={[h.days.startsWith('[') && 'ph']}>{h.days}</span>,{' '}
+								<span class:list={[h.time.startsWith('[') && 'ph']}>{h.time}</span>
 							</span>
 						))}
 					</p>

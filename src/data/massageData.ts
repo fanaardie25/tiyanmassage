@@ -98,7 +98,7 @@ export const branches: Branch[] = [
 		label: 'Cabang 1',
 		area: 'Grafika Barat',
 		address: 'Jl. Grafika Barat 3, Banyumanik, Kota Semarang, Jawa Tengah',
-		hours: [{ days: '[Hari buka]', time: '[Jam buka] sampai [Jam tutup]' }],
+		hours: [{ days: 'Setiap hari', time: '09:00 - 21:00 WIB' }],
 		whatsapp: '6282241243959',
 		phoneDisplay: '0822 4124 3959',
 		// TODO: ganti dengan link Google Maps asli cabang (tombol Bagikan > Salin link).
@@ -111,7 +111,7 @@ export const branches: Branch[] = [
 		label: 'Cabang 2',
 		area: 'Jatingaleh',
 		address: 'Jl. Jatingaleh 2 No. 298, Ngesrep Tengah 50621, Kec. Banyumanik, Kota Semarang, Jawa Tengah',
-		hours: [{ days: '[Hari buka]', time: '[Jam buka] sampai [Jam tutup]' }],
+		hours: [{ days: 'Setiap hari', time: '09:00 - 21:00 WIB' }],
 		whatsapp: '628133257519',
 		phoneDisplay: '0813 3257 519',
 		// TODO: ganti dengan link Google Maps asli cabang (tombol Bagikan > Salin link).
