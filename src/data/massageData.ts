@@ -104,7 +104,7 @@ export const site = {
 	url: 'https://tiyanmassage.com',
 	title: 'Tiyan Massage Semarang | Pijat Tradisional & Refleksi Banyumanik',
 	description:
-		'Layanan body massage, shiatsu, refleksi, bekam, kerik, dan perawatan wajah di dua cabang Semarang, yaitu Banyumanik dan Jatingaleh. Cek daftar harga dan booking lewat WhatsApp admin cabang.',
+		'Layanan body massage, shiatsu, refleksi, bekam, kerik, dan perawatan wajah di dua cabang banyumanik, yaitu grafika barat dan jatingaleh. Cek daftar harga dan booking lewat WhatsApp admin cabang.',
 	logo: { src: '/brand/logo-tiyan.png', alt: 'Logo Tiyan Massage: lingkaran kuas hijau dengan daun', width: 192, height: 192 },
 	ogImage: {
 		src: '/og-image.jpg',
