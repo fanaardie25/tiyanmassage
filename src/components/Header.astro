@@ -3,19 +3,19 @@ import Brand from './ornament/Brand.astro';
 import { site, branches, waLink } from '../data/massageData';
 ---
 
-<header id="site-header" class="site-header sticky top-0 z-50 border-b border-wood/15 bg-ivory text-olive">
-	<div class="mx-auto flex h-[4.25rem] max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
+<header id="site-header" data-header-tone="hero" class="site-header fixed inset-x-0 top-0 z-50 border-b">
+	<div class="mx-auto flex h-[4.5rem] max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
 		<Brand />
 
 		<nav aria-label="Navigasi utama" class="hidden lg:block">
-			<ul class="flex items-center gap-7 text-[0.95rem] font-medium">
+			<ul class="flex items-center gap-5 text-[0.9rem] font-medium xl:gap-7 xl:text-[0.95rem]">
 				{
 					site.nav.map((item) => (
 						<li>
 							<a
 								href={item.href}
 								data-nav-link
-								class="nav-link inline-flex min-h-11 items-center text-wood transition-colors duration-300 hover:text-olive hover:underline hover:decoration-amber hover:decoration-2 hover:underline-offset-8"
+								class="nav-link inline-flex min-h-11 items-center whitespace-nowrap transition-colors duration-300 hover:underline hover:decoration-amber hover:decoration-2 hover:underline-offset-8"
 							>
 								{item.label}
 							</a>
@@ -25,15 +25,15 @@ import { site, branches, waLink } from '../data/massageData';
 			</ul>
 		</nav>
 
-		<div class="flex items-center gap-2">
+		<div class="flex shrink-0 items-center gap-2">
 			<div class="relative hidden lg:block" id="book-menu-wrap">
-				<button type="button" class="btn btn-solid" id="book-menu-btn" aria-expanded="false" aria-controls="book-menu">
+				<button type="button" class="btn header-cta whitespace-nowrap px-4 xl:px-6" id="book-menu-btn" aria-expanded="false" aria-controls="book-menu">
 					Booking WhatsApp
 					<svg viewBox="0 0 12 8" class="h-2 w-3 transition-transform duration-300" id="book-menu-caret" aria-hidden="true" fill="none">
 						<path d="M1 1.5 6 6.5 11 1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
 					</svg>
 				</button>
-				<ul id="book-menu" hidden class="absolute right-0 top-full mt-2 w-72 rounded-md border border-wood/20 bg-paper p-2 text-ink shadow-lg">
+				<ul id="book-menu" hidden class="on-light absolute right-0 top-full mt-2 w-72 rounded-md border border-wood/20 bg-paper p-2 text-ink shadow-lg">
 					{
 						branches.map((b) => (
 							<li>
@@ -50,20 +50,21 @@ import { site, branches, waLink } from '../data/massageData';
 			<button
 				type="button"
 				id="menu-btn"
-				class="grid h-11 w-11 place-items-center rounded-md border border-wood/30 lg:hidden"
+				class="header-menu-btn inline-flex min-h-11 items-center gap-2 rounded-md border px-3.5 text-sm font-semibold transition-colors duration-300 lg:hidden"
 				aria-expanded="false"
 				aria-controls="mobile-menu"
-				aria-label="Buka menu"
+				aria-label="Buka menu navigasi"
 			>
-				<svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" aria-hidden="true">
-					<path id="menu-open-icon" d="M4 8H20M4 16H20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
-					<path id="menu-close-icon" class="hidden" d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+				<svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" aria-hidden="true">
+					<path id="menu-open-icon" d="M4 8H20M4 16H20" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path>
+					<path id="menu-close-icon" class="hidden" d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path>
 				</svg>
+				<span id="menu-btn-label">Menu</span>
 			</button>
 		</div>
 	</div>
 
-	<div id="mobile-menu" hidden class="border-t border-wood/15 bg-ivory px-5 pb-6 pt-2 lg:hidden">
+	<div id="mobile-menu" hidden class="on-light border-t border-wood/15 bg-ivory px-5 pb-6 pt-2 text-olive lg:hidden">
 		<ul class="divide-y divide-wood/10 text-lg">
 			{
 				site.nav.map((item) => (
@@ -89,19 +90,43 @@ import { site, branches, waLink } from '../data/massageData';
 
 <script>
 	const btn = document.getElementById('menu-btn') as HTMLButtonElement;
+	const btnLabel = document.getElementById('menu-btn-label')!;
 	const panel = document.getElementById('mobile-menu') as HTMLElement;
 	const openIcon = document.getElementById('menu-open-icon')!;
 	const closeIcon = document.getElementById('menu-close-icon')!;
 	const bookBtn = document.getElementById('book-menu-btn') as HTMLButtonElement;
 	const bookMenu = document.getElementById('book-menu') as HTMLElement;
 	const caret = document.getElementById('book-menu-caret')!;
+	const headerEl = document.getElementById('site-header');
+	const heroEl = document.getElementById('beranda');
+
+	function updateHeaderTone() {
+		if (!headerEl) return;
+		if (!panel.hidden) {
+			headerEl.dataset.menuOpen = 'true';
+			headerEl.dataset.headerTone = 'light';
+			return;
+		}
+		delete headerEl.dataset.menuOpen;
+		const headerHeight = headerEl.offsetHeight || 72;
+		const pastHero = heroEl ? heroEl.getBoundingClientRect().bottom <= headerHeight + 2 : window.scrollY > 12;
+		if (pastHero) {
+			headerEl.dataset.headerTone = 'light';
+		} else if (window.scrollY > 24) {
+			headerEl.dataset.headerTone = 'hero-scrolled';
+		} else {
+			headerEl.dataset.headerTone = 'hero';
+		}
+	}
 
 	function setMenu(open: boolean) {
 		panel.hidden = !open;
 		btn.setAttribute('aria-expanded', String(open));
-		btn.setAttribute('aria-label', open ? 'Tutup menu' : 'Buka menu');
+		btn.setAttribute('aria-label', open ? 'Tutup menu navigasi' : 'Buka menu navigasi');
+		btnLabel.textContent = open ? 'Tutup' : 'Menu';
 		openIcon.classList.toggle('hidden', open);
 		closeIcon.classList.toggle('hidden', !open);
+		updateHeaderTone();
 	}
 	function setBook(open: boolean) {
 		bookMenu.hidden = !open;
@@ -131,14 +156,9 @@ import { site, branches, waLink } from '../data/massageData';
 		if (m.matches) setMenu(false);
 	});
 
-	const headerEl = document.getElementById('site-header');
-	if (headerEl) {
-		const updateScrolled = () => {
-			headerEl.dataset.scrolled = window.scrollY > 12 ? 'true' : 'false';
-		};
-		updateScrolled();
-		window.addEventListener('scroll', updateScrolled, { passive: true });
-	}
+	updateHeaderTone();
+	window.addEventListener('scroll', updateHeaderTone, { passive: true });
+	window.addEventListener('resize', updateHeaderTone, { passive: true });
 
 	const navLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-nav-link]'));
 	const sectionMap = navLinks

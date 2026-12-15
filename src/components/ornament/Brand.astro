@@ -10,15 +10,15 @@ interface Props {
 const { class: className = '', href = '#beranda', dark = false } = Astro.props;
 ---
 
-<a href={href} class:list={['inline-flex items-center gap-3 leading-none', className]} aria-label="Tiyan Massage Semarang, ke atas halaman">
+<a href={href} class:list={['inline-flex shrink-0 items-center gap-3 leading-none', className]} aria-label="Tiyan Massage Semarang, ke atas halaman">
 	<img
 		src={site.logo.src}
 		alt=""
 		width={site.logo.width}
 		height={site.logo.height}
-		class:list={['h-12 w-12 shrink-0 object-contain', dark ? 'rounded-full bg-white' : 'mix-blend-multiply']}
+		class:list={['brand-logo h-11 w-11 shrink-0 rounded-full object-contain sm:h-12 sm:w-12', dark ? 'bg-ivory p-0.5' : 'mix-blend-multiply']}
 	/>
 	<span class="flex flex-col gap-1">
-		<span class="font-serif text-2xl font-semibold tracking-tight">Tiyan Massage</span>
+		<span class="whitespace-nowrap font-serif text-2xl font-semibold tracking-tight">Tiyan Massage</span>
 	</span>
 </a>

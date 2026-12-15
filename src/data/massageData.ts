@@ -148,12 +148,13 @@ export const hero = {
 	secondaryCta: { label: 'Lihat daftar layanan', href: '#layanan' },
 	priceTitle: 'Daftar harga',
 	priceNote: 'Harga per sesi, sesuai daftar harga Tiyan Massage.',
-	/** Ganti dengan foto asli cabang (sebaiknya lebar minimal 1000px). Sementara dari flyer. */
+	/** Ilustrasi suasana terapi sementara (1344x756) sampai foto asli cabang tersedia. */
 	image: {
-		src: '/photos/hero-facial.jpg',
-		alt: 'Terapis memijat kening tamu yang berbaring dengan mata terpejam',
-		width: 290,
-		height: 262,
+		src: '/photos/hero-terapi.jpg',
+		alt: 'Terapis memijat bahu tamu yang berbaring rileks berlapis kain batik di ruang terapi bernuansa kayu hangat',
+		caption: 'Ilustrasi suasana ruang terapi tertutup',
+		width: 1344,
+		height: 756,
 	},
 };
 
