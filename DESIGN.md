@@ -16,7 +16,7 @@ Dial: **ENERGY 1** (tenang), **RHYTHM 3** (tiap section berbeda komposisi), **MO
 | Keunggulan: judul sticky + daftar bergaris | Ritme berbeda dari section layanan; ikon garis tipis dalam cincin kertas + penomoran serif halus. |
 | Cara pesan di latar olive | Alur vertikal bernomor serif + slip pemesanan WhatsApp interaktif berbingkai ganda di atas motif Kawung tipis 4% (pasangan panel gelap kedua bersama Layanan), bukan 3 kartu langkah generik. |
 | Cabang & Lokasi | Kartu bertingkat dua cabang asli Semarang (Grafika Barat & Jatingaleh) dengan tombol Salin alamat untuk kemudahan pesan ojek online. |
-| FAQ (Tanya Jawab) di latar krem | Komposisi asimetris sticky + daftar akordeon native `<details>` bergaris tipis; seluruh pertanyaan spesifik keluhan nyata tamu (tekanan, minyak herbal, kondisi medis, privasi ruang, booking cabang), tanpa pertanyaan template. |
+| FAQ (Tanya Jawab) di latar krem | Komposisi asimetris sticky + daftar akordeon native `<details>` bergaris tipis; seluruh pertanyaan spesifik keluhan nyata tamu (rasa pijat, minyak herbal, kondisi medis, privasi ruang, booking cabang), tanpa pertanyaan template. |
 | Testimoni kosong berlabel `[DATA ASLI]` | R-18: tidak ada ulasan fiktif. |
 | Harga dan durasi "menyusul" | R-17: tidak ada angka tanpa sumber. Harga per sesi diambil dari daftar asli Tiyan Massage; layanan tanpa tarif tetap diarahkan ke admin cabang. |
 | Tanpa em dash, tanpa emoji | R-02 dan permintaan klien. |
