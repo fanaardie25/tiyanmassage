@@ -112,9 +112,9 @@ export const site = {
 		width: 1200,
 		height: 630,
 	},
-	/** Audio relaksasi sementara; ganti path ini ke file .mp3 final klien saat sudah tersedia. */
+	/** Audio relaksasi resmi Tiyan Massage. */
 	ambientAudio: {
-		src: '/audio/musik-relaksasi.wav',
+		src: '/audio/musik-relaksasi.mp3',
 		volume: 0.42,
 		playLabel: 'Putar musik relaksasi',
 		pauseLabel: 'Jeda musik relaksasi',
