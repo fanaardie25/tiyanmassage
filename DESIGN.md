@@ -6,7 +6,8 @@ Dial: **ENERGY 1** (tenang), **RHYTHM 3** (tiap section berbeda komposisi), **MO
 |---|---|
 | Krem `#F7F4EE` / `#FAF8F5` | Hangat seperti kertas buku menu spa, tidak menyilaukan seperti putih murni. |
 | Olive `#2C3E35` + kayu `#5A4636` | Dua warna inti dari referensi brand (hijau daun, cokelat flyer lama). |
-| Amber `#C88A4B` | Aksen tunggal, hanya garis dan ornamen karena kontras teks di krem hanya ~3:1. |
+| Amber `#C88A4B` + tint `#E2A865` | Aksen tunggal: `#C88A4B` untuk garis dan ornamen (kontras di krem ~3:1), sedangkan `#E2A865` khusus sorotan teks tagline di atas olive gelap (`5.42:1`, lolos WCAG AA). |
+| Tagline Hero & Footer (`Pijetan kenceng, ora njarem.`) | Eyebrow diubah ke sans-serif kecil agar serif display eksklusif milik tagline; punchline *"ora njarem."* memakai `amber-light` `#E2A865` + garis bawah amber `skip-ink` agar langsung menangkap mata, diikuti catatan arti bergaris kiri amber sebagai penanda terjemahan semboyan, lalu diulang dengan gaya serasi di Footer. |
 | Cormorant Garamond + Plus Jakarta Sans | Serif berkarakter untuk suasana spa tradisional, sans humanis yang terbaca di layar HP untuk isi dan tombol. |
 | Teratai line-art 1.4px | Satu motif identitas; stroke tetap tipis di semua ukuran (`vector-effect`). |
 | Hero menyatu di latar olive `#2C3E35` | Permintaan klien agar foto dan tipografi menyatu tanpa bingkai kotak: masking gradasi horizontal di desktop dan vertikal di layar sempit menjaga kontras WCAG AA penuh di area teks sambil menampilkan suasana ruang terapi modern yang tenang dengan subjek khas Indonesia. Foto saat ini ilustrasi sementara resolusi tinggi siap diganti foto asli cabang. |

@@ -34,23 +34,30 @@ import { branches, hero, toWebp } from '../../data/massageData';
 	></div>
 
 	<div class="relative z-20 mx-auto -mt-14 max-w-6xl px-5 pb-14 sm:-mt-20 sm:px-8 sm:pb-16 md:-mt-24 md:pb-20 lg:mt-0 lg:flex lg:min-h-[42rem] lg:items-center lg:pb-20 lg:pt-32 xl:min-h-[45rem] xl:pb-24 xl:pt-36">
-		<div class="grid gap-10 md:grid-cols-[1.35fr_0.65fr] md:items-end lg:block lg:max-w-[28.5rem] xl:max-w-[33rem]">
+		<div class="grid gap-10 md:grid-cols-[1.35fr_0.65fr] md:items-end lg:block lg:max-w-[30.5rem] xl:max-w-[36rem]">
 			<div>
-				<p class="mb-4 inline-flex items-center gap-3 font-serif text-xl italic text-sand" data-reveal>
-					<span class="h-px w-8 bg-amber" aria-hidden="true"></span>
+				<p class="mb-4 inline-flex items-center gap-3 font-sans text-sm font-medium text-sand" data-reveal>
+					<span class="h-px w-8 shrink-0 bg-amber" aria-hidden="true"></span>
 					Layanan pijat dan relaksasi di Semarang
 				</p>
 
 				<h1
-					class="text-[clamp(2.65rem,5.2vw+1rem,5.15rem)] font-semibold leading-[0.98] text-ivory"
+					class="text-[clamp(2.85rem,4.2vw+1.1rem,4.7rem)] font-bold leading-[0.98] tracking-[-0.015em] text-ivory"
 					data-reveal
 					data-reveal-delay="0.08"
 				>
-					Pijetan kenceng,<br />
-					<em class="font-semibold italic text-sand">ora njarem.</em>
+					{hero.taglineLead}<br />
+					<em class="tagline-emphasis font-bold italic text-amber-light">{hero.taglineHighlight}</em>
 				</h1>
 
-				<p class="mt-4 text-sm text-sand" data-reveal data-reveal-delay="0.14">{hero.taglineGloss}</p>
+				<p
+					class="mt-5 max-w-[30rem] border-l-2 border-amber pl-3.5 text-[0.95rem] leading-relaxed text-sand"
+					data-reveal
+					data-reveal-delay="0.14"
+				>
+					<span class="font-semibold text-ivory">{hero.taglineGlossLabel}</span>{' '}
+					{hero.taglineGloss}
+				</p>
 				<p class="mt-4 max-w-[31rem] text-[1.02rem] leading-relaxed text-ivory" data-reveal data-reveal-delay="0.2">
 					{hero.sub}
 				</p>

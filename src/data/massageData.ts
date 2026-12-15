@@ -197,7 +197,10 @@ export function waLink(branch: Branch, serviceName?: string, preferredTime?: str
 
 export const hero = {
 	tagline: 'Pijetan kenceng, ora njarem.',
-	taglineGloss: 'Artinya: pijatan terasa mantap saat dipijat, badan tetap enak dan tidak sakit sesudahnya.',
+	taglineLead: 'Pijetan kenceng,',
+	taglineHighlight: 'ora njarem.',
+	taglineGlossLabel: 'Artinya:',
+	taglineGloss: 'pijatan terasa mantap saat dipijat, badan tetap enak dan tidak sakit sesudahnya.',
 	sub: 'Cocok untuk Anda yang ingin meredakan capek dan pegal setelah beraktivitas. Tiyan Massage hadir di dua cabang Semarang dengan terapis berpengalaman dan ruang pijat yang bersih serta tertutup.',
 	primaryCta: { label: 'Booking lewat WhatsApp', href: '#cara-pesan' },
 	secondaryCta: { label: 'Lihat daftar layanan', href: '#layanan' },

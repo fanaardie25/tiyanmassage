@@ -5,7 +5,8 @@
 
 /*
  * Palet: dua warna inti (olive, kayu) + satu aksen (amber) di atas netral krem.
- * Amber hanya untuk garis dan ornamen, bukan teks (kontras di krem hanya ~3:1).
+ * Amber dasar (#c88a4b) untuk garis dan ornamen; amber-light (#e2a865) untuk teks
+ * aksen di atas latar gelap olive (rasio kontras 5.42:1, lolos WCAG AA).
  */
 @theme {
 	--color-ivory: #f7f4ee;
@@ -14,6 +15,7 @@
 	--color-olive: #2c3e35;
 	--color-wood: #5a4636;
 	--color-amber: #c88a4b;
+	--color-amber-light: #e2a865;
 	--color-ink: #1c1b19;
 	--color-whatsapp: #1b6b40;
 	--color-whatsapp-hover: #145331;
@@ -299,6 +301,15 @@
 		text-decoration-color: var(--color-amber);
 		text-decoration-thickness: 2px;
 		text-underline-offset: 8px;
+	}
+
+	/* Garis penegas frasa kunci tagline yang rapi mengikuti turun huruf j */
+	.tagline-emphasis {
+		text-decoration-line: underline;
+		text-decoration-color: var(--color-amber);
+		text-decoration-thickness: 2.5px;
+		text-underline-offset: 0.16em;
+		text-decoration-skip-ink: auto;
 	}
 
 	/* Masking halus agar foto hero melebur ke latar olive tanpa garis potong atau mengorbankan kontras teks */
