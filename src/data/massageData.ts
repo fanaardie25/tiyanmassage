@@ -107,7 +107,7 @@ export const site = {
 		'Layanan body massage, shiatsu, refleksi, bekam, kerik, dan perawatan wajah di dua cabang banyumanik, yaitu grafika barat dan jatingaleh. Cek daftar harga dan booking lewat WhatsApp admin cabang.',
 	logo: { src: '/brand/logo-tiyan.png', alt: 'Logo Tiyan Massage: lingkaran kuas hijau dengan daun', width: 192, height: 192 },
 	ogImage: {
-		src: '/og-image.jpg',
+		src: '/og-image.jpg?v=2',
 		alt: 'Suasana ruang pijat Tiyan Massage Semarang yang hangat dan tenang',
 		width: 1200,
 		height: 630,
