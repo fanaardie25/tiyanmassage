@@ -1,12 +1,111 @@
 ---
 import '../styles/global.css';
-import { site } from '../data/massageData';
+import { branches, faqs, googleReviewSummary, services, site } from '../data/massageData';
 
 interface Props {
 	title?: string;
 	description?: string;
+	noindex?: boolean;
 }
-const { title = site.title, description = site.description } = Astro.props;
+const { title = site.title, description = site.description, noindex = false } = Astro.props;
+
+const siteOrigin = Astro.site?.origin ?? site.url;
+const canonicalUrl = new URL(Astro.url.pathname, siteOrigin).href;
+const ogImageUrl = new URL(site.ogImage.src, siteOrigin).href;
+const logoUrl = new URL(site.logo.src, siteOrigin).href;
+
+const offerItems = services
+	.filter((s) => s.price !== null)
+	.map((s) => ({
+		'@type': 'Offer',
+		priceCurrency: 'IDR',
+		price: s.price,
+		itemOffered: {
+			'@type': 'Service',
+			name: s.name,
+			description: s.summary,
+		},
+	}));
+
+const structuredData = noindex
+	? null
+	: {
+			'@context': 'https://schema.org',
+			'@graph': [
+				{
+					'@type': 'WebSite',
+					'@id': `${siteOrigin}/#website`,
+					url: `${siteOrigin}/`,
+					name: `${site.name} ${site.city}`,
+					description: site.description,
+					inLanguage: 'id-ID',
+				},
+				...branches.map((branch) => {
+					const summary = googleReviewSummary.branches.find((b) => b.branchId === branch.id);
+					return {
+						'@type': 'HealthAndBeautyBusiness',
+						'@id': `${siteOrigin}/#${branch.id}`,
+						name: `${site.name} ${branch.area} ${site.city}`,
+						url: `${siteOrigin}/#cabang`,
+						image: ogImageUrl,
+						logo: logoUrl,
+						description: site.description,
+						telephone: `+${branch.whatsapp}`,
+						priceRange: 'Rp50.000 - Rp130.000',
+						hasMap: branch.mapsUrl,
+						address: {
+							'@type': 'PostalAddress',
+							streetAddress: branch.streetAddress,
+							addressLocality: 'Semarang',
+							addressRegion: 'Jawa Tengah',
+							postalCode: branch.postalCode,
+							addressCountry: 'ID',
+						},
+						geo: {
+							'@type': 'GeoCoordinates',
+							latitude: branch.geo.lat,
+							longitude: branch.geo.lng,
+						},
+						openingHoursSpecification: [
+							{
+								'@type': 'OpeningHoursSpecification',
+								dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+								opens: '09:00',
+								closes: '21:00',
+							},
+						],
+						...(summary
+							? {
+									aggregateRating: {
+										'@type': 'AggregateRating',
+										ratingValue: summary.rating,
+										reviewCount: summary.count,
+										bestRating: 5,
+										worstRating: 1,
+									},
+								}
+							: {}),
+						hasOfferCatalog: {
+							'@type': 'OfferCatalog',
+							name: `Daftar Layanan ${site.name}`,
+							itemListElement: offerItems,
+						},
+					};
+				}),
+				{
+					'@type': 'FAQPage',
+					'@id': `${siteOrigin}/#faq`,
+					mainEntity: faqs.map((item) => ({
+						'@type': 'Question',
+						name: item.question,
+						acceptedAnswer: {
+							'@type': 'Answer',
+							text: item.answer,
+						},
+					})),
+				},
+			],
+		};
 ---
 
 <!doctype html>
@@ -16,13 +115,37 @@ const { title = site.title, description = site.description } = Astro.props;
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<title>{title}</title>
 		<meta name="description" content={description} />
+		<meta
+			name="robots"
+			content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1'}
+		/>
+		<meta name="author" content={`${site.name} ${site.city}`} />
+		<link rel="canonical" href={canonicalUrl} />
 		<meta name="theme-color" content="#2C3E35" />
+
 		<meta property="og:type" content="website" />
+		<meta property="og:site_name" content={`${site.name} ${site.city}`} />
+		<meta property="og:url" content={canonicalUrl} />
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={description} />
 		<meta property="og:locale" content="id_ID" />
+		<meta property="og:image" content={ogImageUrl} />
+		<meta property="og:image:width" content={String(site.ogImage.width)} />
+		<meta property="og:image:height" content={String(site.ogImage.height)} />
+		<meta property="og:image:alt" content={site.ogImage.alt} />
+
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content={ogImageUrl} />
+		<meta name="twitter:image:alt" content={site.ogImage.alt} />
+
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" sizes="any" />
+		<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+		<link rel="manifest" href="/site.webmanifest" />
 		<meta name="generator" content={Astro.generator} />
+		{structuredData && <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />}
 		<script is:inline>
 			document.documentElement.classList.add('js');
 		</script>

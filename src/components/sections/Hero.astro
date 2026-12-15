@@ -1,6 +1,6 @@
 ---
 import LotusWatermark from '../ornament/LotusWatermark.astro';
-import { branches, hero } from '../../data/massageData';
+import { branches, hero, toWebp } from '../../data/massageData';
 ---
 
 <section id="beranda" class="on-dark relative overflow-hidden bg-olive text-ivory">
@@ -14,15 +14,18 @@ import { branches, hero } from '../../data/massageData';
 
 	<!-- Foto terapi menyatu ke latar olive: vertikal di layar sempit, horizontal di desktop -->
 	<div class="hero-photo-mask relative mt-14 h-[21.5rem] w-full sm:mt-0 sm:h-[27rem] md:h-[30rem] lg:absolute lg:inset-y-0 lg:right-0 lg:h-full lg:w-[82%] xl:w-[86%] 2xl:w-[88%]">
-		<img
-			src={hero.image.src}
-			alt={hero.image.alt}
-			width={hero.image.width}
-			height={hero.image.height}
-			fetchpriority="high"
-			decoding="async"
-			class="h-full w-full object-cover object-[76%_14%] sm:object-[74%_20%] lg:object-[66%_22%] xl:object-[60%_22%]"
-		/>
+		<picture>
+			<source srcset={toWebp(hero.image.src)} type="image/webp" />
+			<img
+				src={hero.image.src}
+				alt={hero.image.alt}
+				width={hero.image.width}
+				height={hero.image.height}
+				fetchpriority="high"
+				decoding="async"
+				class="h-full w-full object-cover object-[76%_14%] sm:object-[74%_20%] lg:object-[66%_22%] xl:object-[60%_22%]"
+			/>
+		</picture>
 	</div>
 
 	<div

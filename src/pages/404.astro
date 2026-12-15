@@ -1,0 +1,22 @@
+---
+import Layout from '../layouts/Layout.astro';
+import LotusMark from '../components/ornament/LotusMark.astro';
+---
+
+<Layout
+	title="Halaman Tidak Ditemukan | Tiyan Massage Semarang"
+	description="Halaman yang Anda cari tidak tersedia di situs Tiyan Massage Semarang."
+	noindex={true}
+>
+	<main id="utama" class="grid min-h-[85dvh] place-items-center bg-ivory px-5 py-20 text-center sm:px-8">
+		<div class="max-w-md">
+			<LotusMark class="mx-auto h-12 w-12 text-olive" water={false} />
+			<p class="mt-4 font-sans text-sm font-semibold tabular-nums text-wood">404</p>
+			<h1 class="mt-2 text-4xl font-semibold text-olive sm:text-5xl">Halaman tidak ditemukan</h1>
+			<p class="mt-4 text-wood">
+				Tautan yang Anda buka mungkin sudah dipindahkan atau salah ketik. Silakan kembali ke beranda untuk melihat layanan dan booking WhatsApp.
+			</p>
+			<a href="/" class="btn btn-solid mt-8">Kembali ke beranda</a>
+		</div>
+	</main>
+</Layout>

@@ -1,7 +1,7 @@
 ---
 import LotusMark from '../ornament/LotusMark.astro';
 import LotusDivider from '../ornament/LotusDivider.astro';
-import { gallery, galleryIntro } from '../../data/massageData';
+import { gallery, galleryIntro, toWebp } from '../../data/massageData';
 
 // Susunan asimetris 4 foto asli: 1 potret tinggi kiri, 1 lanskap lebar kanan atas, 2 sedang kanan bawah.
 const layout = [
@@ -38,20 +38,23 @@ const photoFocus = ['object-[50%_72%]', 'object-center', 'object-center', 'objec
 									type="button"
 									class:list={['group relative min-h-0 flex-1 overflow-hidden text-left sm:aspect-auto', mobileAspect[i]]}
 									data-lightbox
-									data-full={item.src}
+									data-full={toWebp(item.src)}
 									data-caption={item.caption}
 									data-alt={item.alt}
 									aria-label={`Perbesar foto: ${item.caption}`}
 								>
-									<img
-										src={item.src}
-										alt={item.alt}
-										width={item.width}
-										height={item.height}
-										loading="lazy"
-										decoding="async"
-										class:list={['h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.03]', photoFocus[i]]}
-									/>
+									<picture>
+										<source srcset={toWebp(item.src)} type="image/webp" />
+										<img
+											src={item.src}
+											alt={item.alt}
+											width={item.width}
+											height={item.height}
+											loading="lazy"
+											decoding="async"
+											class:list={['h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.03]', photoFocus[i]]}
+										/>
+									</picture>
 								</button>
 							) : (
 								<div class="paper-matte relative grid min-h-0 flex-1 place-items-center bg-sand text-wood">

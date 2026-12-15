@@ -175,7 +175,7 @@ const branchPayload = branches.map((b) => ({
 							id="booking-wa-link"
 							href={defaultWaUrl}
 							target="_blank"
-							rel="noopener"
+							rel="noopener noreferrer"
 							class="btn btn-solid flex-1"
 						>
 							Kirim ke WhatsApp {defaultBranch.label}
@@ -263,7 +263,7 @@ const branchPayload = branches.map((b) => ({
 
 		form.addEventListener('submit', (e) => {
 			e.preventDefault();
-			window.open(waLinkEl.href, '_blank', 'noopener');
+			window.open(waLinkEl.href, '_blank', 'noopener,noreferrer');
 		});
 
 		form.querySelectorAll<HTMLInputElement>('input[name="booking-branch"]').forEach((radio) => {

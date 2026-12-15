@@ -2,7 +2,7 @@
 import LotusMark from '../ornament/LotusMark.astro';
 import LotusDivider from '../ornament/LotusDivider.astro';
 import LotusWatermark from '../ornament/LotusWatermark.astro';
-import { about } from '../../data/massageData';
+import { about, toWebp } from '../../data/massageData';
 ---
 
 <section id="tentang" class="relative overflow-hidden bg-paper">
@@ -18,15 +18,18 @@ import { about } from '../../data/massageData';
 				<div class="aspect-[4/5] overflow-hidden rounded-[1.25rem] border border-wood/30 bg-sand">
 					{
 						about.photos.primary.src ? (
-							<img
-								src={about.photos.primary.src}
-								alt={about.photos.primary.alt}
-								width={about.photos.primary.width}
-								height={about.photos.primary.height}
-								loading="lazy"
-								decoding="async"
-								class="h-full w-full object-cover object-center"
-							/>
+							<picture>
+								<source srcset={toWebp(about.photos.primary.src)} type="image/webp" />
+								<img
+									src={about.photos.primary.src}
+									alt={about.photos.primary.alt}
+									width={about.photos.primary.width}
+									height={about.photos.primary.height}
+									loading="lazy"
+									decoding="async"
+									class="h-full w-full object-cover object-center"
+								/>
+							</picture>
 						) : (
 							<div class="paper-matte relative grid h-full w-full place-items-center bg-sand text-wood">
 								<div class="pointer-events-none absolute inset-3.5 rounded-[0.85rem] border border-wood/20" aria-hidden="true" />
@@ -86,15 +89,18 @@ import { about } from '../../data/massageData';
 				<div class="aspect-[16/10] overflow-hidden rounded-[1.15rem] border-[6px] border-paper bg-ivory shadow-sm">
 					{
 						about.photos.secondary.src ? (
-							<img
-								src={about.photos.secondary.src}
-								alt={about.photos.secondary.alt}
-								width={about.photos.secondary.width}
-								height={about.photos.secondary.height}
-								loading="lazy"
-								decoding="async"
-								class="h-full w-full object-cover object-[50%_58%]"
-							/>
+							<picture>
+								<source srcset={toWebp(about.photos.secondary.src)} type="image/webp" />
+								<img
+									src={about.photos.secondary.src}
+									alt={about.photos.secondary.alt}
+									width={about.photos.secondary.width}
+									height={about.photos.secondary.height}
+									loading="lazy"
+									decoding="async"
+									class="h-full w-full object-cover object-[50%_58%]"
+								/>
+							</picture>
 						) : (
 							<div class="paper-matte relative grid h-full w-full place-items-center rounded-[0.75rem] border border-wood/25 bg-ivory text-wood">
 								<div class="px-5 text-center">

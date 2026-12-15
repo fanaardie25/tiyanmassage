@@ -37,7 +37,7 @@ import { site, branches, waLink } from '../data/massageData';
 					{
 						branches.map((b) => (
 							<li>
-								<a href={waLink(b)} target="_blank" rel="noopener" class="block rounded px-3 py-3 hover:bg-sand">
+								<a href={waLink(b)} target="_blank" rel="noopener noreferrer" class="block rounded px-3 py-3 hover:bg-sand">
 									<span class="block font-semibold">{b.label}</span>
 									<span class="block text-sm text-wood">{b.area}</span>
 								</a>
@@ -79,7 +79,7 @@ import { site, branches, waLink } from '../data/massageData';
 		<div class="mt-4 grid gap-2 sm:grid-cols-2">
 			{
 				branches.map((b) => (
-					<a href={waLink(b)} target="_blank" rel="noopener" class="btn btn-solid">
+					<a href={waLink(b)} target="_blank" rel="noopener noreferrer" class="btn btn-solid">
 						Booking WA {b.label}
 					</a>
 				))

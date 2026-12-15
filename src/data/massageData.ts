@@ -14,6 +14,9 @@ export interface Branch {
 	label: string;
 	area: string;
 	address: string;
+	streetAddress: string;
+	postalCode: string;
+	geo: { lat: number; lng: number };
 	landmark?: string;
 	hours: { days: string; time: string }[];
 	/** Format internasional tanpa + atau 0 di depan, contoh: 6281234567890 */
@@ -91,15 +94,24 @@ export interface FaqItem {
 export const formatPrice = (n: number | null): string =>
 	n === null ? 'Tanya admin' : `Rp${n.toLocaleString('id-ID')}`;
 
+export const toWebp = (src: string): string => src.replace(/\.(jpe?g|png)$/i, '.webp');
+
 // ---------------------------------------------------------------- Brand
 
 export const site = {
 	name: 'Tiyan Massage',
 	city: 'Semarang',
+	url: 'https://tiyanmassage.com',
 	title: 'Tiyan Massage Semarang | Pijetan Kenceng, Ora Njarem | 2 Cabang',
 	description:
 		'Layanan body massage, shiatsu, refleksi, bekam, kerik, dan perawatan wajah di dua cabang Banyumanik, Semarang. Cek daftar harga dan booking lewat WhatsApp admin cabang.',
-	logo: { src: '/brand/logo-tiyan.png', alt: 'Logo Tiyan Massage: lingkaran kuas hijau dengan daun', width: 480, height: 480 },
+	logo: { src: '/brand/logo-tiyan.png', alt: 'Logo Tiyan Massage: lingkaran kuas hijau dengan daun', width: 192, height: 192 },
+	ogImage: {
+		src: '/og-image.jpg',
+		alt: 'Suasana ruang pijat Tiyan Massage Semarang yang hangat dan tenang',
+		width: 1200,
+		height: 630,
+	},
 	nav: [
 		{ label: 'Tentang Kami', href: '#tentang' },
 		{ label: 'Layanan', href: '#layanan' },
@@ -117,6 +129,9 @@ export const branches: Branch[] = [
 		label: 'Cabang 1',
 		area: 'Grafika Barat',
 		address: 'Jl. Grafika Barat 3, Banyumanik, Kota Semarang, Jawa Tengah',
+		streetAddress: 'Jl. Grafika Barat 3, Banyumanik',
+		postalCode: '50264',
+		geo: { lat: -7.0799328, lng: 110.4202386 },
 		hours: [{ days: 'Setiap hari', time: '09:00 - 21:00 WIB' }],
 		whatsapp: '6282241243959',
 		phoneDisplay: '0822 4124 3959',
@@ -130,6 +145,9 @@ export const branches: Branch[] = [
 		label: 'Cabang 2',
 		area: 'Jatingaleh',
 		address: 'Jl. Jatingaleh 2 No. 298, Ngesrep Tengah 50621, Kec. Banyumanik, Kota Semarang, Jawa Tengah',
+		streetAddress: 'Jl. Jatingaleh 2 No. 298, Ngesrep Tengah, Kec. Banyumanik',
+		postalCode: '50261',
+		geo: { lat: -7.0318043, lng: 110.4192022 },
 		hours: [{ days: 'Setiap hari', time: '09:00 - 21:00 WIB' }],
 		whatsapp: '628133257519',
 		phoneDisplay: '0813 3257 519',
