@@ -148,10 +148,10 @@ export const hero = {
 	secondaryCta: { label: 'Lihat daftar layanan', href: '#layanan' },
 	priceTitle: 'Daftar harga',
 	priceNote: 'Harga per sesi, sesuai daftar harga Tiyan Massage.',
-	/** Ilustrasi suasana terapi sementara (1344x756) sampai foto asli cabang tersedia. */
+	/** Ilustrasi suasana ruang terapi modern sementara (1344x756) sampai foto asli cabang tersedia. */
 	image: {
 		src: '/photos/hero-terapi.jpg',
-		alt: 'Terapis memijat bahu tamu yang berbaring rileks berlapis kain batik di ruang terapi bernuansa kayu hangat',
+		alt: 'Terapis memijat bahu tamu yang berbaring rileks di ruang terapi modern dengan pencahayaan hangat dan tenang',
 		caption: 'Ilustrasi suasana ruang terapi tertutup',
 		width: 1344,
 		height: 756,
