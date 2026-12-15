@@ -409,6 +409,37 @@
 	.review-marquee[data-paused="true"] .review-marquee-track {
 		animation-play-state: paused;
 	}
+
+	.ambient-music-dock {
+		bottom: max(1rem, env(safe-area-inset-bottom));
+		left: max(1rem, env(safe-area-inset-left));
+	}
+	@media (min-width: 640px) {
+		.ambient-music-dock {
+			bottom: max(1.5rem, env(safe-area-inset-bottom));
+			left: max(1.5rem, env(safe-area-inset-left));
+		}
+	}
+	.ambient-music-btn[data-playing="true"] {
+		border-color: var(--color-amber);
+	}
+	.ambient-icon-pause {
+		display: none;
+	}
+	.ambient-music-btn[data-playing="true"] .ambient-icon-play {
+		display: none;
+	}
+	.ambient-music-btn[data-playing="true"] .ambient-icon-pause {
+		display: block;
+	}
+	.ambient-music-dot {
+		display: none;
+	}
+	@media (min-width: 640px) {
+		.ambient-music-btn[data-playing="true"] .ambient-music-dot {
+			display: inline-block;
+		}
+	}
 }
 
 /* Scroll reveal: hanya aktif jika JS jalan dan pengguna tidak meminta gerak minimal */

@@ -112,6 +112,16 @@ export const site = {
 		width: 1200,
 		height: 630,
 	},
+	/** Audio relaksasi sementara; ganti path ini ke file .mp3 final klien saat sudah tersedia. */
+	ambientAudio: {
+		src: '/audio/musik-relaksasi.wav',
+		volume: 0.42,
+		playLabel: 'Putar musik relaksasi',
+		pauseLabel: 'Jeda musik relaksasi',
+		idleText: 'Musik',
+		playingText: 'Jeda',
+		errorText: 'Audio belum dapat diputar di perangkat ini.',
+	},
 	nav: [
 		{ label: 'Tentang Kami', href: '#tentang' },
 		{ label: 'Layanan', href: '#layanan' },

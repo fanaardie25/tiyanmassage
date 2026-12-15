@@ -1,0 +1,166 @@
+---
+import { site } from '../data/massageData';
+
+const audio = site.ambientAudio;
+---
+
+<div class="ambient-music-dock fixed z-40">
+	<p
+		id="ambient-music-error"
+		hidden
+		role="alert"
+		class="mb-2 max-w-[14rem] rounded-md border border-wood/30 bg-paper px-3 py-2 text-xs leading-snug text-olive shadow-[0_10px_28px_-12px_rgba(28,27,25,0.35)]"
+	>
+		{audio.errorText}
+	</p>
+
+	<button
+		type="button"
+		id="ambient-music-btn"
+		aria-pressed="false"
+		aria-label={audio.playLabel}
+		title={audio.playLabel}
+		data-play-label={audio.playLabel}
+		data-pause-label={audio.pauseLabel}
+		data-idle-text={audio.idleText}
+		data-playing-text={audio.playingText}
+		data-volume={String(audio.volume)}
+		class="ambient-music-btn group inline-flex h-12 w-12 items-center justify-center rounded-full border border-sand/65 bg-olive text-ivory shadow-[0_10px_28px_-10px_rgba(28,27,25,0.48)] ring-1 ring-ink/15 transition-colors duration-300 hover:bg-wood active:bg-ink focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-amber sm:w-auto sm:gap-2.5 sm:px-4"
+	>
+		<span class="relative inline-flex h-5 w-5 shrink-0 items-center justify-center" aria-hidden="true">
+			<svg
+				class="ambient-icon-play h-5 w-5"
+				viewBox="0 0 24 24"
+				fill="none"
+				stroke="currentColor"
+				stroke-width="1.7"
+				stroke-linecap="round"
+				stroke-linejoin="round"
+			>
+				<path d="M5 6.5v11l8.5-5.5L5 6.5Z" fill="currentColor" stroke="none" />
+				<path d="M16.5 15.5V7.5l4-1v7" />
+				<circle cx="15" cy="16" r="1.5" fill="currentColor" stroke="none" />
+			</svg>
+			<svg
+				class="ambient-icon-pause h-5 w-5"
+				viewBox="0 0 24 24"
+				fill="currentColor"
+			>
+				<rect x="6.5" y="5.5" width="3.8" height="13" rx="1.2" />
+				<rect x="13.7" y="5.5" width="3.8" height="13" rx="1.2" />
+			</svg>
+		</span>
+
+		<span data-music-label class="hidden text-xs font-semibold tracking-[0.04em] sm:inline">
+			{audio.idleText}
+		</span>
+		<span class="ambient-music-dot h-2 w-2 rounded-full bg-amber" aria-hidden="true"></span>
+	</button>
+
+	<audio id="ambient-audio" src={audio.src} loop preload="none"></audio>
+	<span id="ambient-music-status" class="sr-only" role="status" aria-live="polite"></span>
+</div>
+
+<script>
+	const btn = document.getElementById('ambient-music-btn') as HTMLButtonElement | null;
+	const audio = document.getElementById('ambient-audio') as HTMLAudioElement | null;
+	const statusEl = document.getElementById('ambient-music-status');
+	const errorEl = document.getElementById('ambient-music-error');
+
+	if (btn && audio) {
+		const labelEl = btn.querySelector<HTMLElement>('[data-music-label]');
+
+		const playLabel = btn.dataset.playLabel ?? 'Putar musik relaksasi';
+		const pauseLabel = btn.dataset.pauseLabel ?? 'Jeda musik relaksasi';
+		const idleText = btn.dataset.idleText ?? 'Musik';
+		const playingText = btn.dataset.playingText ?? 'Jeda';
+		const targetVolume = Math.min(1, Math.max(0.05, Number(btn.dataset.volume ?? '0.42')));
+
+		let fadeFrame = 0;
+		let errorTimer = 0;
+
+		const cancelFade = () => {
+			if (fadeFrame) {
+				cancelAnimationFrame(fadeFrame);
+				fadeFrame = 0;
+			}
+		};
+
+		const hideError = () => {
+			if (errorTimer) {
+				window.clearTimeout(errorTimer);
+				errorTimer = 0;
+			}
+			if (errorEl) errorEl.hidden = true;
+		};
+
+		const showError = () => {
+			if (errorEl) {
+				errorEl.hidden = false;
+				if (errorTimer) window.clearTimeout(errorTimer);
+				errorTimer = window.setTimeout(() => {
+					errorEl.hidden = true;
+				}, 4500);
+			}
+			if (statusEl) statusEl.textContent = errorEl?.textContent?.trim() ?? 'Audio belum dapat diputar.';
+		};
+
+		const syncUi = (playing: boolean) => {
+			btn.setAttribute('aria-pressed', String(playing));
+			btn.setAttribute('aria-label', playing ? pauseLabel : playLabel);
+			btn.title = playing ? pauseLabel : playLabel;
+			btn.dataset.playing = playing ? 'true' : 'false';
+			if (labelEl) labelEl.textContent = playing ? playingText : idleText;
+		};
+
+		const fadeInVolume = () => {
+			cancelFade();
+			const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+			if (reducedMotion) {
+				audio.volume = targetVolume;
+				return;
+			}
+			audio.volume = 0.04;
+			const start = performance.now();
+			const duration = 650;
+			const step = (now: number) => {
+				const progress = Math.min(1, (now - start) / duration);
+				audio.volume = 0.04 + (targetVolume - 0.04) * progress;
+				if (progress < 1 && !audio.paused) {
+					fadeFrame = requestAnimationFrame(step);
+				} else {
+					fadeFrame = 0;
+				}
+			};
+			fadeFrame = requestAnimationFrame(step);
+		};
+
+		btn.addEventListener('click', async () => {
+			hideError();
+			if (audio.paused) {
+				try {
+					audio.volume = 0.04;
+					await audio.play();
+					fadeInVolume();
+					syncUi(true);
+					if (statusEl) statusEl.textContent = 'Musik relaksasi diputar.';
+				} catch {
+					syncUi(false);
+					showError();
+				}
+			} else {
+				cancelFade();
+				audio.pause();
+				syncUi(false);
+				if (statusEl) statusEl.textContent = 'Musik relaksasi dijeda.';
+			}
+		});
+
+		audio.addEventListener('pause', () => syncUi(false));
+		audio.addEventListener('play', () => syncUi(true));
+		audio.addEventListener('error', () => {
+			syncUi(false);
+			showError();
+		});
+	}
+</script>
