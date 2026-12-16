@@ -219,7 +219,7 @@ export const about = {
 	eyebrow: 'Tentang Kami',
 	title: 'Tempat pijat yang nyaman untuk melepas lelah',
 	summary:
-		'Tiyan Massage melayani pijat badan, refleksi, dan perawatan tubuh di dua cabang Semarang, yaitu Banyumanik dan Jatingaleh. Sebelum sesi dimulai, terapis akan menanyakan bagian badan yang terasa pegal agar pijatan lebih pas dan membantu badan terasa lebih segar.',
+		'Tiyan Massage melayani pijat badan, refleksi, dan perawatan tubuh di dua cabang Semarang Banyumanik, yaitu Grafika barat dan Jatingaleh. Sebelum sesi dimulai, terapis akan menanyakan bagian badan yang terasa pegal agar pijatan lebih pas dan membantu badan terasa lebih segar.',
 	points: [
 		'Terapis terlatih dan bersertifikat di bidang pijat',
 		'Memakai minyak urut herbal pilihan yang hangat di badan',
@@ -240,18 +240,18 @@ export const about = {
 	],
 	photos: {
 		primary: {
-			caption: 'Area resepsionis dan buku menu layanan',
-			alt: 'Meja resepsionis Tiyan Massage dengan buku menu layanan, botol minyak herbal, dan dinding kayu hangat',
-			src: '/photos/resepsionis.jpg' as string | undefined,
+			caption: 'Minyak Massage Kalimantan khas Tiyan Massage',
+			alt: 'Deretan botol Minyak Massage Kalimantan dan Air Mawar berlabel Tiyan Massage bersama mangkuk kayu di ruang terapi hangat',
+			src: '/photos/minyak-tiyan.jpg' as string | undefined,
 			width: 864,
 			height: 1152,
 		},
 		secondary: {
-			caption: 'Minyak urut herbal dan aromaterapi hangat',
-			alt: 'Botol Minyak Urut Dayak herbal khas Kalimantan bersama diffuser aromaterapi dan lampu meja hangat di Tiyan Massage',
-			src: '/photos/minyak-herbal.jpg' as string | undefined,
-			width: 1152,
-			height: 864,
+			caption: 'Ruang pijat tertutup dengan dinding kayu hangat',
+			alt: 'Ruang pijat Tiyan Massage dengan dinding kisi kayu hangat, ranjang sprei krem rapi, handuk terlipat, nampan minyak herbal, dan lampu dinding temaram',
+			src: '/photos/ruang-nyaman.jpg' as string | undefined,
+			width: 1248,
+			height: 832,
 		},
 	},
 };
@@ -607,5 +607,5 @@ export const testimonialsIntro = {
 // ---------------------------------------------------------------- Footer
 
 export const footer = {
-	tagline: 'Pijat dan relaksasi di dua cabang Semarang.',
+	tagline: 'Pijat dan relaksasi di dua cabang Semarang Banyumanik.',
 };

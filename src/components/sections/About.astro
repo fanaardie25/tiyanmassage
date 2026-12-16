@@ -27,7 +27,7 @@ import { about, toWebp } from '../../data/massageData';
 									height={about.photos.primary.height}
 									loading="lazy"
 									decoding="async"
-									class="h-full w-full object-cover object-center"
+									class="h-full w-full object-cover object-[50%_75%]"
 								/>
 							</picture>
 						) : (
@@ -85,7 +85,7 @@ import { about, toWebp } from '../../data/massageData';
 			</a>
 
 			<!-- Foto sekunder menumpuk di kanan bawah -->
-			<figure class="relative z-10 -mt-20 ml-auto w-[72%] sm:-mt-28 sm:w-[68%]">
+			<figure class="relative z-10 -mt-14 ml-auto w-[72%] sm:-mt-16 sm:w-[68%]">
 				<div class="aspect-[16/10] overflow-hidden rounded-[1.15rem] border-[6px] border-paper bg-ivory shadow-sm">
 					{
 						about.photos.secondary.src ? (
@@ -98,7 +98,7 @@ import { about, toWebp } from '../../data/massageData';
 									height={about.photos.secondary.height}
 									loading="lazy"
 									decoding="async"
-									class="h-full w-full object-cover object-[50%_58%]"
+									class="h-full w-full object-cover object-[50%_55%]"
 								/>
 							</picture>
 						) : (
