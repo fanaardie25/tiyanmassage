@@ -1,0 +1,161 @@
+---
+/**
+ * Ornamen sulur daun menjalar di sisi kiri hero section.
+ * Bentuk daun terinspirasi dari siluet daun pada logo Tiyan Massage,
+ * memakai nuansa hijau daun (#ABCA75) dan sage (#B5C088) agar menyatu
+ * lembut di atas latar olive (#2C3E35) dan serasi dengan seragam terapis.
+ */
+interface Props {
+	class?: string;
+}
+const { class: className = '' } = Astro.props;
+---
+
+<div
+	class:list={[
+		'hero-vine-ornament pointer-events-none absolute inset-y-0 left-0 z-10 select-none overflow-hidden',
+		className,
+	]}
+	aria-hidden="true"
+>
+	<svg
+		viewBox="0 0 260 900"
+		fill="none"
+		xmlns="http://www.w3.org/2000/svg"
+		preserveAspectRatio="xMinYMid slice"
+		class="h-full w-auto"
+	>
+		<defs>
+			<linearGradient id="vine-stem-grad" x1="0" y1="0" x2="0" y2="900" gradientUnits="userSpaceOnUse">
+				<stop offset="0%" stop-color="#B5C088" stop-opacity="0.82" />
+				<stop offset="50%" stop-color="#ABCA75" stop-opacity="0.9" />
+				<stop offset="100%" stop-color="#B5C088" stop-opacity="0.6" />
+			</linearGradient>
+			<linearGradient id="vine-leaf-bright" x1="0%" y1="0%" x2="100%" y2="100%">
+				<stop offset="0%" stop-color="#C6DB92" />
+				<stop offset="100%" stop-color="#8EB358" />
+			</linearGradient>
+			<linearGradient id="vine-leaf-sage" x1="0%" y1="0%" x2="100%" y2="100%">
+				<stop offset="0%" stop-color="#B5C088" />
+				<stop offset="100%" stop-color="#6F8C58" />
+			</linearGradient>
+			<linearGradient id="vine-leaf-deep" x1="0%" y1="0%" x2="100%" y2="100%">
+				<stop offset="0%" stop-color="#4B6652" />
+				<stop offset="100%" stop-color="#22332B" />
+			</linearGradient>
+		</defs>
+
+		<!-- Lapisan daun bayangan lembut untuk kedalaman botani -->
+		<g opacity="0.55">
+			<path d="M26 78 C58 58 98 60 116 88 C86 106 46 102 26 78 Z" fill="url(#vine-leaf-deep)" />
+			<path d="M58 232 C98 206 144 212 166 244 C132 266 86 258 58 232 Z" fill="url(#vine-leaf-deep)" />
+			<path d="M36 410 C78 386 128 394 148 426 C112 448 64 440 36 410 Z" fill="url(#vine-leaf-deep)" />
+			<path d="M62 612 C104 584 152 590 172 624 C138 648 90 638 62 612 Z" fill="url(#vine-leaf-deep)" />
+			<path d="M24 776 C66 752 114 762 132 794 C96 814 50 806 24 776 Z" fill="url(#vine-leaf-deep)" />
+		</g>
+
+		<!-- Sulur sekunder halus menjalar -->
+		<path
+			d="M-6 48 C42 92 78 148 54 226 C32 298 112 344 96 436 C82 518 22 576 58 666 C86 736 48 812 18 898"
+			stroke="#B5C088"
+			stroke-opacity="0.42"
+			stroke-width="1.6"
+			stroke-linecap="round"
+		/>
+
+		<!-- Sulur utama menjalar dari kiri atas ke kiri bawah -->
+		<path
+			d="M18 -12 C28 56 88 106 72 192 C58 268 18 328 54 416 C86 494 114 554 78 642 C46 720 14 786 46 912"
+			stroke="url(#vine-stem-grad)"
+			stroke-width="2.5"
+			stroke-linecap="round"
+		/>
+
+		<!-- Cabang sulur melingkar halus -->
+		<path
+			d="M72 152 C104 134 134 142 146 164 C154 178 142 194 128 188"
+			stroke="#B5C088"
+			stroke-opacity="0.54"
+			stroke-width="1.4"
+			stroke-linecap="round"
+		/>
+		<path
+			d="M54 416 C92 406 124 418 134 442 C142 460 128 474 114 466"
+			stroke="#B5C088"
+			stroke-opacity="0.48"
+			stroke-width="1.4"
+			stroke-linecap="round"
+		/>
+		<path
+			d="M78 642 C116 632 148 646 156 672 C162 690 146 702 134 692"
+			stroke="#B5C088"
+			stroke-opacity="0.48"
+			stroke-width="1.4"
+			stroke-linecap="round"
+		/>
+
+		<!-- Kelompok daun atas (y: 10..210) -->
+		<g>
+			<path d="M26 32 C60 8 104 12 120 38 C90 58 48 54 26 32 Z" fill="url(#vine-leaf-bright)" opacity="0.85" />
+			<path d="M26 32 C64 28 96 32 116 38" stroke="#E8E0D0" stroke-opacity="0.52" stroke-width="1.1" stroke-linecap="round" />
+
+			<path d="M58 96 C24 84 -2 104 -10 132 C22 140 50 124 58 96 Z" fill="url(#vine-leaf-sage)" opacity="0.8" />
+			<path d="M58 96 C32 108 10 120 -6 130" stroke="#E8E0D0" stroke-opacity="0.42" stroke-width="1.1" stroke-linecap="round" />
+
+			<path d="M74 126 C112 96 164 100 184 132 C148 156 100 150 74 126 Z" fill="url(#vine-leaf-bright)" opacity="0.88" />
+			<path d="M74 126 C118 122 152 126 179 132" stroke="#E8E0D0" stroke-opacity="0.55" stroke-width="1.2" stroke-linecap="round" />
+
+			<path d="M72 192 C108 176 146 188 158 216 C126 230 90 218 72 192 Z" fill="url(#vine-leaf-sage)" opacity="0.82" />
+			<path d="M72 192 C106 196 134 204 154 214" stroke="#E8E0D0" stroke-opacity="0.48" stroke-width="1.1" stroke-linecap="round" />
+		</g>
+
+		<!-- Kelompok daun tengah atas (y: 230..450) -->
+		<g>
+			<path d="M50 256 C16 244 -10 264 -16 292 C14 300 42 284 50 256 Z" fill="url(#vine-leaf-bright)" opacity="0.76" />
+			<path d="M50 256 C26 268 4 280 -12 290" stroke="#E8E0D0" stroke-opacity="0.42" stroke-width="1.1" stroke-linecap="round" />
+
+			<path d="M40 318 C78 292 126 298 144 330 C110 352 64 344 40 318 Z" fill="url(#vine-leaf-sage)" opacity="0.82" />
+			<path d="M40 318 C80 314 114 320 139 329" stroke="#E8E0D0" stroke-opacity="0.48" stroke-width="1.15" stroke-linecap="round" />
+
+			<path d="M44 388 C10 378 -14 398 -18 426 C12 432 38 416 44 388 Z" fill="url(#vine-leaf-sage)" opacity="0.75" />
+
+			<path d="M58 424 C102 396 156 404 176 438 C140 462 88 452 58 424 Z" fill="url(#vine-leaf-bright)" opacity="0.86" />
+			<path d="M58 424 C104 420 142 426 171 437" stroke="#E8E0D0" stroke-opacity="0.54" stroke-width="1.2" stroke-linecap="round" />
+		</g>
+
+		<!-- Kelompok daun tengah bawah (y: 470..680) -->
+		<g>
+			<path d="M84 494 C122 474 162 486 174 516 C140 532 102 522 84 494 Z" fill="url(#vine-leaf-sage)" opacity="0.8" />
+			<path d="M84 494 C120 498 148 506 169 515" stroke="#E8E0D0" stroke-opacity="0.48" stroke-width="1.1" stroke-linecap="round" />
+
+			<path d="M86 558 C48 544 16 562 6 592 C40 602 74 588 86 558 Z" fill="url(#vine-leaf-bright)" opacity="0.78" />
+			<path d="M86 558 C56 570 30 580 11 590" stroke="#E8E0D0" stroke-opacity="0.45" stroke-width="1.1" stroke-linecap="round" />
+
+			<path d="M90 586 C134 560 184 568 202 602 C164 624 116 614 90 586 Z" fill="url(#vine-leaf-bright)" opacity="0.84" />
+			<path d="M90 586 C134 582 170 590 197 601" stroke="#E8E0D0" stroke-opacity="0.52" stroke-width="1.2" stroke-linecap="round" />
+
+			<path d="M74 654 C110 640 146 654 156 682 C124 696 90 682 74 654 Z" fill="url(#vine-leaf-sage)" opacity="0.78" />
+			<path d="M74 654 C106 660 132 670 151 680" stroke="#E8E0D0" stroke-opacity="0.45" stroke-width="1.1" stroke-linecap="round" />
+		</g>
+
+		<!-- Kelompok daun bawah (y: 700..880) -->
+		<g>
+			<path d="M46 720 C12 706 -14 726 -18 756 C14 764 40 748 46 720 Z" fill="url(#vine-leaf-sage)" opacity="0.75" />
+
+			<path d="M36 762 C78 738 128 746 146 778 C110 800 62 790 36 762 Z" fill="url(#vine-leaf-bright)" opacity="0.82" />
+			<path d="M36 762 C78 758 114 766 141 777" stroke="#E8E0D0" stroke-opacity="0.5" stroke-width="1.15" stroke-linecap="round" />
+
+			<path d="M38 834 C74 816 114 826 126 854 C94 870 56 860 38 834 Z" fill="url(#vine-leaf-sage)" opacity="0.76" />
+			<path d="M38 834 C72 838 100 846 121 853" stroke="#E8E0D0" stroke-opacity="0.42" stroke-width="1.05" stroke-linecap="round" />
+		</g>
+
+		<!-- Kuncup daun kecil sebagai aksen alami di sepanjang sulur -->
+		<g fill="#B5C088" opacity="0.68">
+			<ellipse cx="106" cy="74" rx="5" ry="9" transform="rotate(38 106 74)" />
+			<ellipse cx="136" cy="176" rx="4.5" ry="8" transform="rotate(52 136 176)" />
+			<ellipse cx="116" cy="274" rx="4.5" ry="8.5" transform="rotate(34 116 274)" />
+			<ellipse cx="122" cy="458" rx="4.5" ry="8" transform="rotate(46 122 458)" />
+			<ellipse cx="144" cy="684" rx="4.5" ry="8" transform="rotate(42 144 684)" />
+		</g>
+	</svg>
+</div>

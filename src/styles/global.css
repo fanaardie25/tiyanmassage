@@ -302,6 +302,33 @@
 	}
 
 	/* Masking halus agar foto hero melebur ke latar olive tanpa garis potong atau mengorbankan kontras teks */
+	.hero-vine-ornament {
+		-webkit-mask-image: linear-gradient(90deg, #000 0%, #000 58%, rgb(0 0 0 / 0.45) 82%, transparent 100%);
+		mask-image: linear-gradient(90deg, #000 0%, #000 58%, rgb(0 0 0 / 0.45) 82%, transparent 100%);
+	}
+	.hero-tagline-slide {
+		opacity: 0;
+		visibility: hidden;
+		user-select: none;
+		text-wrap: normal;
+		transform: translateY(6px);
+		pointer-events: none;
+		transition:
+			opacity 0.22s var(--ease-calm) 0s,
+			transform 0.22s var(--ease-calm) 0s,
+			visibility 0s linear 0.22s;
+	}
+	.hero-tagline-slide[data-active="true"] {
+		opacity: 1;
+		visibility: visible;
+		user-select: auto;
+		transform: translateY(0);
+		pointer-events: auto;
+		transition:
+			opacity 0.42s var(--ease-calm) 0.24s,
+			transform 0.42s var(--ease-calm) 0.24s,
+			visibility 0s linear 0.24s;
+	}
 	.hero-photo-mask {
 		-webkit-mask-image: linear-gradient(
 			180deg,
@@ -478,6 +505,7 @@
 	*::before,
 	*::after {
 		transition-duration: 0.01ms !important;
+		transition-delay: 0s !important;
 		animation-duration: 0.01ms !important;
 	}
 	.review-marquee-viewport {

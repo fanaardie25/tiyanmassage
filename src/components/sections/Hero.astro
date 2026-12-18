@@ -1,10 +1,10 @@
 ---
-import LotusWatermark from '../ornament/LotusWatermark.astro';
+import HeroVineOrnament from '../ornament/HeroVineOrnament.astro';
 import { branches, hero, toWebp } from '../../data/massageData';
 ---
 
-<section id="beranda" class="on-dark relative overflow-hidden bg-olive text-ivory">
-	<LotusWatermark class="-bottom-24 -left-24 hidden h-[30rem] w-[30rem] text-sand opacity-[0.04] lg:block" />
+<section id="beranda" class="hero-section on-dark relative overflow-hidden bg-olive text-ivory">
+	<HeroVineOrnament class="w-28 opacity-25 sm:w-40 sm:opacity-30 lg:w-48 lg:opacity-45 xl:w-60 xl:opacity-60 2xl:w-72 2xl:opacity-70" />
 
 	<!-- Lapisan gelap tipis di sisi atas agar navigasi transparan selalu terbaca jelas -->
 	<div
@@ -41,16 +41,40 @@ import { branches, hero, toWebp } from '../../data/massageData';
 					Layanan pijat dan relaksasi di Semarang
 				</p>
 
-				<h1
-					class="text-[clamp(2.65rem,5.2vw+1rem,5.15rem)] font-semibold leading-[0.98] text-ivory"
-					data-reveal
-					data-reveal-delay="0.08"
-				>
-					Pijetan kenceng,<br />
-					<em class="font-semibold italic text-sand">ora njarem.</em>
-				</h1>
+				<div id="hero-tagline-rotator" class="relative" data-reveal data-reveal-delay="0.08">
+					<h1 class="grid text-[clamp(2.35rem,4.5vw+0.85rem,4.85rem)] font-semibold leading-[1.02] text-ivory">
+						{
+							hero.taglines.map((item, idx) => (
+								<span
+									data-tagline-slide={idx}
+									data-active={idx === 0 ? 'true' : 'false'}
+									aria-hidden={idx === 0 ? undefined : 'true'}
+									class="hero-tagline-slide col-start-1 row-start-1"
+								>
+									{item.lead}
+									<br />
+									<em class="font-semibold italic text-sand">{item.accent}</em>
+								</span>
+							))
+						}
+					</h1>
 
-				<p class="mt-4 text-sm text-sand" data-reveal data-reveal-delay="0.14">{hero.taglineGloss}</p>
+					<div class="mt-4 grid">
+						{
+							hero.taglines.map((item, idx) => (
+								<p
+									data-tagline-gloss={idx}
+									data-active={idx === 0 ? 'true' : 'false'}
+									aria-hidden={idx === 0 ? undefined : 'true'}
+									class="hero-tagline-slide col-start-1 row-start-1 text-sm text-sand"
+								>
+									{item.gloss}
+								</p>
+							))
+						}
+					</div>
+				</div>
+
 				<p class="mt-4 max-w-[31rem] text-[1.02rem] leading-relaxed text-ivory" data-reveal data-reveal-delay="0.2">
 					{hero.sub}
 				</p>
@@ -90,3 +114,77 @@ import { branches, hero, toWebp } from '../../data/massageData';
 		{hero.image.caption}
 	</p>
 </section>
+
+<script>
+	const rotator = document.getElementById('hero-tagline-rotator');
+	if (rotator) {
+		const slides = Array.from(rotator.querySelectorAll<HTMLElement>('[data-tagline-slide]'));
+		const glosses = Array.from(rotator.querySelectorAll<HTMLElement>('[data-tagline-gloss]'));
+		const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+		const canHover = window.matchMedia('(hover: hover)');
+
+		let activeIndex = 0;
+		let isHovered = false;
+		let timerId: number | null = null;
+
+		function setActive(nextIndex: number) {
+			activeIndex = (nextIndex + slides.length) % slides.length;
+			slides.forEach((el, i) => {
+				const isActive = i === activeIndex;
+				el.dataset.active = String(isActive);
+				if (isActive) {
+					el.removeAttribute('aria-hidden');
+				} else {
+					el.setAttribute('aria-hidden', 'true');
+				}
+			});
+			glosses.forEach((el, i) => {
+				const isActive = i === activeIndex;
+				el.dataset.active = String(isActive);
+				if (isActive) {
+					el.removeAttribute('aria-hidden');
+				} else {
+					el.setAttribute('aria-hidden', 'true');
+				}
+			});
+		}
+
+		function stopTimer() {
+			if (timerId !== null) {
+				window.clearInterval(timerId);
+				timerId = null;
+			}
+		}
+
+		function startTimer() {
+			stopTimer();
+			if (isHovered || reduceMotion.matches || slides.length < 2) return;
+			timerId = window.setInterval(() => {
+				setActive(activeIndex + 1);
+			}, 4800);
+		}
+
+		rotator.addEventListener('mouseenter', () => {
+			if (!canHover.matches) return;
+			isHovered = true;
+			stopTimer();
+		});
+		rotator.addEventListener('mouseleave', () => {
+			if (!canHover.matches) return;
+			isHovered = false;
+			startTimer();
+		});
+
+		reduceMotion.addEventListener('change', (e) => {
+			if (e.matches) {
+				stopTimer();
+			} else {
+				startTimer();
+			}
+		});
+
+		startTimer();
+
+		window.addEventListener('pagehide', stopTimer);
+	}
+</script>

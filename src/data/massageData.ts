@@ -91,6 +91,14 @@ export interface FaqItem {
 	answer: string;
 }
 
+export interface HeroTagline {
+	id: string;
+	lead: string;
+	accent: string;
+	gloss: string;
+	label: string;
+}
+
 export const formatPrice = (n: number | null): string =>
 	n === null ? 'Tanya admin' : `Rp${n.toLocaleString('id-ID')}`;
 
@@ -196,8 +204,24 @@ export function waLink(branch: Branch, serviceName?: string, preferredTime?: str
 // ---------------------------------------------------------------- Hero
 
 export const hero = {
-	tagline: 'Pijetan kenceng, ora njarem.',
+	tagline: 'Pijetane kenceng, ora njarem.',
 	taglineGloss: 'Artinya: pijatan terasa mantap saat dipijat, badan tetap enak dan tidak sakit sesudahnya.',
+	taglines: [
+		{
+			id: 'pijetane-kenceng',
+			lead: 'Pijetane kenceng,',
+			accent: 'ora njarem.',
+			gloss: 'Artinya: pijatan terasa mantap saat dipijat, badan tetap enak dan tidak sakit sesudahnya.',
+			label: 'Pijetane kenceng, ora njarem.',
+		},
+		{
+			id: 'khas-kalimantan',
+			lead: 'Terapi pijat',
+			accent: 'khas Kalimantan.',
+			gloss: 'Teknik urut tradisional dengan minyak herbal Kalimantan untuk membantu meredakan pegal dan otot kaku.',
+			label: 'Terapi pijat khas Kalimantan.',
+		},
+	] satisfies HeroTagline[],
 	sub: 'Cocok untuk Anda yang ingin meredakan capek dan pegal setelah beraktivitas. Tiyan Massage hadir di dua cabang Semarang dengan terapis berpengalaman dan ruang pijat yang bersih serta tertutup.',
 	primaryCta: { label: 'Booking lewat WhatsApp', href: '#cara-pesan' },
 	secondaryCta: { label: 'Lihat daftar layanan', href: '#layanan' },
@@ -206,7 +230,7 @@ export const hero = {
 	/** Ilustrasi suasana ruang terapi modern sementara (1344x756) sampai foto asli cabang tersedia. */
 	image: {
 		src: '/photos/hero-terapi.jpg',
-		alt: 'Terapis memijat bahu tamu yang berbaring rileks di ruang terapi modern dengan pencahayaan hangat dan tenang',
+		alt: 'Terapis berseragam hijau Tiyan Massage memijat bahu tamu yang berbaring rileks di ruang terapi modern dengan pencahayaan hangat dan tenang',
 		caption: 'Ilustrasi suasana ruang terapi tertutup',
 		width: 1344,
 		height: 756,
