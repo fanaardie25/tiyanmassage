@@ -1,18 +1,19 @@
 ---
 import ServiceIcon from '../ornament/ServiceIcon.astro';
 import LotusDivider from '../ornament/LotusDivider.astro';
-import KawungPattern from '../ornament/KawungPattern.astro';
-import { services, otherServices, servicesIntro, formatPrice } from '../../data/massageData';
+import KalimantanLeafOrnament from '../ornament/KalimantanLeafOrnament.astro';
+import { services, servicesIntro } from '../../data/massageData';
 import type { ServiceGroup } from '../../data/massageData';
 
 const featured = services.find((s) => s.featured);
 const inGroup = (g: ServiceGroup) => services.filter((s) => s.group === g && !s.featured);
 const leftPage: ServiceGroup[] = ['pijat', 'terapi'];
 const rightPage: ServiceGroup[] = ['perawatan'];
+const couple = servicesIntro.coupleOffer;
 ---
 
-<section id="layanan" class="on-dark relative overflow-hidden bg-wood text-ivory">
-	<KawungPattern id="kawung-layanan" class="text-sand opacity-[0.06]" />
+<section id="layanan" class="on-dark relative overflow-hidden bg-olive text-ivory">
+	<KalimantanLeafOrnament />
 
 	<div class="relative mx-auto max-w-6xl px-5 pt-10 sm:px-8">
 		<LotusDivider class="mx-auto max-w-md text-amber" />
@@ -34,9 +35,12 @@ const rightPage: ServiceGroup[] = ['perawatan'];
 						<p class="text-xs font-medium text-sand">Paling sering dipilih</p>
 						<h3 class="mt-1 text-3xl sm:text-4xl">{featured.name}</h3>
 						<p class="mt-2 max-w-xl text-sand">{featured.summary}</p>
+						<p class="mt-2 max-w-xl text-sm text-ivory">
+							<span class="font-semibold text-sand">Manfaat:</span> {featured.benefit}
+						</p>
 					</div>
-					<div class="flex flex-col items-start gap-3 md:items-end">
-						<p class="font-sans text-4xl font-bold leading-none tracking-tight tabular-nums sm:text-[2.75rem] md:text-right">{formatPrice(featured.price)}</p>
+					<div class="flex flex-col items-start gap-2.5 md:items-end">
+						<p class="text-xs font-medium text-sand md:text-right">{servicesIntro.priceInfo}</p>
 						<button
 							type="button"
 							data-select-service={featured.name}
@@ -49,96 +53,106 @@ const rightPage: ServiceGroup[] = ['perawatan'];
 			)
 		}
 
-		<div class="on-light mt-12 grid gap-0 rounded-sm border-[6px] border-double border-sand/65 bg-paper text-ink ring-1 ring-inset ring-wood/15 lg:grid-cols-2" data-reveal>
-			<div class="space-y-10 p-7 sm:p-10 lg:border-r lg:border-wood/25">
-				{
-					leftPage.map((g) => (
-						<div>
-							<h3 class="font-serif text-3xl text-olive">{servicesIntro.groups[g]}</h3>
-							<div class="mt-2 h-px w-12 bg-amber" aria-hidden="true" />
-							<ul class="mt-5 space-y-5">
-								{inGroup(g).map((s) => (
-									<li>
-										<button
-											type="button"
-											data-select-service={s.name}
-											class="group -mx-3 flex w-[calc(100%+1.5rem)] gap-4 rounded-md px-3 py-2.5 text-left transition-colors duration-300 hover:bg-ivory"
-										>
-											<ServiceIcon name={s.icon} class="mt-1 h-8 w-8 shrink-0 text-olive" />
-											<span class="min-w-0 flex-1">
-												<span class="flex items-baseline gap-3">
-													<span class="text-lg font-semibold text-olive underline-offset-4 group-hover:underline group-hover:decoration-amber">{s.name}</span>
-													<span class="mb-1 min-w-4 flex-1 border-b border-dotted border-wood/55" aria-hidden="true" />
-													<span class="shrink-0 font-sans text-base font-bold tracking-tight tabular-nums text-olive sm:text-[1.05rem]">{formatPrice(s.price)}</span>
+		<div class="on-light mt-12 overflow-hidden rounded-sm border-[6px] border-double border-sand/65 bg-paper text-ink ring-1 ring-inset ring-wood/15" data-reveal>
+			<div class="grid gap-0 lg:grid-cols-2">
+				<div class="space-y-10 p-7 sm:p-10 lg:border-r lg:border-wood/25">
+					{
+						leftPage.map((g) => (
+							<div>
+								<h3 class="font-serif text-3xl text-olive">{servicesIntro.groups[g]}</h3>
+								<div class="mt-2 h-px w-12 bg-amber" aria-hidden="true" />
+								<ul class="mt-5 space-y-5">
+									{inGroup(g).map((s) => (
+										<li>
+											<button
+												type="button"
+												data-select-service={s.name}
+												class="group -mx-3 flex w-[calc(100%+1.5rem)] gap-4 rounded-md px-3 py-2.5 text-left transition-colors duration-300 hover:bg-ivory"
+											>
+												<ServiceIcon name={s.icon} class="mt-1 h-8 w-8 shrink-0 text-olive" />
+												<span class="min-w-0 flex-1">
+													<span class="block text-lg font-semibold text-olive underline-offset-4 group-hover:underline group-hover:decoration-amber">
+														{s.name}
+													</span>
+													<span class="mt-1 block text-[0.95rem] leading-relaxed text-ink/90">{s.summary}</span>
+													<span class="mt-1.5 block text-sm leading-relaxed text-wood">
+														<span class="font-semibold text-olive">Manfaat:</span> {s.benefit}
+													</span>
+													<span class="mt-2 inline-block text-xs font-semibold text-olive underline decoration-wood/40 underline-offset-4 group-hover:decoration-olive">
+														Pilih layanan ini
+													</span>
 												</span>
-												<span class="mt-1 block text-[0.95rem] text-wood">{s.summary}</span>
-												<span class="mt-1.5 inline-block text-xs font-semibold text-olive underline decoration-wood/40 underline-offset-4 group-hover:decoration-olive">
-													Pilih layanan ini
+											</button>
+										</li>
+									))}
+								</ul>
+							</div>
+						))
+					}
+				</div>
+
+				<div class="menu-book-right space-y-10 border-t border-wood/25 p-7 sm:p-10 lg:border-t-0">
+					{
+						rightPage.map((g) => (
+							<div>
+								<h3 class="font-serif text-3xl text-olive">{servicesIntro.groups[g]}</h3>
+								<div class="mt-2 h-px w-12 bg-amber" aria-hidden="true" />
+								<ul class="mt-5 space-y-5">
+									{inGroup(g).map((s) => (
+										<li>
+											<button
+												type="button"
+												data-select-service={s.name}
+												class="group -mx-3 flex w-[calc(100%+1.5rem)] gap-4 rounded-md px-3 py-2.5 text-left transition-colors duration-300 hover:bg-ivory"
+											>
+												<ServiceIcon name={s.icon} class="mt-1 h-8 w-8 shrink-0 text-olive" />
+												<span class="min-w-0 flex-1">
+													<span class="block text-lg font-semibold text-olive underline-offset-4 group-hover:underline group-hover:decoration-amber">
+														{s.name}
+													</span>
+													<span class="mt-1 block text-[0.95rem] leading-relaxed text-ink/90">{s.summary}</span>
+													<span class="mt-1.5 block text-sm leading-relaxed text-wood">
+														<span class="font-semibold text-olive">Manfaat:</span> {s.benefit}
+													</span>
+													<span class="mt-2 inline-block text-xs font-semibold text-olive underline decoration-wood/40 underline-offset-4 group-hover:decoration-olive">
+														Pilih layanan ini
+													</span>
 												</span>
-											</span>
-										</button>
-									</li>
-								))}
-							</ul>
-						</div>
-					))
-				}
+											</button>
+										</li>
+									))}
+								</ul>
+							</div>
+						))
+					}
+
+					<div class="rounded-md border border-olive/25 bg-ivory p-5 sm:p-6">
+						<p class="text-xs font-semibold text-wood">Pilihan berdua</p>
+						<h3 class="mt-1 font-serif text-3xl text-olive">{couple.title}</h3>
+						<div class="mt-2 h-px w-12 bg-amber" aria-hidden="true" />
+						<p class="mt-3 text-[0.95rem] leading-relaxed text-ink">{couple.summary}</p>
+						<p class="mt-2 text-sm leading-relaxed text-wood">
+							<span class="font-semibold text-olive">Manfaat:</span> {couple.benefit}
+						</p>
+						<button
+							type="button"
+							data-select-service={couple.name}
+							class="btn btn-solid mt-5"
+						>
+							{couple.ctaLabel}
+						</button>
+					</div>
+				</div>
 			</div>
 
-			<div class="menu-book-right space-y-10 border-t border-wood/25 p-7 sm:p-10 lg:border-t-0">
-				{
-					rightPage.map((g) => (
-						<div>
-							<h3 class="font-serif text-3xl text-olive">{servicesIntro.groups[g]}</h3>
-							<div class="mt-2 h-px w-12 bg-amber" aria-hidden="true" />
-							<ul class="mt-5 space-y-5">
-								{inGroup(g).map((s) => (
-									<li>
-										<button
-											type="button"
-											data-select-service={s.name}
-											class="group -mx-3 flex w-[calc(100%+1.5rem)] gap-4 rounded-md px-3 py-2.5 text-left transition-colors duration-300 hover:bg-ivory"
-										>
-											<ServiceIcon name={s.icon} class="mt-1 h-8 w-8 shrink-0 text-olive" />
-											<span class="min-w-0 flex-1">
-												<span class="flex items-baseline gap-3">
-													<span class="text-lg font-semibold text-olive underline-offset-4 group-hover:underline group-hover:decoration-amber">{s.name}</span>
-													<span class="mb-1 min-w-4 flex-1 border-b border-dotted border-wood/55" aria-hidden="true" />
-													<span class="shrink-0 font-sans text-base font-bold tracking-tight tabular-nums text-olive sm:text-[1.05rem]">{formatPrice(s.price)}</span>
-												</span>
-												<span class="mt-1 block text-[0.95rem] text-wood">{s.summary}</span>
-												<span class="mt-1.5 inline-block text-xs font-semibold text-olive underline decoration-wood/40 underline-offset-4 group-hover:decoration-olive">
-													Pilih layanan ini
-												</span>
-											</span>
-										</button>
-									</li>
-								))}
-							</ul>
-						</div>
-					))
-				}
-
-				<div>
-					<h3 class="font-serif text-3xl text-olive">{servicesIntro.otherTitle}</h3>
-					<div class="mt-2 h-px w-12 bg-amber" aria-hidden="true" />
-					<p class="mt-4 text-[0.95rem] text-wood">{servicesIntro.otherText}</p>
-					<ul class="mt-4 flex flex-wrap gap-2.5">
-						{
-							otherServices.map((o) => (
-								<li>
-									<button
-										type="button"
-										data-select-service={o}
-										class="min-h-11 rounded-md border border-wood/45 bg-ivory px-3.5 py-2 text-sm font-medium text-olive transition-colors duration-300 hover:border-olive hover:bg-olive hover:text-ivory"
-									>
-										{o}
-									</button>
-								</li>
-							))
-						}
-					</ul>
-				</div>
+			<div class="flex flex-col gap-3 border-t border-wood/20 bg-ivory px-7 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-10">
+				<p class="text-sm font-medium text-olive">{servicesIntro.priceBanner}</p>
+				<a
+					href="#cara-pesan"
+					class="inline-flex min-h-11 shrink-0 items-center text-sm font-semibold text-olive underline decoration-amber decoration-2 underline-offset-4 transition-colors hover:text-wood"
+				>
+					Hubungi admin cabang
+				</a>
 			</div>
 		</div>
 

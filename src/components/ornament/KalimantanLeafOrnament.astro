@@ -1,0 +1,144 @@
+---
+/**
+ * Ornamen daun khas Kalimantan (daun pakis, sulur melingkar, dan daun tropis Borneo)
+ * untuk latar hijau olive (#2C3E35) pada section Daftar Layanan.
+ * Memakai palet sage (#B5C088) dan hijau daun (#ABCA75) dari logo Tiyan Massage
+ * dengan opacity lembut agar memperkaya identitas Kalimantan tanpa mengganggu keterbacaan.
+ */
+interface Props {
+	class?: string;
+}
+const { class: className = '' } = Astro.props;
+---
+
+<div
+	class:list={[
+		'pointer-events-none absolute inset-0 select-none overflow-hidden',
+		className,
+	]}
+	aria-hidden="true"
+>
+	<!-- Pola halus daun pakis & sulur tipis di latar -->
+	<svg class="absolute inset-0 h-full w-full text-sand opacity-[0.045]" xmlns="http://www.w3.org/2000/svg">
+		<defs>
+			<pattern id="kalimantan-fern-bg" width="120" height="120" patternUnits="userSpaceOnUse">
+				<g fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round">
+					<path d="M18 106 C30 76 52 54 96 22" />
+					<path d="M36 82 C26 70 26 58 34 52" />
+					<path d="M46 72 C58 78 70 76 76 68" />
+					<path d="M56 58 C46 46 48 34 56 28" />
+					<path d="M68 46 C80 50 90 48 96 40" />
+					<path d="M96 22 C104 16 112 22 108 30 C104 36 96 34 94 28" />
+				</g>
+			</pattern>
+		</defs>
+		<rect width="100%" height="100%" fill="url(#kalimantan-fern-bg)" />
+	</svg>
+
+	<!-- Rumpun daun pakis & daun tropis Kalimantan di kiri atas -->
+	<svg
+		viewBox="0 0 340 520"
+		fill="none"
+		xmlns="http://www.w3.org/2000/svg"
+		class="kalimantan-leaf-tl absolute -left-8 -top-6 w-48 opacity-25 sm:w-64 sm:opacity-30 lg:w-80 lg:opacity-45"
+	>
+		<defs>
+			<linearGradient id="klm-leaf-a" x1="0%" y1="0%" x2="100%" y2="100%">
+				<stop offset="0%" stop-color="#C6DB92" />
+				<stop offset="100%" stop-color="#7FA354" />
+			</linearGradient>
+			<linearGradient id="klm-leaf-b" x1="0%" y1="0%" x2="100%" y2="100%">
+				<stop offset="0%" stop-color="#B5C088" />
+				<stop offset="100%" stop-color="#5D7C4D" />
+			</linearGradient>
+		</defs>
+
+		<!-- Tangkai pakis utama melengkung dengan ujung melingkar khas sulur Kalimantan -->
+		<path
+			d="M-10 20 C68 62 124 136 162 238 C182 292 214 336 254 352 C272 359 286 344 276 328 C268 316 250 320 250 334"
+			stroke="#B5C088"
+			stroke-width="2.4"
+			stroke-linecap="round"
+		/>
+		<!-- Anak daun pakis berpasangan -->
+		<g fill="url(#klm-leaf-a)" opacity="0.86">
+			<path d="M36 52 C74 20 124 20 144 48 C108 72 64 70 36 52 Z" />
+			<path d="M72 96 C118 68 172 74 192 106 C152 128 100 122 72 96 Z" />
+			<path d="M108 148 C154 126 206 136 222 170 C180 188 132 178 108 148 Z" />
+			<path d="M138 202 C180 186 226 198 238 230 C200 244 158 232 138 202 Z" />
+			<path d="M166 256 C202 246 238 258 246 286 C214 296 180 282 166 256 Z" />
+		</g>
+		<g fill="url(#klm-leaf-b)" opacity="0.8">
+			<path d="M46 66 C14 96 6 144 28 174 C58 146 66 98 46 66 Z" />
+			<path d="M84 114 C44 140 30 188 48 224 C82 198 98 148 84 114 Z" />
+			<path d="M118 168 C78 194 64 240 82 276 C114 250 130 202 118 168 Z" />
+			<path d="M148 224 C112 248 100 290 116 322 C146 298 160 254 148 224 Z" />
+		</g>
+		<!-- Sulur halus kedua menjuntai ke bawah -->
+		<path
+			d="M12 120 C24 218 18 318 64 410 C82 446 112 470 138 468 C152 467 158 452 148 442"
+			stroke="#B5C088"
+			stroke-opacity="0.6"
+			stroke-width="1.6"
+			stroke-linecap="round"
+		/>
+		<g fill="url(#klm-leaf-b)" opacity="0.72">
+			<path d="M22 248 C58 228 96 238 108 266 C74 282 38 272 22 248 Z" />
+			<path d="M36 336 C74 318 112 330 122 358 C88 372 52 362 36 336 Z" />
+			<path d="M62 406 C94 390 128 402 136 426 C106 438 76 428 62 406 Z" />
+		</g>
+	</svg>
+
+	<!-- Rumpun daun pakis & sulur Kalimantan di kanan bawah -->
+	<svg
+		viewBox="0 0 360 520"
+		fill="none"
+		xmlns="http://www.w3.org/2000/svg"
+		class="kalimantan-leaf-br absolute -bottom-8 -right-8 w-52 opacity-25 sm:w-72 sm:opacity-30 lg:w-96 lg:opacity-45"
+	>
+		<defs>
+			<linearGradient id="klm-leaf-c" x1="100%" y1="100%" x2="0%" y2="0%">
+				<stop offset="0%" stop-color="#C6DB92" />
+				<stop offset="100%" stop-color="#7EA254" />
+			</linearGradient>
+			<linearGradient id="klm-leaf-d" x1="100%" y1="100%" x2="0%" y2="0%">
+				<stop offset="0%" stop-color="#B5C088" />
+				<stop offset="100%" stop-color="#5B7A4C" />
+			</linearGradient>
+		</defs>
+
+		<!-- Tangkai pakis naik dari kanan bawah dengan pucuk melingkar -->
+		<path
+			d="M372 504 C290 456 230 378 190 272 C168 214 134 170 92 152 C72 144 58 160 68 176 C76 188 94 184 94 170"
+			stroke="#B5C088"
+			stroke-width="2.4"
+			stroke-linecap="round"
+		/>
+		<g fill="url(#klm-leaf-c)" opacity="0.86">
+			<path d="M324 468 C282 498 228 498 206 468 C246 444 294 448 324 468 Z" />
+			<path d="M286 420 C236 448 180 440 160 406 C204 384 256 392 286 420 Z" />
+			<path d="M248 364 C198 386 144 374 128 340 C172 322 222 332 248 364 Z" />
+			<path d="M214 306 C170 322 124 308 112 276 C152 262 194 274 214 306 Z" />
+			<path d="M184 250 C146 260 110 248 102 220 C136 210 170 224 184 250 Z" />
+		</g>
+		<g fill="url(#klm-leaf-d)" opacity="0.8">
+			<path d="M312 452 C346 420 354 370 332 338 C300 368 292 418 312 452 Z" />
+			<path d="M274 402 C314 374 328 326 310 288 C274 316 258 366 274 402 Z" />
+			<path d="M238 346 C278 318 292 272 274 234 C240 262 224 310 238 346 Z" />
+			<path d="M204 288 C240 264 252 222 236 188 C206 212 192 256 204 288 Z" />
+		</g>
+		<!-- Sulur halus menjalar di sisi kanan -->
+		<path
+			d="M346 382 C332 282 340 184 294 94 C276 58 246 34 220 36 C206 37 200 52 210 62"
+			stroke="#B5C088"
+			stroke-opacity="0.6"
+			stroke-width="1.6"
+			stroke-linecap="round"
+		/>
+		<g fill="url(#klm-leaf-d)" opacity="0.72">
+			<path d="M336 258 C298 278 260 268 248 240 C282 224 320 234 336 258 Z" />
+			<path d="M322 170 C284 188 246 176 236 148 C270 134 306 144 322 170 Z" />
+			<path d="M294 100 C262 116 228 104 220 80 C250 68 280 78 294 100 Z" />
+		</g>
+	</svg>
+</div>

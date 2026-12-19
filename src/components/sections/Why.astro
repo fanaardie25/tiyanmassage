@@ -2,7 +2,7 @@
 import ServiceIcon from '../ornament/ServiceIcon.astro';
 import LotusDivider from '../ornament/LotusDivider.astro';
 import LotusMark from '../ornament/LotusMark.astro';
-import { googleReviews, googleReviewSummary, reasons, whyIntro } from '../../data/massageData';
+import { facilities, googleReviews, googleReviewSummary, reasons, whyIntro } from '../../data/massageData';
 
 const stars = [0, 1, 2, 3, 4];
 
@@ -19,7 +19,7 @@ function initials(name: string): string {
 	</div>
 
 	<div class="mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-28">
-		<!-- Bagian 1: Ringkasan keunggulan + bukti rating Google Maps di sisi kiri, daftar bernomor di kanan -->
+		<!-- Bagian 1: Ringkasan keunggulan di sisi kiri, daftar bernomor di kanan -->
 		<div class="grid gap-12 lg:grid-cols-[0.84fr_1.16fr] lg:gap-16">
 			<div class="lg:sticky lg:top-24 lg:self-start" data-reveal>
 				<p class="inline-flex items-center gap-2 text-sm font-medium text-wood">
@@ -29,89 +29,7 @@ function initials(name: string): string {
 				<h2 class="mt-3 text-4xl text-olive sm:text-5xl">{whyIntro.title}</h2>
 				<div class="mt-5 h-px w-12 bg-amber" aria-hidden="true" />
 				<p class="mt-5 max-w-md text-wood">{whyIntro.lead}</p>
-
-				<!-- Panel ringkasan rating publik Google Maps kedua cabang -->
-				<aside
-					class="mt-7 rounded-[1.25rem] border border-wood/25 bg-paper p-5"
-					aria-label="Ringkasan rating Google Maps Tiyan Massage Semarang"
-				>
-					<div class="flex items-center justify-between gap-3">
-						<p class="inline-flex items-center gap-2 text-xs font-semibold text-olive">
-							<svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0 text-olive" aria-hidden="true">
-								<path
-									fill="currentColor"
-									d="M21.8 12.23c0-.71-.06-1.4-.18-2.05H12v3.88h5.5a4.7 4.7 0 0 1-2.04 3.08v2.56h3.3c1.93-1.78 3.04-4.4 3.04-7.47Z"
-								/>
-								<path
-									fill="currentColor"
-									opacity="0.72"
-									d="M12 22c2.76 0 5.07-.91 6.76-2.47l-3.3-2.56c-.91.61-2.08.98-3.46.98-2.66 0-4.91-1.8-5.71-4.21H2.88v2.64A10.2 10.2 0 0 0 12 22Z"
-								/>
-								<path
-									fill="currentColor"
-									opacity="0.52"
-									d="M6.29 13.74a6.12 6.12 0 0 1 0-3.48V7.62H2.88a10.2 10.2 0 0 0 0 8.76l3.41-2.64Z"
-								/>
-								<path
-									fill="currentColor"
-									opacity="0.86"
-									d="M12 6.05c1.5 0 2.85.52 3.91 1.53l2.93-2.93C17.06 2.99 14.75 2 12 2A10.2 10.2 0 0 0 2.88 7.62l3.41 2.64C7.09 7.85 9.34 6.05 12 6.05Z"
-								/>
-							</svg>
-							<span>{googleReviewSummary.sourceLabel}</span>
-						</p>
-						<span class="text-xs font-medium text-wood">2 Cabang</span>
-					</div>
-
-					<div class="mt-4 flex flex-wrap items-end gap-x-4 gap-y-2">
-						<p class="font-sans text-4xl font-bold leading-none tracking-tight tabular-nums text-olive">
-							{googleReviewSummary.average}
-						</p>
-						<div>
-							<div class="flex items-center gap-0.5 text-[#B47612]" aria-label="Rating 5.0 dari 5 bintang">
-								{
-									stars.map(() => (
-										<svg viewBox="0 0 16 16" class="h-3.5 w-3.5 fill-current" aria-hidden="true">
-											<path d="M8 1.3 9.95 5.25l4.35.63-3.15 3.07.74 4.33L8 11.24l-3.89 2.04.74-4.33L1.7 5.88l4.35-.63L8 1.3Z" />
-										</svg>
-									))
-								}
-							</div>
-							<p class="mt-1 text-xs font-medium text-wood tabular-nums">
-								dari {googleReviewSummary.totalCount} ulasan asli
-							</p>
-						</div>
-					</div>
-
-					<ul class="mt-4 divide-y divide-wood/15 border-t border-wood/15 pt-1">
-						{
-							googleReviewSummary.branches.map((b) => (
-								<li>
-									<a
-										href={b.url}
-										target="_blank"
-										rel="noopener noreferrer"
-										class="-mx-2 flex min-h-11 items-center justify-between gap-3 rounded-md px-2 py-2 text-sm transition-colors duration-300 hover:bg-sand/55"
-									>
-										<span class="font-semibold text-olive">
-											{b.label} · {b.area}
-										</span>
-										<span class="flex shrink-0 items-center gap-2.5 text-xs tabular-nums">
-											<span class="font-semibold text-wood">
-												{b.rating} ({b.count})
-											</span>
-											<span class="font-semibold text-olive underline decoration-amber underline-offset-4">
-												Maps
-											</span>
-										</span>
-									</a>
-								</li>
-							))
-						}
-					</ul>
-				</aside>
-
-				<a href="#layanan" class="btn btn-line mt-6">Lihat daftar layanan</a>
+				<a href="#layanan" class="btn btn-line mt-7">Lihat daftar layanan</a>
 			</div>
 
 			<ol class="border-t border-wood/30">
@@ -134,7 +52,38 @@ function initials(name: string): string {
 			</ol>
 		</div>
 
-		<!-- Bagian 2: Strip marquee 1 baris kartu Google Review dengan kontrol Jeda/Putar (R-39) -->
+		<!-- Bagian 2: Strip 4 fasilitas gratis dan kenyamanan ruang untuk setiap tamu -->
+		<div class="mt-16 border-t border-wood/25 pt-12 lg:mt-20 lg:pt-14" data-reveal>
+			<div class="flex flex-wrap items-end justify-between gap-4">
+				<div>
+					<h3 class="text-3xl text-olive sm:text-4xl">{whyIntro.facilitiesTitle}</h3>
+					<div class="mt-2 h-px w-12 bg-amber" aria-hidden="true" />
+				</div>
+				<p class="text-sm font-medium text-wood">{whyIntro.facilitiesLead}</p>
+			</div>
+
+			<ul class="mt-8 grid divide-y divide-wood/20 rounded-[1.25rem] border border-wood/25 bg-paper sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
+				{
+					facilities.map((item, idx) => (
+						<li
+							class:list={[
+								'flex flex-col p-6 sm:p-7',
+								idx >= 2 && 'sm:border-t sm:border-wood/20 lg:border-t-0',
+								idx % 2 === 1 && 'sm:border-l sm:border-wood/20 lg:border-l-0',
+							]}
+						>
+							<span class="grid h-11 w-11 place-items-center rounded-full border border-wood/25 bg-ivory text-olive">
+								<ServiceIcon name={item.icon} class="h-6 w-6" />
+							</span>
+							<h4 class="mt-4 font-serif text-[1.45rem] leading-snug text-olive">{item.title}</h4>
+							<p class="mt-2 text-sm leading-relaxed text-wood">{item.detail}</p>
+						</li>
+					))
+				}
+			</ul>
+		</div>
+
+		<!-- Bagian 3: Strip marquee 1 baris kartu Google Review dengan kontrol Jeda/Putar (R-39) -->
 		<div class="mt-16 border-t border-wood/25 pt-12 lg:mt-20 lg:pt-14" data-reveal>
 			<div class="flex flex-wrap items-end justify-between gap-4">
 				<div>

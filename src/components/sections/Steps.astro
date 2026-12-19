@@ -3,8 +3,6 @@ import LotusMark from '../ornament/LotusMark.astro';
 import KawungPattern from '../ornament/KawungPattern.astro';
 import {
 	branches,
-	formatPrice,
-	otherServices,
 	services,
 	servicesIntro,
 	steps,
@@ -122,14 +120,14 @@ const branchPayload = branches.map((b) => ({
 											.filter((s) => s.group === g)
 											.map((s) => (
 												<option value={s.name} selected={s.name === defaultService}>
-													{s.name} ({formatPrice(s.price)})
+													{s.name}
 												</option>
 											))}
 									</optgroup>
 								))
 							}
-							<optgroup label="Layanan lain (tanya harga ke admin)">
-								{otherServices.map((name) => <option value={name}>{name}</option>)}
+							<optgroup label="Paket berdua">
+								<option value={servicesIntro.coupleOffer.name}>{servicesIntro.coupleOffer.name}</option>
 							</optgroup>
 						</select>
 						<svg

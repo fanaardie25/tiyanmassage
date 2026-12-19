@@ -6,7 +6,7 @@
 
 // ---------------------------------------------------------------- Tipe
 
-export type IconKey = 'hand' | 'bloom' | 'bud' | 'leaf' | 'drop' | 'cup';
+export type IconKey = 'hand' | 'bloom' | 'bud' | 'leaf' | 'drop' | 'cup' | 'room' | 'ac' | 'shower' | 'tea';
 export type ServiceGroup = 'pijat' | 'terapi' | 'perawatan';
 
 export interface Branch {
@@ -34,8 +34,7 @@ export interface Service {
 	icon: IconKey;
 	group: ServiceGroup;
 	summary: string;
-	/** Rupiah penuh, contoh 100000. null = tampil "Tanya admin". */
-	price: number | null;
+	benefit: string;
 	featured?: boolean;
 }
 
@@ -78,6 +77,12 @@ export interface Reason {
 	icon: IconKey;
 	title: string;
 	text: string;
+}
+
+export interface Facility {
+	icon: IconKey;
+	title: string;
+	detail: string;
 }
 
 export interface Step {
@@ -218,11 +223,11 @@ export const hero = {
 			id: 'khas-kalimantan',
 			lead: 'Terapi pijat',
 			accent: 'khas Kalimantan.',
-			gloss: 'Teknik urut tradisional dengan minyak herbal Kalimantan untuk membantu meredakan pegal dan otot kaku.',
+			gloss: 'Teknik urut tradisional khas Kalimantan yang terukur untuk membantu meredakan pegal, capek, dan otot kaku.',
 			label: 'Terapi pijat khas Kalimantan.',
 		},
 	] satisfies HeroTagline[],
-	sub: 'Cocok untuk Anda yang ingin meredakan capek dan pegal setelah beraktivitas. Tiyan Massage hadir di dua cabang Semarang dengan terapis berpengalaman dan ruang pijat yang bersih serta tertutup.',
+	sub: 'Cocok untuk Anda yang ingin meredakan capek, pegal, dan otot kaku setelah beraktivitas. Tiyan Massage hadir di dua cabang Semarang dengan teknik pijat deep tissue, terapis berpengalaman, serta ruang pijat yang bersih dan tertutup.',
 	primaryCta: { label: 'Booking lewat WhatsApp', href: '#cara-pesan' },
 	secondaryCta: { label: 'Lihat daftar layanan', href: '#layanan' },
 	priceTitle: 'Daftar harga',
@@ -241,13 +246,14 @@ export const hero = {
 
 export const about = {
 	eyebrow: 'Tentang Kami',
-	title: 'Tempat pijat yang nyaman untuk melepas lelah',
+	title: 'Pijat keluarga yang nyaman untuk melepas lelah',
+	tagline: 'Dengan hati kami melayani dan kami mengerti.',
 	summary:
-		'Tiyan Massage melayani pijat badan, refleksi, dan perawatan tubuh di dua cabang Semarang Banyumanik, yaitu Grafika barat dan Jatingaleh. Sebelum sesi dimulai, terapis akan menanyakan bagian badan yang terasa pegal agar pijatan lebih pas dan membantu badan terasa lebih segar.',
+		'Tiyan Massage adalah tempat pijat keluarga profesional (bukan pijat plus-plus) yang melayani pijat badan dengan teknik deep tissue, refleksi, dan perawatan tubuh di dua cabang Semarang Banyumanik, yaitu Grafika Barat dan Jatingaleh. Selain layanan terapi, Tiyan Massage juga menjual Minyak Dayak khas Kalimantan langsung di cabang.',
 	points: [
-		'Terapis terlatih dan bersertifikat di bidang pijat',
-		'Memakai minyak urut herbal pilihan yang hangat di badan',
-		'Ruang pijat tertutup, bersih, dan tenang untuk beristirahat',
+		'Terapis terlatih di bidang pijat',
+		'Ruang pijat tertutup, bersih, dan full AC, plus gratis mandi air hangat dan minuman hangat',
+		'Juga menjual Minyak Dayak khas Kalimantan langsung di cabang',
 	],
 	primaryCta: { label: 'Lihat layanan', href: '#layanan' },
 	secondaryCta: { label: 'Pesan via WA', href: '#cara-pesan' },
@@ -256,7 +262,7 @@ export const about = {
 	highlightCard: {
 		value: '2',
 		label: 'Cabang Semarang',
-		sub: '9 Layanan Utama',
+		sub: '10 Layanan Utama',
 	},
 	facts: [
 		{ label: 'Berdiri sejak', value: '[Tahun berdiri]' },
@@ -283,16 +289,23 @@ export const about = {
 // ---------------------------------------------------------------- Layanan
 
 export const servicesIntro = {
-	title: 'Daftar layanan dan harga',
+	title: 'Daftar layanan',
 	text: 'Pilih layanan yang Anda butuhkan, lalu klik untuk menyiapkan pesan booking ke admin cabang.',
-	note: 'Layanan di Tiyan Massage ditujukan untuk kebugaran dan relaksasi, bukan pengganti perawatan medis. Jika sedang hamil, punya keluhan kesehatan khusus, atau baru selesai operasi, mohon beri tahu admin sebelum booking.',
+	priceInfo: 'Info promo/diskon hubungi admin cabang.',
+	priceBanner: 'Untuk info promo/diskon dan jadwal layanan hari ini, silakan hubungi admin cabang melalui WhatsApp.',
+	note: 'Layanan di Tiyan Massage ditujukan untuk kebugaran dan relaksasi, bukan pengganti perawatan medis.',
 	groups: {
 		pijat: 'Pijat',
 		terapi: 'Terapi badan',
 		perawatan: 'Perawatan',
 	} satisfies Record<ServiceGroup, string>,
-	otherTitle: 'Layanan tambahan',
-	otherText: 'Tersedia sesuai jadwal cabang. Klik layanan di bawah untuk menanyakan jadwal dan harga ke admin.',
+	coupleOffer: {
+		name: 'Couple Massage',
+		title: 'Couple Massage lebih hemat',
+		summary: 'Datang berdua bersama pasangan, keluarga, atau teman lebih murah dibanding mengambil sesi satuan.',
+		benefit: 'Membantu menikmati waktu relaksasi bersamaan di ruang terapi yang nyaman sehingga tubuh dan pikiran sama-sama lebih rileks.',
+		ctaLabel: 'Pesan Couple Massage',
+	},
 };
 
 export const services: Service[] = [
@@ -301,8 +314,8 @@ export const services: Service[] = [
 		name: 'Body Massage',
 		icon: 'hand',
 		group: 'pijat',
-		summary: 'Pijat seluruh badan untuk membantu meredakan pegal, capek, dan badan yang kaku setelah beraktivitas. Layanan yang paling sering dipilih tamu.',
-		price: 100000,
+		summary: 'Pijat seluruh badan dengan minyak pijat yang nyaman di kulit oleh terapis berpengalaman.',
+		benefit: 'Membantu meredakan capek dan pegal setelah beraktivitas, mengendurkan otot kaku, serta membuat badan terasa lebih segar.',
 		featured: true,
 	},
 	{
@@ -310,75 +323,73 @@ export const services: Service[] = [
 		name: 'Pijat Shiatsu',
 		icon: 'bloom',
 		group: 'pijat',
-		summary: 'Pijat pada titik-titik tubuh tertentu untuk membantu mengendurkan otot yang kaku. Cocok bagi Anda yang suka pijatan lebih mantap.',
-		price: 130000,
+		summary: 'Pijat tradisional dengan cara diinjak secara terukur dan fokus pada titik-titik tubuh yang paling pegal atau kaku.',
+		benefit: 'Membantu melepaskan ketegangan otot yang dalam, melenturkan punggung serta pinggang, dan membantu melancarkan peredaran darah.',
 	},
 	{
 		id: 'refleksi',
 		name: 'Refleksi',
 		icon: 'leaf',
 		group: 'pijat',
-		summary: 'Pijat telapak kaki dan betis untuk mengurangi rasa pegal setelah seharian berdiri, berjalan, atau menyetir.',
-		price: 80000,
+		summary: 'Pijat fokus pada titik saraf di telapak kaki dengan teknik yang nyaman.',
+		benefit: 'Membantu mengurangi gejala pusing, meredakan stres, dan memperbaiki kualitas tidur.',
 	},
 	{
 		id: 'bekam',
 		name: 'Bekam',
 		icon: 'cup',
 		group: 'terapi',
-		summary: 'Terapi bekam di area punggung oleh terapis. Silakan tanyakan dulu ke admin cabang sesuai kondisi badan Anda.',
-		price: 75000,
+		summary: 'Terapi bekam di area punggung memakai peralatan higienis oleh terapis terlatih.',
+		benefit: 'Membantu melancarkan peredaran darah, mengurangi rasa berat di punggung dan pundak, serta membuat tubuh terasa lebih enteng.',
 	},
 	{
 		id: 'kerik',
 		name: 'Kerik (Kerokan)',
 		icon: 'drop',
 		group: 'terapi',
-		summary: 'Kerokan memakai minyak hangat di punggung dan bahu, pas saat badan terasa meriang atau masuk angin.',
-		price: 50000,
+		summary: 'Kerokan tradisional di area punggung dan bahu menggunakan minyak urut hangat pilihan.',
+		benefit: 'Membantu menghangatkan badan, meredakan gejala masuk angin atau meriang, serta mengurangi rasa kaku di punggung.',
 	},
 	{
 		id: 'totok-wajah',
 		name: 'Totok Wajah',
 		icon: 'bud',
 		group: 'terapi',
-		summary: 'Pijat ringan di area wajah, kening, dan pelipis. Membantu menyegarkan wajah dan mengurangi rasa lelah di sekitar mata.',
-		price: 50000,
+		summary: 'Pijat lembut pada titik akupresur di wajah, kening, pelipis, dan sekitar mata.',
+		benefit: 'Membantu melancarkan aliran darah di wajah, mengurangi rasa lelah di sekitar mata dan kepala, serta membuat wajah terasa lebih segar.',
 	},
 	{
 		id: 'body-scrub',
 		name: 'Body Scrub',
 		icon: 'leaf',
 		group: 'perawatan',
-		summary: 'Lulur badan untuk membantu mengangkat kulit kusam agar terasa lebih bersih dan halus. Sering dipadukan dengan pijat badan.',
-		price: 70000,
+		summary: 'Perawatan lulur seluruh badan memakai butiran lembut untuk membersihkan permukaan kulit secara menyeluruh.',
+		benefit: 'Membantu mengangkat sel kulit mati dan kulit kusam sehingga kulit terasa lebih bersih, halus, dan terawat.',
 	},
 	{
 		id: 'facial-spa',
 		name: 'Facial Spa',
 		icon: 'bloom',
 		group: 'perawatan',
-		summary: 'Perawatan wajah di ruang tertutup meliputi pembersihan wajah, pijat ringan, dan masker agar kulit terasa segar.',
-		price: 70000,
+		summary: 'Perawatan wajah di ruang tertutup meliputi pembersihan wajah, pijat ringan, dan masker penenang kulit.',
+		benefit: 'Membantu membersihkan pori-pori, menjaga kelembapan kulit, serta membuat wajah terasa lebih rileks dan segar.',
 	},
 	{
 		id: 'ear-candle',
 		name: 'Ear Candle',
 		icon: 'drop',
 		group: 'perawatan',
-		summary: 'Perawatan telinga memakai lilin khusus oleh terapis. Mohon beri tahu admin lebih dulu jika Anda sedang memiliki keluhan pada telinga.',
-		price: 50000,
+		summary: 'Perawatan relaksasi telinga menggunakan lilin terapi khusus secara lembut oleh terapis.',
+		benefit: 'Membantu memberi rasa hangat dan nyaman di area telinga, mengurangi rasa penat di kepala, serta mendukung relaksasi.',
 	},
-];
-
-/** Layanan yang ada di daftar Tiyan Massage tetapi belum punya harga tetap. */
-export const otherServices: string[] = [
-	'Hot Stone Therapy',
-	'Aromatherapy Massage',
-	'Deep Tissue Massage',
-	'Swedish Massage',
-	'Herbal Compress Therapy',
-	"Couple's Massage",
+	{
+		id: 'aromatherapy-massage',
+		name: 'Aromatherapy Massage',
+		icon: 'leaf',
+		group: 'perawatan',
+		summary: 'Pijat relaksasi seluruh badan yang dipadukan dengan minyak esensial aromaterapi pilihan yang menenangkan.',
+		benefit: 'Membantu meredakan stres dan ketegangan pikiran, membuat napas terasa lebih lega, serta mendukung istirahat yang lebih berkualitas.',
+	},
 ];
 
 // ---------------------------------------------------------------- Galeri
@@ -415,8 +426,8 @@ export const gallery: GalleryItem[] = [
 	},
 	{
 		id: 'minyak',
-		caption: 'Minyak Urut Dayak herbal dan aromaterapi',
-		alt: 'Botol Minyak Urut Dayak herbal khas Kalimantan bersama diffuser aromaterapi dan lampu meja hangat',
+		caption: 'Tersedia penjualan Minyak Urut Dayak khas Kalimantan',
+		alt: 'Botol Minyak Urut Dayak herbal khas Kalimantan yang dijual di Tiyan Massage bersama diffuser aromaterapi dan lampu meja hangat',
 		src: '/photos/minyak-herbal.jpg',
 		width: 1152,
 		height: 864,
@@ -428,10 +439,12 @@ export const gallery: GalleryItem[] = [
 export const whyIntro = {
 	eyebrow: 'Keunggulan & Ulasan',
 	title: 'Kenapa banyak tamu memilih Tiyan Massage',
-	lead: 'Dua cabang di Grafika Barat dan Jatingaleh, Semarang, dengan ruang pijat yang bersih, tertutup, dan pelayanan yang ramah.',
-	reviewsTitle: 'Kata tamu di Google Maps',
+	lead: 'Dua cabang di Grafika Barat dan Jatingaleh, Semarang, dengan ruang pijat tertutup, bersih, full AC, serta fasilitas gratis mandi air hangat dan minuman hangat.',
+	facilitiesTitle: 'Fasilitas kenyamanan untuk setiap tamu',
+	facilitiesLead: 'Sudah termasuk di setiap kunjungan tanpa biaya tambahan.',
+	reviewsTitle: 'Ulasan puas dari para tamu',
 	reviewsLead:
-		'Ulasan asli dari pengunjung cabang Grafika Barat dan Jatingaleh. Arahkan kursor atau tekan Jeda untuk membaca lebih santai.',
+		'Pengalaman nyata dan ulasan puas dari para tamu yang telah berkunjung ke cabang Grafika Barat dan Jatingaleh, tercatat langsung di Google Maps.',
 };
 
 export const googleReviewSummary = {
@@ -522,6 +535,29 @@ export const googleReviews: GoogleReview[] = [
 	},
 ];
 
+export const facilities: Facility[] = [
+	{
+		icon: 'room',
+		title: 'Ruang pijat tertutup dan bersih',
+		detail: 'Setiap ruang menjaga privasi tamu dengan sprei, handuk, dan perlengkapan yang selalu diganti bersih.',
+	},
+	{
+		icon: 'ac',
+		title: 'Full AC',
+		detail: 'Seluruh ruang terapi ber-AC penuh sehingga suhu tetap sejuk, tidak pengap, dan nyaman selama sesi.',
+	},
+	{
+		icon: 'shower',
+		title: 'Free mandi air hangat',
+		detail: 'Tersedia fasilitas bilas air hangat gratis setelah selesai pijat agar badan terasa makin bersih dan rileks.',
+	},
+	{
+		icon: 'tea',
+		title: 'Free minum hangat (jahe, teh)',
+		detail: 'Gratis suguhan minuman hangat pilihan berupa wedang jahe atau teh hangat untuk menemani istirahat Anda.',
+	},
+];
+
 export const reasons: Reason[] = [
 	{
 		icon: 'hand',
@@ -529,9 +565,9 @@ export const reasons: Reason[] = [
 		text: 'Sebelum mulai, terapis menanyakan keluhan pegal Anda supaya bagian badan yang capek bisa ditangani dengan tepat.',
 	},
 	{
-		icon: 'drop',
-		title: 'Ruang pijat bersih dan tertutup',
-		text: 'Setiap sesi berlangsung di ruang tertutup dengan handuk serta perlengkapan yang selalu disiapkan bersih sebelum tamu datang.',
+		icon: 'bloom',
+		title: 'Pijat keluarga profesional (bukan plus-plus)',
+		text: 'Layanan murni untuk kebugaran dan relaksasi keluarga, ditangani secara sopan serta nyaman untuk pria maupun wanita.',
 	},
 	{
 		icon: 'bud',
@@ -539,9 +575,9 @@ export const reasons: Reason[] = [
 		text: 'Tersedia cabang Grafika Barat dan Jatingaleh di Semarang sehingga Anda bisa memilih lokasi terdekat dari rumah atau kantor.',
 	},
 	{
-		icon: 'leaf',
-		title: 'Booking mudah lewat WhatsApp',
-		text: 'Jadwal bisa dipastikan lebih dulu lewat WhatsApp admin cabang supaya Anda tidak perlu menunggu lama saat tiba.',
+		icon: 'room',
+		title: 'Ruang terapi yang terpisah',
+		text: 'Setiap sesi dilakukan di ruang terapi tersendiri sehingga privasi Anda lebih terjaga dan dapat beristirahat dengan tenang tanpa terganggu tamu lain.',
 	},
 ];
 
@@ -557,7 +593,7 @@ export const steps: Step[] = [
 	{
 		stage: 'Sebelum berangkat',
 		title: 'Pilih cabang dan layanan',
-		text: 'Tentukan cabang terdekat dan jenis pijat atau perawatan yang ingin Anda ambil.',
+		text: 'Tentukan cabang terdekat dan jenis pijat, terapi, atau perawatan yang ingin Anda ambil.',
 	},
 	{
 		stage: 'Konfirmasi jadwal',
@@ -566,8 +602,8 @@ export const steps: Step[] = [
 	},
 	{
 		stage: 'Saat tiba di lokasi',
-		title: 'Sampaikan bagian badan yang pegal',
-		text: 'Begitu masuk ruang pijat, beri tahu terapis area badan mana yang paling terasa pegal agar sesi berjalan nyaman.',
+		title: 'Sampaikan keluhan atau kebutuhan Anda',
+		text: 'Sebelum sesi di ruang terapi dimulai, beri tahu terapis keluhan atau preferensi Anda, misalnya area badan yang pegal, tekanan pijat, atau kondisi kulit yang sensitif.',
 	},
 ];
 
@@ -575,7 +611,7 @@ export const faqIntro = {
 	title: 'Pertanyaan yang sering ditanyakan',
 	lead: 'Informasi singkat seputar layanan pijat, minyak herbal, ruang terapi, dan cara booking di dua cabang kami.',
 	helpTitle: 'Masih ada yang ingin ditanyakan?',
-	helpText: 'Hubungi langsung admin cabang sebelum berangkat, termasuk jika Anda punya kondisi khusus atau ingin menanyakan layanan tambahan.',
+	helpText: 'Hubungi langsung admin cabang sebelum berangkat, termasuk jika Anda punya kondisi khusus atau ingin menanyakan tarif, promo, dan jadwal layanan.',
 	helpCta: 'Susun pesan WhatsApp',
 };
 
@@ -583,12 +619,12 @@ export const faqs: FaqItem[] = [
 	{
 		question: 'Apakah pijatannya sakit atau bikin badan pegal sesudahnya?',
 		answer:
-			'Sesuai semboyan kami "Pijetan kenceng, ora njarem", pijatan dibuat terasa mantap tanpa membuat badan sakit atau memar setelah selesai. Jika di tengah sesi terasa kurang pas atau ingin lebih pelan, Anda bebas langsung memberi tahu terapis kapan saja.',
+			'Sesuai semboyan kami "Pijetane kenceng, ora njarem", pijatan dibuat terasa mantap tanpa membuat badan sakit atau memar setelah selesai. Jika di tengah sesi terasa kurang pas atau ingin lebih pelan, Anda bebas langsung memberi tahu terapis kapan saja.',
 	},
 	{
 		question: 'Apa beda Body Massage dan Pijat Shiatsu?',
 		answer:
-			'Body Massage (Rp100.000) adalah pijat seluruh badan untuk meredakan capek dan pegal sehari-hari. Sementara Pijat Shiatsu (Rp130.000) berfokus pada titik-titik tubuh tertentu untuk mengendurkan otot yang terasa kaku dan lebih mantap rasanya.',
+			'Body Massage adalah pijat urut seluruh badan menggunakan minyak pijat yang nyaman di kulit, cocok untuk meredakan capek dan pegal setelah beraktivitas. Sementara Pijat Shiatsu dilakukan dengan cara diinjak secara terukur oleh terapis dan fokus pada titik-titik tubuh yang paling pegal atau kaku, sehingga cocok untuk melepaskan ketegangan otot yang dalam serta melenturkan punggung dan pinggang. Untuk info tarif dan promo masing-masing layanan, Anda bisa langsung menghubungi admin cabang lewat WhatsApp.',
 	},
 	{
 		question: 'Bagaimana jika kulit saya sensitif terhadap minyak pijat?',
@@ -606,9 +642,9 @@ export const faqs: FaqItem[] = [
 			'Ya, setiap sesi dilakukan di ruang pijat tertutup yang tenang sehingga Anda bisa beristirahat dengan nyaman. Handuk dan perlengkapan selalu diganti dan disiapkan bersih sebelum tamu masuk.',
 	},
 	{
-		question: 'Apakah harus booking dulu, dan bagaimana dengan layanan tambahan seperti Hot Stone?',
+		question: 'Apakah harus booking dulu sebelum datang, dan bagaimana cara cek tarif atau promo?',
 		answer:
-			'Sebaiknya booking lebih dulu lewat WhatsApp admin cabang yang Anda tuju supaya jadwal langsung dipastikan sebelum berangkat. Untuk layanan tambahan seperti Hot Stone Therapy, Aromatherapy Massage, Deep Tissue Massage, Swedish Massage, Herbal Compress Therapy, dan Couple\'s Massage, jadwal serta tarifnya bisa ditanyakan langsung ke admin cabang.',
+			'Sebaiknya booking lebih dulu lewat WhatsApp admin cabang yang Anda tuju (Grafika Barat atau Jatingaleh) supaya jadwal langsung dipastikan sebelum berangkat. Melalui admin cabang, Anda juga bisa langsung menanyakan daftar tarif, info promo atau diskon hari ini, serta jadwal untuk seluruh layanan termasuk Aromatherapy Massage dan paket Couple Massage.',
 	},
 ];
 

@@ -16,18 +16,14 @@ const canonicalUrl = new URL(Astro.url.pathname, siteOrigin).href;
 const ogImageUrl = new URL(site.ogImage.src, siteOrigin).href;
 const logoUrl = new URL(site.logo.src, siteOrigin).href;
 
-const offerItems = services
-	.filter((s) => s.price !== null)
-	.map((s) => ({
-		'@type': 'Offer',
-		priceCurrency: 'IDR',
-		price: s.price,
-		itemOffered: {
-			'@type': 'Service',
-			name: s.name,
-			description: s.summary,
-		},
-	}));
+const offerItems = services.map((s) => ({
+	'@type': 'Offer',
+	itemOffered: {
+		'@type': 'Service',
+		name: s.name,
+		description: `${s.summary} ${s.benefit}`,
+	},
+}));
 
 const structuredData = noindex
 	? null
@@ -53,7 +49,6 @@ const structuredData = noindex
 						logo: logoUrl,
 						description: site.description,
 						telephone: `+${branch.whatsapp}`,
-						priceRange: 'Rp50.000 - Rp130.000',
 						hasMap: branch.mapsUrl,
 						address: {
 							'@type': 'PostalAddress',
