@@ -9,6 +9,15 @@
 export type IconKey = 'hand' | 'bloom' | 'bud' | 'leaf' | 'drop' | 'cup' | 'room' | 'ac' | 'shower' | 'tea';
 export type ServiceGroup = 'pijat' | 'terapi' | 'perawatan';
 
+export interface BranchPhoto {
+	src: string;
+	alt: string;
+	caption: string;
+	note: string;
+	width: number;
+	height: number;
+}
+
 export interface Branch {
 	id: 'cabang-1' | 'cabang-2';
 	label: string;
@@ -26,6 +35,8 @@ export interface Branch {
 	mapsUrl: string;
 	/** URL embed Google Maps (otomatis dari alamat; ganti dengan embed pin resmi bila tersedia). */
 	mapEmbedUrl: string;
+	/** Foto tampak depan cabang untuk membantu tamu mengenali lokasi saat datang. */
+	photo: BranchPhoto;
 }
 
 export interface Service {
@@ -170,6 +181,14 @@ export const branches: Branch[] = [
 			'https://www.google.com/maps/place/TIYAN+MASSAGE+BANYUMANIK/@-7.0799328,110.4176637,17z/data=!4m6!3m5!1s0x2e7089003d33a783:0xabbc12b61b929ab6!8m2!3d-7.0799328!4d110.4202386!16s%2Fg%2F11x1xk77qx?entry=ttu',
 		mapEmbedUrl:
 			'https://maps.google.com/maps?q=Jl.+Grafika+Barat+3,+Banyumanik,+Semarang&t=&z=16&ie=UTF8&iwloc=&output=embed',
+		photo: {
+			src: '/photos/cabang-grafika-barat.jpg',
+			alt: 'Tampak depan Tiyan Massage Cabang 1 Grafika Barat Semarang dengan spanduk hijau putih dan tirai bambu hangat',
+			caption: 'Tampak depan Cabang 1 · Grafika Barat',
+			note: 'Mudah dikenali di Jl. Grafika Barat 3, Banyumanik dengan spanduk hijau Tiyan Massage dan tirai bambu.',
+			width: 1152,
+			height: 864,
+		},
 	},
 	{
 		id: 'cabang-2',
@@ -186,6 +205,14 @@ export const branches: Branch[] = [
 			'https://www.google.com/maps/place/Tiyan+Massage+Jatingaleh/@-7.0318043,110.4192022,17z/data=!4m6!3m5!1s0x2e708bf5383b078d:0xf5d16b619ecd9809!8m2!3d-7.0318043!4d110.4192022!16s%2Fg%2F11zh16trd8?entry=ttu',
 		mapEmbedUrl:
 			'https://maps.google.com/maps?q=Jl.+Jatingaleh+2+No.+298,+Ngesrep,+Banyumanik,+Semarang&t=&z=16&ie=UTF8&iwloc=&output=embed',
+		photo: {
+			src: '/photos/cabang-jatingaleh.jpg',
+			alt: 'Tampak depan Tiyan Massage Cabang 2 Jatingaleh Semarang dengan bangunan putih, pintu kaca, dan spanduk Tiyan Massage Jatingaleh',
+			caption: 'Tampak depan Cabang 2 · Jatingaleh',
+			note: 'Lokasi strategis di Jl. Jatingaleh 2 No. 298 dekat akses tol, dengan fasad putih dan area teras teduh.',
+			width: 1152,
+			height: 864,
+		},
 	},
 ];
 
@@ -440,6 +467,9 @@ export const whyIntro = {
 	eyebrow: 'Keunggulan & Ulasan',
 	title: 'Kenapa banyak tamu memilih Tiyan Massage',
 	lead: 'Dua cabang di Grafika Barat dan Jatingaleh, Semarang, dengan ruang pijat tertutup, bersih, full AC, serta fasilitas gratis mandi air hangat dan minuman hangat.',
+	placesEyebrow: 'Tampak Depan Cabang',
+	placesTitle: 'Kenali lokasi dua cabang kami',
+	placesLead: 'Agar lebih mudah ditemukan saat berkunjung, berikut tampilan depan cabang Grafika Barat dan Jatingaleh. Klik foto untuk memperbesar.',
 	facilitiesTitle: 'Fasilitas kenyamanan untuk setiap tamu',
 	facilitiesLead: 'Sudah termasuk di setiap kunjungan tanpa biaya tambahan.',
 	reviewsTitle: 'Ulasan puas dari para tamu',
