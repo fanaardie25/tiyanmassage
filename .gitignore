@@ -18,6 +18,16 @@ pnpm-debug.log*
 .env
 .env.production
 
+# admin backend secrets & local sqlite database
+public/api/config.php
+public/api/private/*
+!public/api/private/.htaccess
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+*service-account*.json
+
 # macOS-specific files
 .DS_Store
 

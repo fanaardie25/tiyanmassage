@@ -115,7 +115,7 @@ const structuredData = noindex
 		<meta name="google-site-verification" content="GfGRs3bQazKSEPV1cEsAZ0VhkZnpE1m1b4nPQXvnpl4" />
 		<meta
 			name="robots"
-			content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1'}
+			content={noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1'}
 		/>
 		<meta name="author" content={`${site.name} ${site.city}`} />
 		<link rel="canonical" href={canonicalUrl} />
@@ -163,5 +163,12 @@ const structuredData = noindex
 		<script>
 			import '../scripts/motion';
 		</script>
+		{
+			!noindex && (
+				<script>
+					import '../scripts/analytics';
+				</script>
+			)
+		}
 	</body>
 </html>

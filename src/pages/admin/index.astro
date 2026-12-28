@@ -1,0 +1,446 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Brand from '../../components/ornament/Brand.astro';
+import LotusMark from '../../components/ornament/LotusMark.astro';
+import KawungPattern from '../../components/ornament/KawungPattern.astro';
+import { site } from '../../data/massageData';
+---
+
+<Layout
+	title="Panel Trafik Admin | Tiyan Massage Semarang"
+	description="Panel pemantauan trafik pengunjung website, klik WhatsApp cabang, dan klik Google Maps khusus admin Tiyan Massage Semarang."
+	noindex={true}
+>
+	<div id="admin-app" class="min-h-dvh bg-ivory text-ink">
+		<!-- State 1: Memeriksa sesi -->
+		<main id="view-checking" class="grid min-h-dvh place-items-center px-5 py-16 sm:px-8">
+			<div class="text-center" role="status" aria-live="polite">
+				<LotusMark class="mx-auto h-11 w-11 text-olive" water={false} />
+				<p class="mt-4 font-serif text-2xl text-olive">Memeriksa sesi admin...</p>
+				<p class="mt-1.5 text-sm text-wood">Menghubungkan ke server panel trafik Tiyan Massage.</p>
+			</div>
+		</main>
+
+		<!-- State 2: Halaman Masuk Admin -->
+		<main id="view-login" hidden class="grid min-h-dvh place-items-center px-5 py-12 sm:px-8">
+			<div class="w-full max-w-4xl overflow-hidden rounded-[1.5rem] border border-wood/25 bg-paper">
+				<div class="grid md:grid-cols-[0.95fr_1.05fr]">
+					<div class="on-dark relative flex flex-col justify-between overflow-hidden bg-olive p-7 text-ivory sm:p-10">
+						<KawungPattern id="kawung-admin-login" class="text-sand opacity-[0.045]" />
+						<div class="relative">
+							<Brand dark />
+							<div class="mt-8 h-px w-10 bg-amber" aria-hidden="true" />
+							<h1 class="mt-5 text-3xl leading-tight text-ivory sm:text-4xl">
+								Panel Trafik Website
+							</h1>
+							<p class="mt-3 text-sm leading-relaxed text-sand">
+								Pantau kunjungan website harian, sumber pengunjung, serta klik booking WhatsApp dan Google Maps untuk cabang Grafika Barat dan Jatingaleh secara langsung.
+							</p>
+						</div>
+
+						<div class="relative mt-8 border-t border-sand/20 pt-5 text-xs leading-relaxed text-sand">
+							<p>Akses terbatas untuk pengelola {site.name} {site.city}.</p>
+							<a
+								href="/"
+								class="mt-2 inline-flex min-h-11 items-center font-semibold text-ivory underline decoration-amber underline-offset-4 hover:text-sand"
+							>
+								Kembali ke halaman utama
+							</a>
+						</div>
+					</div>
+
+					<div class="p-7 sm:p-10">
+						<div class="flex items-center gap-3">
+							<LotusMark class="h-7 w-7 shrink-0 text-olive" water={false} />
+							<div>
+								<h2 class="text-2xl text-olive sm:text-3xl">Masuk Admin</h2>
+								<p class="text-xs text-wood">Gunakan akun admin yang terdaftar di konfigurasi cPanel.</p>
+							</div>
+						</div>
+
+						<div
+							id="login-config-notice"
+							hidden
+							role="alert"
+							class="mt-6 rounded-lg border border-wood/35 bg-sand/55 p-4 text-sm leading-relaxed text-ink"
+						>
+							<p class="font-semibold text-olive">Konfigurasi server belum dipasang</p>
+							<p class="mt-1 text-xs leading-relaxed text-wood">
+								File <code class="rounded bg-paper px-1.5 py-0.5 text-ink">config.php</code> belum ditemukan di cPanel (atau server PHP belum aktif di mode lokal). Ikuti panduan pemasangan di <code class="rounded bg-paper px-1.5 py-0.5 text-ink">docs/cpanel-admin-setup.md</code> agar login dan data trafik aktif.
+							</p>
+						</div>
+
+						<form id="admin-login-form" class="mt-7 space-y-5" novalidate>
+							<div>
+								<label for="admin-username" class="block text-sm font-semibold text-olive">
+									Nama pengguna
+								</label>
+								<input
+									id="admin-username"
+									name="username"
+									type="text"
+									autocomplete="username"
+									required
+									placeholder="admin"
+									class="mt-2 block min-h-11 w-full rounded-md border border-wood/55 bg-ivory px-3.5 py-2.5 text-[0.95rem] text-ink placeholder:text-wood/65 transition-colors duration-200 hover:border-olive"
+								/>
+							</div>
+
+							<div>
+								<div class="flex items-center justify-between gap-2">
+									<label for="admin-password" class="block text-sm font-semibold text-olive">
+										Kata sandi
+									</label>
+									<button
+										type="button"
+										id="toggle-password-btn"
+										aria-pressed="false"
+										class="inline-flex min-h-9 items-center px-1.5 text-xs font-semibold text-wood underline decoration-amber/80 underline-offset-4 hover:text-olive"
+									>
+										Tampilkan
+									</button>
+								</div>
+								<input
+									id="admin-password"
+									name="password"
+									type="password"
+									autocomplete="current-password"
+									required
+									placeholder="Masukkan kata sandi admin"
+									class="mt-1.5 block min-h-11 w-full rounded-md border border-wood/55 bg-ivory px-3.5 py-2.5 text-[0.95rem] text-ink placeholder:text-wood/65 transition-colors duration-200 hover:border-olive"
+								/>
+							</div>
+
+							<p
+								id="login-error"
+								hidden
+								role="alert"
+								aria-live="assertive"
+								class="rounded-md border border-[#8E352E]/40 bg-[#8E352E]/8 px-3.5 py-2.5 text-sm font-medium text-[#7A2721]"
+							></p>
+
+							<button type="submit" id="login-submit-btn" class="btn btn-solid w-full">
+								Masuk ke Panel Trafik
+							</button>
+						</form>
+					</div>
+				</div>
+			</div>
+		</main>
+
+		<!-- State 3: Dashboard Admin Terautentikasi -->
+		<div id="view-dashboard" hidden class="flex min-h-dvh flex-col">
+			<header class="border-b border-wood/20 bg-paper">
+				<div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-4 sm:px-8">
+					<div class="flex items-center gap-3.5">
+						<a href="/" class="inline-flex items-center gap-2.5">
+							<Brand />
+						</a>
+						<span class="hidden h-5 w-px bg-wood/25 sm:inline-block" aria-hidden="true"></span>
+						<div class="hidden sm:block">
+							<p class="text-xs font-semibold text-olive">Panel Trafik Admin</p>
+							<p id="admin-user-label" class="text-xs text-wood">Admin</p>
+						</div>
+					</div>
+
+					<nav aria-label="Kontrol panel admin" class="flex flex-wrap items-center gap-2">
+						<div
+							role="group"
+							aria-label="Rentang waktu laporan"
+							class="inline-flex rounded-md border border-wood/30 bg-ivory p-1"
+						>
+							<button
+								type="button"
+								data-range="7d"
+								aria-pressed="false"
+								class="range-btn min-h-10 rounded px-3 text-xs font-semibold text-wood transition-colors hover:text-olive"
+							>
+								7 hari
+							</button>
+							<button
+								type="button"
+								data-range="28d"
+								aria-pressed="true"
+								class="range-btn min-h-10 rounded bg-olive px-3 text-xs font-semibold text-ivory transition-colors"
+							>
+								28 hari
+							</button>
+							<button
+								type="button"
+								data-range="90d"
+								aria-pressed="false"
+								class="range-btn min-h-10 rounded px-3 text-xs font-semibold text-wood transition-colors hover:text-olive"
+							>
+								90 hari
+							</button>
+						</div>
+
+						<button
+							type="button"
+							id="refresh-dashboard-btn"
+							class="inline-flex min-h-11 items-center gap-2 rounded-md border border-wood/35 bg-ivory px-3.5 text-xs font-semibold text-olive transition-colors hover:border-olive hover:bg-sand/55"
+						>
+							<svg viewBox="0 0 20 20" class="h-4 w-4 shrink-0" fill="none" aria-hidden="true">
+								<path
+									d="M16.25 10a6.25 6.25 0 1 1-1.6-4.18M16.25 3.75v2.75h-2.75"
+									stroke="currentColor"
+									stroke-width="1.6"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+								/>
+							</svg>
+							<span>Muat ulang</span>
+						</button>
+
+						<a
+							href="/"
+							class="inline-flex min-h-11 items-center rounded-md border border-wood/25 px-3.5 text-xs font-semibold text-wood transition-colors hover:border-olive hover:text-olive"
+						>
+							Lihat situs
+						</a>
+
+						<button
+							type="button"
+							id="logout-btn"
+							class="inline-flex min-h-11 items-center rounded-md border border-wood/35 bg-paper px-3.5 text-xs font-semibold text-wood transition-colors hover:border-olive hover:bg-sand/50 hover:text-olive"
+						>
+							Keluar
+						</button>
+					</nav>
+				</div>
+			</header>
+
+			<main id="utama" class="mx-auto w-full max-w-6xl flex-1 px-5 py-8 sm:px-8 sm:py-10">
+				<!-- Judul halaman + metadata periode -->
+				<div class="flex flex-wrap items-end justify-between gap-4 border-b border-wood/20 pb-6">
+					<div>
+						<h1 class="text-3xl text-olive sm:text-4xl">Ringkasan Trafik Website</h1>
+						<p id="dashboard-period-label" class="mt-1.5 text-sm text-wood">
+							Memuat rentang tanggal...
+						</p>
+					</div>
+					<p id="dashboard-updated-label" class="text-xs text-wood" aria-live="polite"></p>
+				</div>
+
+				<!-- Loading Banner -->
+				<div
+					id="dashboard-loading"
+					class="mt-6 rounded-xl border border-wood/20 bg-paper p-6 text-sm text-wood"
+					role="status"
+					aria-live="polite"
+				>
+					Memuat data kunjungan website dan klik WhatsApp...
+				</div>
+
+				<!-- Error Banner -->
+				<div
+					id="dashboard-error"
+					hidden
+					role="alert"
+					class="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[#8E352E]/40 bg-[#8E352E]/8 p-5 text-sm text-[#7A2721]"
+				>
+					<div>
+						<p class="font-semibold">Gagal memuat laporan dashboard</p>
+						<p id="dashboard-error-text" class="mt-1 text-xs"></p>
+					</div>
+					<button type="button" id="dashboard-retry-btn" class="btn btn-line text-xs">
+						Coba muat ulang
+					</button>
+				</div>
+
+				<!-- Konten Utama Dashboard -->
+				<div id="dashboard-content" hidden class="mt-8 space-y-12">
+					<!-- Band 1: Asimetris (Panel Fokus Klik WA Olive + Ledger Metrik Utama Paper) -->
+					<section aria-labelledby="heading-ringkasan">
+						<h2 id="heading-ringkasan" class="sr-only">Ringkasan konversi dan kunjungan</h2>
+						<div class="grid gap-6 lg:grid-cols-[1.08fr_0.92fr]">
+							<!-- Focal Panel: Klik WhatsApp Booking -->
+							<div class="on-dark relative overflow-hidden rounded-[1.35rem] bg-olive p-6 text-ivory sm:p-8">
+								<KawungPattern id="kawung-admin-hero" class="text-sand opacity-[0.04]" />
+								<div class="relative flex flex-col justify-between gap-6">
+									<div class="flex flex-wrap items-start justify-between gap-4">
+										<div>
+											<p class="text-xs font-semibold text-sand">Konversi Utama Situs</p>
+											<h3 class="mt-1 font-serif text-2xl text-ivory sm:text-3xl">Klik Booking WhatsApp</h3>
+										</div>
+										<span
+											id="metric-wa-delta"
+											class="rounded-md border border-sand/30 bg-ivory/10 px-2.5 py-1 text-xs font-semibold tabular-nums text-sand"
+										></span>
+									</div>
+
+									<div class="flex flex-wrap items-baseline gap-x-5 gap-y-2">
+										<p id="metric-wa-total" class="font-serif text-5xl leading-none text-ivory tabular-nums sm:text-6xl">
+											0
+										</p>
+										<p id="metric-wa-rate" class="text-sm text-sand">
+											Belum ada pengunjung tercatat
+										</p>
+									</div>
+
+									<!-- Pembagian per cabang: Grafika Barat vs Jatingaleh -->
+									<div class="border-t border-sand/20 pt-5">
+										<div class="flex items-center justify-between text-xs font-medium text-sand">
+											<span>Perbandingan klik WhatsApp per cabang</span>
+											<span id="metric-branch-share" class="tabular-nums">Grafika Barat vs Jatingaleh</span>
+										</div>
+
+										<div class="mt-3 flex h-2.5 w-full overflow-hidden rounded-full bg-sand/20" aria-hidden="true">
+											<div id="branch-bar-1" class="h-full bg-ivory transition-all duration-300" style="width: 50%"></div>
+											<div id="branch-bar-2" class="h-full bg-amber transition-all duration-300" style="width: 50%"></div>
+										</div>
+
+										<div class="mt-3.5 grid gap-3 sm:grid-cols-2">
+											<div class="rounded-lg border border-sand/20 bg-ivory/5 px-3.5 py-2.5">
+												<div class="flex items-center gap-2 text-xs text-sand">
+													<span class="h-2.5 w-2.5 rounded-full bg-ivory" aria-hidden="true"></span>
+													<span>Cabang 1 · Grafika Barat</span>
+												</div>
+												<p id="metric-branch-1" class="mt-1 font-serif text-2xl text-ivory tabular-nums">0</p>
+											</div>
+											<div class="rounded-lg border border-sand/20 bg-ivory/5 px-3.5 py-2.5">
+												<div class="flex items-center gap-2 text-xs text-sand">
+													<span class="h-2.5 w-2.5 rounded-full bg-amber" aria-hidden="true"></span>
+													<span>Cabang 2 · Jatingaleh</span>
+												</div>
+												<p id="metric-branch-2" class="mt-1 font-serif text-2xl text-ivory tabular-nums">0</p>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+
+							<!-- Ledger Kanan: 3 Angka Kunjungan & Aksi Utama -->
+							<div class="flex flex-col divide-y divide-wood/20 rounded-[1.35rem] border border-wood/25 bg-paper">
+								<div class="flex flex-1 items-center justify-between gap-4 px-6 py-5">
+									<div>
+										<p class="text-xs font-semibold text-wood">Pengunjung Unik</p>
+										<p class="mt-1 text-xs text-wood">Estimasi pengunjung harian tanpa cookie</p>
+									</div>
+									<div class="text-right">
+										<p id="metric-visitors" class="font-serif text-4xl leading-none text-olive tabular-nums">0</p>
+										<p id="metric-visitors-delta" class="mt-1 text-xs font-semibold tabular-nums text-wood"></p>
+									</div>
+								</div>
+
+								<div class="flex flex-1 items-center justify-between gap-4 px-6 py-5">
+									<div>
+										<p class="text-xs font-semibold text-wood">Total Kunjungan Halaman</p>
+										<p class="mt-1 text-xs text-wood">Seluruh halaman dibuka di periode ini</p>
+									</div>
+									<div class="text-right">
+										<p id="metric-pageviews" class="font-serif text-4xl leading-none text-olive tabular-nums">0</p>
+										<p id="metric-pageviews-delta" class="mt-1 text-xs font-semibold tabular-nums text-wood"></p>
+									</div>
+								</div>
+
+								<div class="flex flex-1 items-center justify-between gap-4 px-6 py-5">
+									<div>
+										<p class="text-xs font-semibold text-wood">Klik Google Maps (Arah Lokasi)</p>
+										<p id="metric-maps-branch" class="mt-1 text-xs text-wood">Grafika Barat: 0 · Jatingaleh: 0</p>
+									</div>
+									<div class="text-right">
+										<p id="metric-maps-total" class="font-serif text-4xl leading-none text-olive tabular-nums">0</p>
+										<p id="metric-maps-delta" class="mt-1 text-xs font-semibold tabular-nums text-wood"></p>
+									</div>
+								</div>
+							</div>
+						</div>
+					</section>
+
+					<!-- Band 2: Grafik Trafik Situs Harian + Sumber & Asal Klik WA -->
+					<section aria-labelledby="heading-situs" class="border-t border-wood/20 pt-10">
+						<div class="flex flex-wrap items-end justify-between gap-4">
+							<div>
+								<h2 id="heading-situs" class="text-3xl text-olive sm:text-4xl">
+									Kunjungan harian dan klik WhatsApp
+								</h2>
+								<p id="site-tracker-note" class="mt-1.5 text-sm text-wood">
+									Dicatat langsung di server website Anda (real-time, tidak terblokir adblocker).
+								</p>
+							</div>
+							<div class="flex items-center gap-4 text-xs font-medium text-wood">
+								<span class="inline-flex items-center gap-1.5">
+									<span class="h-2.5 w-2.5 rounded-xs bg-olive" aria-hidden="true"></span>
+									Pengunjung unik
+								</span>
+								<span class="inline-flex items-center gap-1.5">
+									<span class="h-2.5 w-2.5 rounded-xs bg-whatsapp" aria-hidden="true"></span>
+									Klik WhatsApp
+								</span>
+							</div>
+						</div>
+
+						<!-- Container Grafik Situs -->
+						<div class="mt-6 rounded-[1.25rem] border border-wood/25 bg-paper p-5 sm:p-6">
+							<div
+								id="site-chart-readout"
+								class="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-wood/15 pb-3 text-xs text-wood"
+								aria-live="polite"
+							>
+								<span>Arahkan kursor atau pilih batang tanggal untuk melihat rincian harian.</span>
+							</div>
+
+							<div id="site-chart-empty" hidden class="py-10 text-center">
+								<p class="font-serif text-2xl text-olive">Belum ada kunjungan tercatat pada rentang ini</p>
+								<p class="mx-auto mt-2 max-w-md text-sm text-wood">
+									Pelacak situs mulai mencatat sejak versi terbaru diunggah ke cPanel. Buka halaman utama di tab lain lalu klik Muat ulang untuk menguji pencatatan langsung.
+								</p>
+							</div>
+
+							<div id="site-chart-wrap" class="w-full overflow-x-auto">
+								<svg
+									id="site-chart-svg"
+									viewBox="0 0 840 240"
+									class="h-60 w-full min-w-[32rem]"
+									role="img"
+									aria-label="Grafik kunjungan unik dan klik WhatsApp harian"
+								></svg>
+							</div>
+						</div>
+
+						<!-- Breakdown 2 kolom: Sumber Pengunjung + Asal Klik WA & Layanan -->
+						<div class="mt-6 grid gap-6 lg:grid-cols-2">
+							<div class="rounded-[1.25rem] border border-wood/25 bg-paper p-6">
+								<h3 class="text-2xl text-olive">Dari mana pengunjung datang</h3>
+								<p class="mt-1 text-xs text-wood">Dikelompokkan dari tautan perujuk dan parameter UTM.</p>
+								<div id="sources-list" class="mt-5 space-y-3.5"></div>
+
+								<div class="mt-6 border-t border-wood/15 pt-5">
+									<h4 class="text-xs font-semibold text-olive">Perangkat pengunjung</h4>
+									<div id="site-devices-list" class="mt-3 flex flex-wrap gap-3"></div>
+								</div>
+							</div>
+
+							<div class="rounded-[1.25rem] border border-wood/25 bg-paper p-6">
+								<h3 class="text-2xl text-olive">Tombol WhatsApp &amp; layanan diminati</h3>
+								<p class="mt-1 text-xs text-wood">Posisi tombol yang diklik serta layanan yang dipilih di slip booking.</p>
+
+								<div class="mt-5">
+									<h4 class="text-xs font-semibold text-olive">Lokasi klik WhatsApp</h4>
+									<div id="wa-placement-list" class="mt-3 space-y-3"></div>
+								</div>
+
+								<div class="mt-6 border-t border-wood/15 pt-5">
+									<h4 class="text-xs font-semibold text-olive">Layanan paling sering dipilih di slip pesan</h4>
+									<div id="top-services-list" class="mt-3 space-y-2.5"></div>
+								</div>
+							</div>
+						</div>
+					</section>
+				</div>
+			</main>
+
+			<footer class="mt-12 border-t border-wood/20 bg-paper">
+				<div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-4 text-xs text-wood sm:px-8">
+					<p>{site.name} {site.city} · Panel Trafik Internal</p>
+					<p>Data situs disimpan lokal di server cPanel Anda.</p>
+				</div>
+			</footer>
+		</div>
+	</div>
+
+	<script>
+		import '../../scripts/adminDashboard';
+	</script>
+</Layout>

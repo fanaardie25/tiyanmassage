@@ -41,6 +41,10 @@ jobs:
           SSH_USER: ${{ secrets.SSH_USER }}
           SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
           SSH_TARGET_DIR: ${{ secrets.SSH_TARGET_DIR }}
+          ADMIN_USERNAME: ${{ secrets.ADMIN_USERNAME }}
+          ADMIN_PASSWORD_HASH: ${{ secrets.ADMIN_PASSWORD_HASH }}
+          ADMIN_APP_SECRET: ${{ secrets.ADMIN_APP_SECRET }}
+          ADMIN_DISPLAY_NAME: ${{ secrets.ADMIN_DISPLAY_NAME }}
         run: |
           set -euo pipefail
 
@@ -86,12 +90,42 @@ jobs:
             rsync -avz --delete --chmod=Du=rwx,Dgo=rx,Fu=rw,Fgo=r \
               --exclude='.well-known/' \
               --exclude='cgi-bin/' \
+              --exclude='api/private/config.php' \
+              --exclude='api/private/*.sqlite*' \
               -e "ssh ${SSH_OPTS}" \
               dist/ "${SSH_USER}@${SSH_HOST}:${TARGET_DIR}/"
           else
             echo "rsync tidak tersedia di server; fallback deploy via tar over SSH ke ${TARGET_DIR}/"
             tar -czf - -C dist . | ssh ${SSH_OPTS} "${SSH_USER}@${SSH_HOST}" \
               "find '${TARGET_DIR}' -mindepth 1 -maxdepth 1 ! -name '.well-known' ! -name 'cgi-bin' -exec rm -rf {} + && tar -xzf - -C '${TARGET_DIR}'"
+          fi
+
+          # Sinkronisasi opsional ~/tiyan-admin-data/config.php dari GitHub Secrets
+          # (tetap aman di luar folder web agar tidak pernah terhapus oleh deploy)
+          if [ -n "${ADMIN_PASSWORD_HASH:-}" ] && [ -n "${ADMIN_APP_SECRET:-}" ]; then
+            echo "Menulis konfigurasi admin ke ~/tiyan-admin-data/config.php"
+            ADMIN_USER_VAL="${ADMIN_USERNAME:-admin}" \
+            ADMIN_NAME_VAL="${ADMIN_DISPLAY_NAME:-Admin Tiyan Massage}" \
+            node -e '
+              const phpSingle = (v) => "\x27" + String(v).split("\\").join("\\\\").split("\x27").join("\\\x27") + "\x27";
+              const cfg = [
+                "<?php",
+                "declare(strict_types=1);",
+                "return [",
+                "\t\x27app_secret\x27 => " + phpSingle(process.env.ADMIN_APP_SECRET) + ",",
+                "\t\x27timezone\x27 => \x27Asia/Jakarta\x27,",
+                "\t\x27admins\x27 => [[",
+                "\t\t\x27username\x27 => " + phpSingle(process.env.ADMIN_USER_VAL) + ",",
+                "\t\t\x27password_hash\x27 => " + phpSingle(process.env.ADMIN_PASSWORD_HASH) + ",",
+                "\t\t\x27display_name\x27 => " + phpSingle(process.env.ADMIN_NAME_VAL) + ",",
+                "\t]],",
+                "\t\x27db_path\x27 => __DIR__ . \x27/analytics.sqlite\x27,",
+                "\t\x27session_ttl\x27 => 43200,",
+                "];",
+                ""
+              ].join("\n");
+              process.stdout.write(cfg);
+            ' | ssh ${SSH_OPTS} "${SSH_USER}@${SSH_HOST}" "mkdir -p \"\$HOME/tiyan-admin-data\" && chmod 750 \"\$HOME/tiyan-admin-data\" && cat > \"\$HOME/tiyan-admin-data/config.php\" && chmod 600 \"\$HOME/tiyan-admin-data/config.php\""
           fi
 
           rm -f ~/.ssh/id_deploy
